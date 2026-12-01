@@ -101,6 +101,51 @@
           <p>Contractor agreements became blanket orders in standard Purchase Agreements, named by their subcontract reference and carrying project, subcontract and scope, with a button from each agreement to its certificates.</p>
         </section>
 
+        <section id="how-it-works">
+          <h2>How it works, step by step</h2>
+          <p>One recording covers the whole chain, from the subcontract to the vendor bill. It comes from a staging copy with demo records, not from the live database.</p>
+
+          <h3>The subcontract and its commitment</h3>
+          <ol class="feature-steps">
+            <li>Create the subcontract: the subcontractor, the project and the work package from the bill of quantities. The scope is installation only, at unit prices.</li>
+            <li>Each line takes its item from the bill, so the description and quantity come across; only his rate is typed.</li>
+            <li>Beside every line is its margin: the bill&rsquo;s rate less what is paid to him. The contract comes to 20,706 with VAT, and the package margin is 66.47 percent before materials.</li>
+            <li>Payment terms: retention, an advance recovered at a rate on each certificate, VAT, and two accounts of this subcontractor only, one for his retention and one for his advance.</li>
+            <li>Approve the subcontract and create its purchase order. It is the project&rsquo;s commitment: linked to the subcontract, delivered to the site store, one line per item at his rates.</li>
+          </ol>
+          <figure class="case-media">
+            <img src="../assets/progress-planning/stills/part-05-subcontract.webp" width="1600" height="900" loading="lazy" decoding="async" alt="The subcontract: lines taken from the bill with his rates and the margin beside each.">
+          </figure>
+
+          <h3>Materials issued to him</h3>
+          <ol class="feature-steps">
+            <li>In the site store, Issue to Subcontractor, pick his contract and issue what he uses: 10 bags of cement in the recording.</li>
+            <li>The entry debits Materials Recoverable from Subcontractors and credits the site&rsquo;s inventory. The cement is not our cost; he owes it, and it is deducted from his certificate.</li>
+          </ol>
+          <figure class="case-media">
+            <img src="../assets/progress-planning/stills/part-05-issue.webp" width="1600" height="900" loading="lazy" decoding="async" alt="The issue to the subcontractor and its journal entry.">
+          </figure>
+
+          <h3>The payment certificate and the bill</h3>
+          <ol class="feature-steps">
+            <li>Raise a Site Payment Certificate on the project and his contract; the subcontractor comes from the contract. On each line, claim the quantity done on each floor.</li>
+            <li>The system works out the deductions: advance recovered and retention at 839 each on 8,390 of work. Count Materials Issued brings in the cement, and after VAT the net payable is 6,896.60.</li>
+            <li>Submit it. The project reviews it, then its approver; once approved its figures are locked.</li>
+            <li>Each item of the contract has an Expense Account, which decides where its cost is posted when the certificate is billed.</li>
+            <li>Create Bill makes the vendor bill: the work lines on the project, each on its item&rsquo;s expense account, then negative lines for the retention, the advance and the materials, the VAT, and the total due. The bill links back to the certificate.</li>
+          </ol>
+          <figure class="case-media">
+            <img src="../assets/progress-planning/stills/part-05-certificate.webp" width="1600" height="900" loading="lazy" decoding="async" alt="The payment certificate with its deductions, and the vendor bill made from it.">
+          </figure>
+
+          <figure class="case-media feature-media">
+            <video controls preload="none" playsinline width="1280" height="720" poster="../assets/progress-planning/video/part-05-en-poster.webp" aria-label="Part 5, subcontractors: recording, 8 minutes">
+              <source src="../assets/progress-planning/video/part-05-en.mp4" type="video/mp4">
+            </video>
+            <figcaption>Recording from the staging copy &middot; 8 min</figcaption>
+          </figure>
+        </section>
+
         <section>
           <h2>The result</h2>
           <p>Reconciled against the live figure, quantity times rate, never against the stored column: 203 of 206 certificates agree, and the other three differ by under 0.30.</p>
