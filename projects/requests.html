@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Internal requests &amp; approvals | Ibrahim M Elznad</title>
-<meta name="description" content="One request model for what the sites and the office ask for (leave, salary advance, material, payment), each with its own approval route, and the document an approval implies.">
+<meta name="description" content="Salary advances, resignations, subcontract payment certificates and variation orders raised as requests with their own approval route, and the document an approval implies; material requests run in Odoo Approvals.">
 <meta name="author" content="Ibrahim M Elznad">
 <meta name="theme-color" content="#0a0b0e" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
@@ -36,7 +36,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500&amp;text=%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9&amp;display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"CreativeWork","name":"Internal requests & approvals","description":"One request model for what the sites and the office ask for (leave, salary advance, material, payment), each with its own approval route, and the document an approval implies.","url":"https://znad-odoo-dev.github.io/projects/requests.html","image":"https://znad-odoo-dev.github.io/assets/og/requests.png","author":{"@type":"Person","name":"Ibrahim M Elznad","url":"https://znad-odoo-dev.github.io/"},"keywords":"Approval routes, Payroll documents, Purchase trace, Audit trail, Record rules"}
+{"@context":"https://schema.org","@type":"CreativeWork","name":"Internal requests & approvals","description":"Salary advances, resignations, subcontract payment certificates and variation orders raised as requests with their own approval route, and the document an approval implies; material requests run in Odoo Approvals.","url":"https://znad-odoo-dev.github.io/projects/requests.html","image":"https://znad-odoo-dev.github.io/assets/og/requests.png","author":{"@type":"Person","name":"Ibrahim M Elznad","url":"https://znad-odoo-dev.github.io/"},"keywords":"Approval routes, Payroll documents, Purchase trace, Audit trail, Record rules"}
 </script>
 <script>
 (function () { var d = document.documentElement; d.classList.add("js");
@@ -75,7 +75,7 @@
         <span class="platform">Odoo 19</span>
       </div>
       <h1>Internal requests &amp; approvals</h1>
-      <p class="case-sum">One request model for what the sites and the office ask for (leave, salary advance, material, payment), each with its own approval route, and the document an approval implies.</p>
+      <p class="case-sum">Salary advances, resignations, subcontract payment certificates and variation orders raised as requests with their own approval route, and the document an approval implies; material requests run in Odoo Approvals.</p>
       <div class="share-row">
           <button class="copy-link" type="button" data-copy="https://znad-odoo-dev.github.io/projects/requests.html" aria-label="Copy the link to Internal requests &amp; approvals"><svg class="i no" aria-hidden="true" focusable="false"><use href="#i-link"/></svg><svg class="i ok" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="label">Copy link</span></button>
           <span class="ghost-link is-static"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Private client repository</span>
@@ -93,14 +93,62 @@
 
         <section>
           <h2>What I built</h2>
-          <p>One request model for what the sites and the office actually ask for (leave, salary advance, material, payment), each with its own approval route and its own record.</p>
-          <p>The second module is the half that usually goes missing: what an approved request <em>produces</em>. An approved leave, advance or resignation becomes the payroll document it implies, so the approval and its consequence cannot drift apart. Granted but never paid, or paid but never granted, is a state the data will not hold.</p>
-          <p>A purchase bridge writes the request onto the purchase order, the vendor bill and the payment, so the trail from a request to its order, invoice and payment is one click each way. Approvers&rsquo; signatures sit on their user records.</p>
+          <p>The requests module raises four kinds of request, each with its own approval route and its own record: a salary advance, a notice of resigning, the site payment certificate of a subcontract and the variation order of a project. Material, inspection and certificate requests are raised in Odoo Approvals, and leave in Odoo Time Off, so the standard apps keep what they already do well.</p>
+          <p>The second half is the one that usually goes missing: what an approved request <em>produces</em>. A salary advance is submitted with the request form the employee signed, printed from the request; approving it creates the advance with its installments scheduled into payroll. A notice of resigning opens the final settlement. The approval and its consequence cannot drift apart.</p>
+          <p>A purchase bridge ties the money to the request: a subcontract raises one commitment purchase order, and a payment certificate&rsquo;s bill links back to it, so the trail from a request to its order, bill and payment is one click each way. Approvers&rsquo; signatures sit on their user records.</p>
+        </section>
+
+        <section id="how-it-works">
+          <h2>How it works, step by step</h2>
+          <p>One recording covers materials from the bill of quantities, from the request to cost control. It comes from a staging copy with demo records, not from the live database.</p>
+
+          <h3>The request, raised in Approvals</h3>
+          <ol class="feature-steps">
+            <li>In Odoo Approvals, the site engineer starts a new Material Request, picks the project and adds a line per material with the bill item it is for and its quantity.</li>
+            <li>Each line shows three columns from the bill: its quantity, what was requested before, and the balance left. A line that asks for more than the balance turns red, with a warning at the top; the request can still be submitted.</li>
+            <li>A material that is not in the bill has no bill quantity at all, and shows that.</li>
+            <li>The Approvers tab shows who approves and in which order; a required approver must approve before the request goes on.</li>
+            <li>On submit the first approver gets an activity; once every required approval is in, the request is Approved.</li>
+          </ol>
+          <figure class="case-media">
+            <img src="../assets/progress-planning/stills/part-03-request.webp" width="1600" height="900" loading="lazy" decoding="async" alt="A material request with the bill quantity, quantity requested before and balance on each line.">
+          </figure>
+
+          <h3>Quotation, order, receipt and bill</h3>
+          <ol class="feature-steps">
+            <li>Create RFQ&rsquo;s makes a request for quotation for each vendor, listed in the request&rsquo;s chatter.</li>
+            <li>Each keeps the link to the material request, delivers to the project&rsquo;s site store and carries the bill item onto its line. Confirmed, it is a purchase order.</li>
+            <li>The storekeeper validates the receipt. A receipt makes no journal entry: the stock is valued when the vendor bill is posted.</li>
+            <li>Accounts fill the vendor bill from the purchase order, add its number, date, vendor reference and the vendor&rsquo;s tax invoice, and post it.</li>
+            <li>The entry debits the site&rsquo;s inventory 4,350 and VAT input 217.50 and credits the vendor 4,567.50. No project is charged yet.</li>
+          </ol>
+          <figure class="case-media">
+            <img src="../assets/progress-planning/stills/part-03-order.webp" width="1600" height="900" loading="lazy" decoding="async" alt="The purchase order raised from the material request: its line keeps the bill item, delivered to the site store.">
+          </figure>
+
+          <h3>Issue to site and cost control</h3>
+          <ol class="feature-steps">
+            <li>When the site needs the material, the storekeeper issues it with a Consumption from the site store, with the bill item on every line.</li>
+            <li>Because the material is on the bill, the consumption goes to the site engineer first, who approves it; his name and the time are kept. Then the storekeeper validates.</li>
+            <li>The entry debits the materials expense and credits the site&rsquo;s inventory, about 5,277, and the same cost is booked on the project&rsquo;s analytic account against the bill item.</li>
+            <li>Material that comes back unused is returned from the done consumption: 200 blocks reverse about 665 off the project and the item.</li>
+            <li>The BOQ Cost Control report shows for each item the estimated cost, the materials issued net of returns, and how much of the budget is used.</li>
+          </ol>
+          <figure class="case-media">
+            <img src="../assets/progress-planning/stills/part-03-issue.webp" width="1600" height="900" loading="lazy" decoding="async" alt="The BOQ Cost Control report: estimated cost, materials issued and share used per item.">
+          </figure>
+
+          <figure class="case-media feature-media">
+            <video controls preload="none" playsinline width="1280" height="720" poster="../assets/progress-planning/video/part-03-en-poster.webp" aria-label="Part 3, Materials from the BOQ: recording, 8 minutes">
+              <source src="../assets/progress-planning/video/part-03-en.mp4" type="video/mp4">
+            </video>
+            <figcaption>Recording from the staging copy &middot; 8 min</figcaption>
+          </figure>
         </section>
 
         <section>
           <h2>The result</h2>
-          <p>One request model with an approval path per type, and every request traces to its purchase order, invoice and payment. Live on production.</p>
+          <p>Four kinds of request, each with an approval path, and every request traces to its purchase order, invoice and payment. Live on production.</p>
           <p>Covered by automated checks across 14 suites.</p>
         </section>
       </article>

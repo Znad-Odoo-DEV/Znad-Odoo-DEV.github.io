@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>الطلبات الداخلية والموافقات | إبراهيم محمد الزناد</title>
-<meta name="description" content="نموذج طلب واحد لما تطلبه المواقع والمكتب (إجازة، سلفة راتب، مواد، دفع)، لكل منها مسار موافقة خاص، والمستند الذي تستتبعه الموافقة.">
+<meta name="description" content="سلف الرواتب والاستقالات وشهادات دفع الباطن وأوامر التغيير تُرفع كطلبات لكل منها مسار موافقة خاص، مع المستند الذي تستتبعه الموافقة؛ وطلبات المواد تجري في Odoo Approvals.">
 <meta name="author" content="إبراهيم محمد الزناد">
 <meta name="theme-color" content="#0a0b0e" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"CreativeWork","name":"الطلبات الداخلية والموافقات","description":"نموذج طلب واحد لما تطلبه المواقع والمكتب (إجازة، سلفة راتب، مواد، دفع)، لكل منها مسار موافقة خاص، والمستند الذي تستتبعه الموافقة.","url":"https://znad-odoo-dev.github.io/ar/projects/requests.html","image":"https://znad-odoo-dev.github.io/assets/og/ar/requests.png","author":{"@type":"Person","name":"إبراهيم محمد الزناد","url":"https://znad-odoo-dev.github.io/ar/"},"keywords":"مسارات الموافقة, مستندات الرواتب, تتبع المشتريات, أثر التدقيق, قواعد السجلات","inLanguage":"ar"}
+{"@context":"https://schema.org","@type":"CreativeWork","name":"الطلبات الداخلية والموافقات","description":"سلف الرواتب والاستقالات وشهادات دفع الباطن وأوامر التغيير تُرفع كطلبات لكل منها مسار موافقة خاص، مع المستند الذي تستتبعه الموافقة؛ وطلبات المواد تجري في Odoo Approvals.","url":"https://znad-odoo-dev.github.io/ar/projects/requests.html","image":"https://znad-odoo-dev.github.io/assets/og/ar/requests.png","author":{"@type":"Person","name":"إبراهيم محمد الزناد","url":"https://znad-odoo-dev.github.io/ar/"},"keywords":"مسارات الموافقة, مستندات الرواتب, تتبع المشتريات, أثر التدقيق, قواعد السجلات","inLanguage":"ar"}
 </script>
 <script>
 (function () { var d = document.documentElement; d.classList.add("js");
@@ -74,7 +74,7 @@
         <span class="platform">Odoo 19</span>
       </div>
       <h1>الطلبات الداخلية والموافقات</h1>
-      <p class="case-sum">نموذج طلب واحد لما تطلبه المواقع والمكتب (إجازة، سلفة راتب، مواد، دفع)، لكل منها مسار موافقة خاص، والمستند الذي تستتبعه الموافقة.</p>
+      <p class="case-sum">سلف الرواتب والاستقالات وشهادات دفع الباطن وأوامر التغيير تُرفع كطلبات لكل منها مسار موافقة خاص، مع المستند الذي تستتبعه الموافقة؛ وطلبات المواد تجري في Odoo Approvals.</p>
       <div class="share-row">
           <button class="copy-link" type="button" data-copy="https://znad-odoo-dev.github.io/ar/projects/requests.html" aria-label="نسخ رابط الطلبات الداخلية والموافقات"><svg class="i no" aria-hidden="true" focusable="false"><use href="#i-link"/></svg><svg class="i ok" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="label">نسخ الرابط</span></button>
           <span class="ghost-link is-static"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>مستودع خاص بالعميل</span>
@@ -92,14 +92,62 @@
 
         <section>
           <h2>ما بنيته</h2>
-          <p>نموذج طلب واحد لما تطلبه المواقع والمكتب فعلاً (إجازة، سلفة راتب، مواد، دفع)، لكل منها مسار موافقته وسجله الخاص.</p>
-          <p>الوحدة الثانية هي النصف الذي يضيع عادة: ما <em>ينتجه</em> الطلب المعتمد. تصبح الإجازة أو السلفة أو الاستقالة المعتمدة مستند الرواتب الذي تستتبعه، فلا يمكن للموافقة ونتيجتها أن تفترقا. «مُنح ولم يُدفع قط»، أو «دُفع ولم يُمنح قط»، حالة لا تقبلها البيانات.</p>
-          <p>يكتب جسر المشتريات الطلب على أمر الشراء وفاتورة المورّد والدفعة، فيصبح الأثر من الطلب إلى أمره وفاتورته ودفعته نقرة واحدة في كل اتجاه. وتوجد تواقيع المعتمِدين في سجلات مستخدميهم.</p>
+          <p>تُنشئ وحدة الطلبات أربعة أنواع من الطلبات، لكل منها مسار موافقته وسجله الخاص: سلفة راتب، وإشعار استقالة، وشهادة دفع الموقع لعقد باطن، وأمر تغيير لمشروع. أما طلبات المواد والمعاينة والشهادات فتُرفع في Odoo Approvals، والإجازات في Odoo Time Off، فتبقى التطبيقات القياسية فيما تجيده أصلاً.</p>
+          <p>النصف الثاني هو الذي يضيع عادة: ما <em>ينتجه</em> الطلب المعتمد. تُقدَّم سلفة الراتب مع نموذج الطلب الذي وقّعه الموظف ومطبوعاً من الطلب، واعتمادها ينشئ السلفة وأقساطها مجدولة في الرواتب. وإشعار الاستقالة يفتح التسوية النهائية. فلا يمكن للموافقة ونتيجتها أن تفترقا.</p>
+          <p>يربط جسر المشتريات المال بالطلب: يُنشئ عقد الباطن أمر شراء التزام واحداً، وترتبط فاتورة شهادة الدفع به، فيصبح الأثر من الطلب إلى أمره وفاتورته ودفعته نقرة واحدة في كل اتجاه. وتوجد تواقيع المعتمِدين في سجلات مستخدميهم.</p>
+        </section>
+
+        <section id="how-it-works">
+          <h2>كيف يعمل، خطوة بخطوة</h2>
+          <p>تسجيل واحد يغطي المواد من جدول الكميات، من الطلب إلى مراقبة التكلفة. وهو من نسخة تجريبية (staging) ببيانات تجريبية، وليس من قاعدة البيانات الحية.</p>
+
+          <h3>الطلب في تطبيق الموافقات</h3>
+          <ol class="feature-steps">
+            <li>في Odoo Approvals يبدأ مهندس الموقع Material Request جديداً، ويختار المشروع ويضيف سطراً لكل مادة مع بند الجدول الذي تخصه وكميتها.</li>
+            <li>يعرض كل سطر ثلاثة أعمدة من الجدول: كميته، وما طُلب قبلاً، والرصيد المتبقي. والسطر الذي يطلب أكثر من الرصيد يتحول إلى الأحمر مع تنبيه في الأعلى، ويمكن تقديم الطلب مع ذلك.</li>
+            <li>والمادة غير الموجودة في الجدول لا كمية لها فيه، وهذا ما يظهر.</li>
+            <li>يبين تبويب Approvers من يعتمد وبأي ترتيب؛ ولا يمضي الطلب قبل أن يعتمد المعتمِد المطلوب.</li>
+            <li>عند التقديم يصل المعتمِدَ الأول نشاط، وحين تكتمل كل الموافقات المطلوبة يصبح الطلب Approved.</li>
+          </ol>
+          <figure class="case-media">
+            <img src="../../assets/progress-planning/stills/part-03-request.webp" width="1600" height="900" loading="lazy" decoding="async" alt="طلب مواد: كمية الجدول وما طُلب قبلاً والرصيد في كل سطر.">
+          </figure>
+
+          <h3>عرض السعر وأمر الشراء والاستلام والفاتورة</h3>
+          <ol class="feature-steps">
+            <li>ينشئ Create RFQ&rsquo;s طلب عرض سعر لكل مورّد، ويُسرد في سجل الطلب (chatter).</li>
+            <li>يحتفظ كل منها برابط إلى طلب المواد، ويُسلَّم إلى مخزن المشروع، ويحمل بند الجدول إلى سطره. وبعد تأكيده يصبح أمر شراء.</li>
+            <li>يصادق أمين المخزن على الاستلام. ولا يصنع الاستلام قيداً يومياً: يُقيَّم المخزون عند ترحيل فاتورة المورّد.</li>
+            <li>تملأ المحاسبة فاتورة المورّد من أمر الشراء، وتضيف رقمها وتاريخها ومرجع المورّد وفاتورته الضريبية، ثم ترحّلها.</li>
+            <li>يُدين القيد مخزون الموقع بـ 4,350 وضريبة المدخلات بـ 217.50، ويُدائن المورّد بـ 4,567.50. ولا يُحمَّل مشروع بعد.</li>
+          </ol>
+          <figure class="case-media">
+            <img src="../../assets/progress-planning/stills/part-03-order.webp" width="1600" height="900" loading="lazy" decoding="async" alt="أمر الشراء الناتج عن طلب المواد: سطره يحمل بند الجدول، ويُسلَّم إلى مخزن الموقع.">
+          </figure>
+
+          <h3>الصرف للموقع ومراقبة التكلفة</h3>
+          <ol class="feature-steps">
+            <li>حين يحتاج الموقع المادة يصرفها أمين المخزن بـ Consumption من مخزن الموقع، مع بند الجدول على كل سطر.</li>
+            <li>ولأن المادة في الجدول يذهب الاستهلاك إلى مهندس الموقع أولاً ليعتمده، ويُحفظ اسمه ووقت اعتماده. ثم يصادق أمين المخزن.</li>
+            <li>يُدين القيد مصروف المواد ويُدائن مخزون الموقع بنحو 5,277، وتُقيَّد التكلفة نفسها على الحساب التحليلي للمشروع مقابل بند الجدول.</li>
+            <li>وما يعود دون استعمال يُرجَع من الاستهلاك المنجز: 200 بلوكة تعكس نحو 665 عن المشروع والبند.</li>
+            <li>يعرض تقرير BOQ Cost Control لكل بند التكلفة المقدرة والمواد المصروفة بعد المرتجعات ونسبة المستهلك من الميزانية.</li>
+          </ol>
+          <figure class="case-media">
+            <img src="../../assets/progress-planning/stills/part-03-issue.webp" width="1600" height="900" loading="lazy" decoding="async" alt="تقرير BOQ Cost Control: التكلفة المقدرة والمواد المصروفة والنسبة المستهلكة لكل بند.">
+          </figure>
+
+          <figure class="case-media feature-media">
+            <video controls preload="none" playsinline width="1280" height="720" poster="../../assets/progress-planning/video/part-03-ar-poster.webp" aria-label="الجزء 3، المواد من جدول الكميات: تسجيل، 9 دقائق">
+              <source src="../../assets/progress-planning/video/part-03-ar.mp4" type="video/mp4">
+            </video>
+            <figcaption>تسجيل من النسخة التجريبية &middot; 9 د</figcaption>
+          </figure>
         </section>
 
         <section>
           <h2>النتيجة</h2>
-          <p>نموذج طلب واحد بمسار موافقة لكل نوع، ويتتبع كل طلب إلى أمر الشراء والفاتورة والدفعة. يعمل على الإنتاج.</p>
+          <p>أربعة أنواع طلبات بمسار موافقة لكل منها، ويتتبع كل طلب إلى أمر الشراء والفاتورة والدفعة. يعمل على الإنتاج.</p>
           <p>تغطيه فحوص آلية في 14 مجموعة.</p>
         </section>
       </article>

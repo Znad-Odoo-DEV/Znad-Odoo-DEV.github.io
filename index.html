@@ -411,11 +411,11 @@
             <span class="platform">Odoo 19</span>
           </div>
           <h3><a href="projects/requests.html">Internal requests &amp; approvals</a></h3>
-          <p class="sum">One request model for what the sites and the office ask for (leave, salary advance, material, payment), each with its own approval route, and the document an approval implies.</p>
+          <p class="sum">Salary advances, resignations, subcontract payment certificates and variation orders raised as requests with their own approval route, and the document an approval implies; material requests run in Odoo Approvals.</p>
           <dl class="pbr">
             <div><dt>Problem</dt><dd>Requests from the sites and the office were scattered, with no single approval path and no way back from a purchase order to the request that asked for it.</dd></div>
-            <div><dt>What I built</dt><dd>A native request model with an approval route per type. An approved leave, advance or resignation becomes the payroll document it implies, and a purchase bridge keeps the trail from request to order, bill and payment.</dd></div>
-            <div><dt>Result</dt><dd>One request model with an approval path per type; each request traces to its purchase order, invoice and payment. Live on production.</dd></div>
+            <div><dt>What I built</dt><dd>Four request kinds with an approval route each: salary advance, resignation, subcontract payment certificate and variation order. An approved advance is scheduled into payroll, a resignation opens the final settlement, and material and leave run in Odoo Approvals and Time Off.</dd></div>
+            <div><dt>Result</dt><dd>Four request kinds with an approval path each; every request traces to its purchase order, invoice and payment. Live on production.</dd></div>
           </dl>
           <div class="badges"><span>Approval routes</span><span>Payroll documents</span><span>Purchase trace</span><span>Audit trail</span><span>Record rules</span></div>
           <div class="card-foot">
