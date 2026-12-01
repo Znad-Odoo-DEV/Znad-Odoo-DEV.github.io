@@ -102,6 +102,106 @@
           <p>A zone holds a share of a bill item, a package is a set of items, an activity delivers a package, and a measurement claims quantities of items in zones. So a site engineer writes one number, and the item value, the bill total, the activity&rsquo;s earned value, the schedule variance and the project percentage all move together. The project form also shows budgeted cost from the approved bill, actual cost from the analytic lines, and the budget remaining.</p>
         </section>
 
+        <section id="how-it-works">
+          <h2>How it works, step by step</h2>
+          <p>Five parts, in the order the work goes. The recordings come from a staging copy with demo records, not from the live database.</p>
+
+          <h3>Project and bill of quantities</h3>
+          <ol class="feature-steps">
+            <li>In the Project app, create the project, set its type to Construction, and record the client, the consultant, the contract value, the award date, the site start and the contract duration. The system works out the contractual completion.</li>
+            <li>Split the project into zones: the building, and under it each floor and the roof, each with a code, a kind and an area.</li>
+            <li>Create the bill of quantities for the project and split it into bills by trade. Each item has a unit, a quantity, a selling rate and a budget rate; its amount and budgeted cost follow.</li>
+            <li>Spread each item&rsquo;s quantity over the zones, and record the materials it consumes with their waste, or apply a material norm to write them from the item&rsquo;s quantity.</li>
+            <li>Group the items into work packages, then approve the bill. After that it is not edited: variation items or a new revision are added instead.</li>
+            <li>A variation order raised and approved in Requests adds its items to the bill, and the revised contract value becomes the contract value plus the approved variation orders: 132,100 against 125,600 in the recording.</li>
+          </ol>
+          <figure class="case-media">
+            <img src="../assets/progress-planning/stills/part-01-boq.webp" width="1600" height="900" loading="lazy" decoding="async" alt="The bill of quantities of the demo project: bills by trade, with each item's unit, quantity, selling rate and budget rate.">
+          </figure>
+          <figure class="case-media feature-media">
+            <video controls preload="none" playsinline width="1280" height="720" poster="../assets/progress-planning/video/part-01-en-poster.webp" aria-label="Part 1, project and bill of quantities: recording, 9 minutes">
+              <source src="../assets/progress-planning/video/part-01-en.mp4" type="video/mp4">
+            </video>
+            <figcaption>Recording from the staging copy &middot; 9 min</figcaption>
+          </figure>
+
+          <h3>Programme and progress measurement</h3>
+          <ol class="feature-steps">
+            <li>Create the programme from the bill; one click on Fill from Work Packages makes an activity for each package, taking its value from the package.</li>
+            <li>Give each activity its start and finish, then Set as Baseline: the dates are frozen and the system compares what should have been earned with what has been.</li>
+            <li>At month end the engineer opens a measurement sheet and fills it from the bill: one line for each item in each zone, with the quantity already counted shown beside it.</li>
+            <li>He enters only this period&rsquo;s quantity. To date, percent complete and value work themselves out: 28,410 for the period, 46.9 percent of the bill to date.</li>
+            <li>The project manager approves it, its figures are locked and the button to create the client invoice appears.</li>
+            <li>The project&rsquo;s S-curve draws the planned line from the programme against the earned line from the approved measurements.</li>
+          </ol>
+          <figure class="case-media">
+            <img src="../assets/progress-planning/stills/part-02-progress.webp" width="1600" height="900" loading="lazy" decoding="async" alt="A progress measurement for one month: lines per item and zone, with the Previously column and this period&rsquo;s quantity.">
+          </figure>
+          <figure class="case-media feature-media">
+            <video controls preload="none" playsinline width="1280" height="720" poster="../assets/progress-planning/video/part-02-en-poster.webp" aria-label="Part 2, programme and progress measurement: recording, 3 minutes">
+              <source src="../assets/progress-planning/video/part-02-en.mp4" type="video/mp4">
+            </video>
+            <figcaption>Recording from the staging copy &middot; 3 min</figcaption>
+          </figure>
+
+          <h3>Client invoicing and the interim payment certificate</h3>
+          <ol class="feature-steps">
+            <li>In the project, record the client&rsquo;s terms: retention, advance and the rate it is recovered at. The Client Invoicing tab follows the advance invoiced, what is recovered, the retention held and what is released.</li>
+            <li>The advance is invoiced first; it is booked to Advances from Clients, a liability paid back through the certificates, not revenue.</li>
+            <li>From the approved measurement, Create Client Invoice opens a draft: the work done (28,410), less retention at 10 percent, less advance recovery at 10 percent, then VAT at 5 percent, 23,864.40 in all.</li>
+            <li>The invoice cannot be confirmed until it has its number and the Tax Invoice file, the client&rsquo;s certificate as a PDF. With both in, it is posted.</li>
+            <li>From the Print menu of the measurement, print the Interim Payment Certificate: the work, the deductions, the net certified and the total due with VAT.</li>
+            <li>Retention is released with an invoice of its own (4,667.50 in the recording), which needs its number and Tax Invoice file in the same way.</li>
+          </ol>
+          <figure class="case-media">
+            <img src="../assets/progress-planning/stills/part-04-certificate.webp" width="1600" height="900" loading="lazy" decoding="async" alt="The interim payment certificate printed from an approved measurement: the work done, the deductions and the net certified.">
+          </figure>
+          <figure class="case-media feature-media">
+            <video controls preload="none" playsinline width="1280" height="720" poster="../assets/progress-planning/video/part-04-en-poster.webp" aria-label="Part 4, client invoicing and the interim payment certificate: recording, 5 minutes">
+              <source src="../assets/progress-planning/video/part-04-en.mp4" type="video/mp4">
+            </video>
+            <figcaption>Recording from the staging copy &middot; 5 min</figcaption>
+          </figure>
+
+          <h3>Tasks and labour cost</h3>
+          <ol class="feature-steps">
+            <li>Create the task with its allocated hours, pick its team on the Site Cost tab, and tie it to a bill item, a programme activity and a zone.</li>
+            <li>Each worker&rsquo;s hour is priced from his contract: gross salary divided by 30 days, then by the daily hours. A salary of 2100 on 8 hours a day gives 8.75; nobody types it.</li>
+            <li>Hours land on the task through its team. Punches from the fingerprint machines become timesheet lines per worker, day and site every day; in the recording the demo workers have no machine, so their hours are typed.</li>
+            <li>Overtime is marked on the line and multiplied by its factor, 1.25 here. Eighteen hours, two of them overtime, cost 151.88.</li>
+            <li>The cost is an analytic line on the project&rsquo;s analytic account. A timesheet makes no journal entry, and the monthly salary batch posts the salary expense to each employee&rsquo;s own analytic account, not to projects, so labour is never counted twice.</li>
+            <li>The timesheets line of the project&rsquo;s profitability table holds the labour cost beside the purchase orders and the materials.</li>
+          </ol>
+          <figure class="case-media">
+            <img src="../assets/progress-planning/stills/part-06-labour.webp" width="1600" height="900" loading="lazy" decoding="async" alt="A site task with its team of workers, its bill item, programme activity and zone, and the labour cost worked out from its timesheets.">
+          </figure>
+          <figure class="case-media feature-media">
+            <video controls preload="none" playsinline width="1280" height="720" poster="../assets/progress-planning/video/part-06-en-poster.webp" aria-label="Part 6, tasks and labour cost: recording, 4 minutes">
+              <source src="../assets/progress-planning/video/part-06-en.mp4" type="video/mp4">
+            </video>
+            <figcaption>Recording from the staging copy &middot; 4 min</figcaption>
+          </figure>
+
+          <h3>Dashboard and close-out</h3>
+          <ol class="feature-steps">
+            <li>On the dashboard, pick the project: the approved bill, the budgeted cost, and the actual cost, which includes labour from the timesheets.</li>
+            <li>Beside them, the materials issued to the site, what is certified to the subcontractors and the retention held back from their certificates.</li>
+            <li>Earned value counts every approved measurement unless an end date is chosen. CPI, SPI, the estimate at completion and the S-curve all read the same figures.</li>
+            <li>The S-curve puts planned value, earned value and actual cost side by side, month by month; alerts list what needs someone&rsquo;s attention, such as request lines over the bill.</li>
+            <li>In the Close-out section, record the practical completion and handover dates; the defects liability end follows from its 12 months.</li>
+            <li>Move the project to Handed Over. It is closed with Close Project once the system has checked what is still open.</li>
+          </ol>
+          <figure class="case-media">
+            <img src="../assets/progress-planning/stills/part-07-dashboard.webp" width="1600" height="900" loading="lazy" decoding="async" alt="The project dashboard: bill value, budgeted and actual cost, earned value, CPI, SPI, estimate at completion and the S-curve.">
+          </figure>
+          <figure class="case-media feature-media">
+            <video controls preload="none" playsinline width="1280" height="720" poster="../assets/progress-planning/video/part-07-en-poster.webp" aria-label="Part 7, dashboard and close-out: recording, 3 minutes">
+              <source src="../assets/progress-planning/video/part-07-en.mp4" type="video/mp4">
+            </video>
+            <figcaption>Recording from the staging copy &middot; 3 min</figcaption>
+          </figure>
+        </section>
+
         <section>
           <h2>The result</h2>
           <p>Live on production since September 2026: 6 bills with 782 items, 168 packages and their zone splits, with every total rebuilt from its lines.</p>
