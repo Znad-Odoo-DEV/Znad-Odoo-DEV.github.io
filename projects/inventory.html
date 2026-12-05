@@ -129,6 +129,14 @@
           </figure>
           <p>Two people editing the same item do not overwrite each other. Every item carries a revision; a save made on an old one is refused, and the second person is told who changed it first.</p>
 
+          <h3>New items and copies</h3>
+          <p>An item that is missing is added from a New item page, and shows to everyone as new and waiting for the admin until it is decided. When it is almost like an item that exists, the reviewer duplicates that one instead: the original and the copy open side by side, both can be edited, and the copy starts with everything but the photo.</p>
+          <p>The original&rsquo;s variants are listed under the copy with their old item names, ticked when they still fit it. The reviewer unticks what stays with the original, and only the ticked names travel with the copy. One send makes two suggestions that the admin approves or rejects together, written in one transaction, so a colleague&rsquo;s change on the original never leaves half of the pair behind.</p>
+          <figure class="case-media">
+            <img src="../assets/item-master-review/en-duplicate.webp" width="1600" height="1285" loading="lazy" decoding="async" alt="The duplicate screen for the Trunking item: on the left the original keeps GI, with PVC struck out of its Material line; on the right the copy keeps PVC, and under it the old item names of the two GI variants are unticked while the four PVC ones are ticked.">
+            <figcaption>Trunking held both GI and PVC trunking. The copy becomes PVC Trunking and carries only the PVC items&rsquo; old names; the original keeps GI.</figcaption>
+          </figure>
+
           <h3>Approval, then Odoo</h3>
           <p>Nothing a reviewer sends changes the catalogue by itself. The admin sees each suggestion as before and after, with the reviewer&rsquo;s reason, and approves or rejects it with a note back. Approved suggestions are exported with the employee behind each one; a script run inside Odoo applies them and posts every suggestion in the product&rsquo;s chatter, linked to that employee, so the history stays with the product.</p>
           <figure class="case-media">
@@ -138,7 +146,7 @@
 
           <h3>Access and help</h3>
           <p>The site shows nothing before sign-in, and only the admin makes accounts. Passwords are hashed with PBKDF2-SHA256, the session is an HttpOnly, SameSite=Strict cookie, every write needs a same-origin header, and sign-in attempts are limited per address and username.</p>
-          <p>A help assistant answers 24 ready questions about the site in both languages, with no AI call behind it; the questions it cannot answer are kept for the admin. A WhatsApp button reaches the admin for a question or a complaint.</p>
+          <p>A help assistant answers 26 ready questions about the site in both languages, with no AI call behind it; the questions it cannot answer are kept for the admin. A WhatsApp button reaches the admin for a question or a complaint.</p>
           <figure class="case-media pair">
             <img src="../assets/item-master-review/en-phone-list.webp" width="585" height="1266" loading="lazy" decoding="async" alt="The catalogue on a phone: search box, filters button, the active section chip and product cards.">
             <img src="../assets/item-master-review/en-phone-item.webp" width="585" height="1266" loading="lazy" decoding="async" alt="An item on a phone: the Tape product with its photo and the fields stacked in one column.">
@@ -150,8 +158,8 @@
           <h2>The result</h2>
           <p>Live on production: 13 warehouses, 5 empty stores archived, and not one quantity or movement changed (on staging, 1,897 quantity lines and 10,298 movement lines were compared before and after). Forecast, incoming and replenishment now answer per site.</p>
           <p>8,901 store movements priced into 28 draft journal entries, with 1,298 stock lines flagged as having no cost for purchasing to price.</p>
-          <p>The review site is live on Cloudflare for the team: 1,681 products with 8,010 variants, 820 photos, and 62 work sections across 18 trades for the filters. Each person&rsquo;s count of suggestions shows on a team page, so the admin sees who is reviewing. 35 API checks cover sign-in, rights, conflicts and every kind of suggestion.</p>
-          <p>A 10-page user guide in Arabic and English comes with it, built from screenshots of a local copy. The screenshots here come from that copy too, signed in as a demo user.</p>
+          <p>The review site is live on Cloudflare for the team: 1,681 products with 8,010 variants, 820 photos, and 62 work sections across 18 trades for the filters. Each person&rsquo;s count of suggestions shows on a team page, so the admin sees who is reviewing. 70 API checks cover sign-in, rights, conflicts and every kind of suggestion, with 18 unit tests for the duplicate rules, the offline mock and the Odoo import.</p>
+          <p>A 12-page user guide in Arabic and English comes with it, built from screenshots of a local copy. The screenshots here come from that copy too, signed in as a demo user.</p>
         </section>
       </article>
       <aside class="case-side" aria-label="Project details">
