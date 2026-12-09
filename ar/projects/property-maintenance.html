@@ -19,14 +19,14 @@
 <meta property="og:url" content="https://znad-odoo-dev.github.io/ar/projects/property-maintenance.html">
 <meta property="og:locale" content="ar_AE">
 <meta property="og:locale:alternate" content="en_GB">
-<meta property="og:image" content="https://znad-odoo-dev.github.io/assets/og/ar/inventory.png">
+<meta property="og:image" content="https://znad-odoo-dev.github.io/assets/og/ar/property-maintenance.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="صيانة العقارات لمجموعة شركات: من بلاغ المستأجر إلى الفوترة بين الشركات">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="صيانة العقارات لمجموعة شركات: من بلاغ المستأجر إلى الفوترة بين الشركات">
 <meta name="twitter:description" content="شركة عقارية تؤجّر شققاً وفللاً ومكاتب ومحلات وغرف سكن عمال في ثلاث إمارات، وشركة صيانة شقيقة برخصة ورقم ضريبي مستقلين. الدورة كاملة على Odoo 19 بدون أي موديول مخصص: من تذكرة Helpdesk إلى مهمة Field Service، ثم المواد والعمالة على المبنى، وفوترة المستأجر، وفوترة شهرية بين شركات المجموعة.">
-<meta name="twitter:image" content="https://znad-odoo-dev.github.io/assets/og/ar/inventory.png">
+<meta name="twitter:image" content="https://znad-odoo-dev.github.io/assets/og/ar/property-maintenance.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230a0b0e'/%3E%3Cpath d='M28 28h8v44h-8z' fill='%23f0a73a'/%3E%3Cpath d='M46 28h8v30a14 14 0 0 1-14 14v-8a6 6 0 0 0 6-6z' fill='%23f0a73a'/%3E%3C/svg%3E">
 <meta name="color-scheme" content="light dark">
 <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"CreativeWork","name":"صيانة العقارات لمجموعة شركات: من بلاغ المستأجر إلى الفوترة بين الشركات","description":"شركة عقارية تؤجّر شققاً وفللاً ومكاتب ومحلات وغرف سكن عمال في ثلاث إمارات، وشركة صيانة شقيقة برخصة ورقم ضريبي مستقلين. الدورة كاملة على Odoo 19 بدون أي موديول مخصص: من تذكرة Helpdesk إلى مهمة Field Service، ثم المواد والعمالة على المبنى، وفوترة المستأجر، وفوترة شهرية بين شركات المجموعة.","url":"https://znad-odoo-dev.github.io/ar/projects/property-maintenance.html","image":"https://znad-odoo-dev.github.io/assets/og/ar/inventory.png","author":{"@type":"Person","name":"إبراهيم محمد الزناد","url":"https://znad-odoo-dev.github.io/ar/"},"keywords":"Odoo 19, Helpdesk, Field Service, Subscriptions, SLA, ضريبة القيمة المضافة, فوترة بين الشركات, صيانة عقارات, تعدد الشركات","inLanguage":"ar"}
+{"@context":"https://schema.org","@type":"CreativeWork","name":"صيانة العقارات لمجموعة شركات: من بلاغ المستأجر إلى الفوترة بين الشركات","description":"شركة عقارية تؤجّر شققاً وفللاً ومكاتب ومحلات وغرف سكن عمال في ثلاث إمارات، وشركة صيانة شقيقة برخصة ورقم ضريبي مستقلين. الدورة كاملة على Odoo 19 بدون أي موديول مخصص: من تذكرة Helpdesk إلى مهمة Field Service، ثم المواد والعمالة على المبنى، وفوترة المستأجر، وفوترة شهرية بين شركات المجموعة.","url":"https://znad-odoo-dev.github.io/ar/projects/property-maintenance.html","image":"https://znad-odoo-dev.github.io/assets/og/ar/property-maintenance.png","author":{"@type":"Person","name":"إبراهيم محمد الزناد","url":"https://znad-odoo-dev.github.io/ar/"},"keywords":"Odoo 19, Helpdesk, Field Service, Subscriptions, SLA, ضريبة القيمة المضافة, فوترة بين الشركات, صيانة عقارات, تعدد الشركات","inLanguage":"ar"}
 </script>
 <script>
 (function () { var d = document.documentElement; d.classList.add("js");
@@ -103,6 +103,10 @@
           <h2>الصيانة التصحيحية</h2>
           <p>تتحول تذكرة Helpdesk إلى مهمة Field Service بست مراحل: جديد، معيّن، قيد التنفيذ، بانتظار مواد، محلول، ملغى. وخمسة مستويات SLA: العاجل يبدأ العمل خلال 4 ساعات ويُحل خلال يوم عمل، والمرتفع خلال يومين، والعادي خلال 3 أيام، والمنخفض خلال 5 أيام عمل. وتتوقف ساعة SLA في مرحلة «بانتظار مواد».</p>
           <p>تأخذ التذكرة المبنى من الوحدة، والمستأجر ورقم العقد من الإيجار الساري، ويجري التوزيع تلقائياً وبتوازن بين مسؤولي التذاكر. والتذكرة على مبنى ما زال في فترة الضمان تُوسم «DLP / Warranty» ولا تُفوتر أبداً.</p>
+          <figure class="case-media">
+            <img src="../../assets/property-maintenance/sla.webp" width="1528" height="350" loading="lazy" decoding="async" alt="سياسات SLA الخمس لفريق الصيانة في Helpdesk مع الأولوية والمرحلة المطلوبة والمدة المسموحة.">
+            <figcaption>سياسات SLA الخمس لفريق الصيانة: العاجل يبدأ العمل عليه خلال 4 ساعات ويُحل خلال يوم عمل، والمرتفع والعادي والمنخفض خلال 2 و3 و5 أيام عمل. لقطات هذه الصفحة من النسخة التجريبية والأسماء مموّهة.</figcaption>
+          </figure>
         </section>
 
         <section>
@@ -113,6 +117,10 @@
         <section>
           <h2>العمالة</h2>
           <p>تُسجَّل ساعات المهمة على الحساب التحليلي للمبنى بكلفة ساعة الموظف المحسوبة تلقائياً من الراتب الإجمالي (الإجمالي ÷ 30 ÷ ساعات اليوم). ويستطيع فني أي شركة في المجموعة تسجيل ساعاته على مهام شركة الصيانة.</p>
+          <figure class="case-media">
+            <img src="../../assets/property-maintenance/task.webp" width="1384" height="712" loading="lazy" decoding="async" alt="مهمة Field Service فيها زر Issue Materials وسطرا ساعات عمل كل منهما 3 ساعات.">
+            <figcaption>مهمة Field Service الناتجة عن التذكرة: زر صرف المواد (Issue Materials)، وساعات الفنيين التي تُحمَّل على المبنى بكلفة ساعة كل فني.</figcaption>
+          </figure>
         </section>
 
         <section>
@@ -128,6 +136,10 @@
         <section>
           <h2>فوترة المستأجر</h2>
           <p>التذكرة القابلة للتحميل تنشئ فاتورة مسودة تصدرها الشركة المالكة بمنتج «Maintenance Charge to Tenant». والضريبة تتبع إمارة المبنى، لأن مكان التوريد هو العقار، لا عنوان المستأجر.</p>
+          <figure class="case-media">
+            <img src="../../assets/property-maintenance/tenant-invoice.webp" width="1384" height="726" loading="lazy" decoding="async" alt="فاتورة عميل مسودة بمنتج Maintenance Charge to Tenant: 300 درهم و5% ضريبة، المجموع 315 درهماً.">
+            <figcaption>الفاتورة المسودة التي تصدرها الشركة المالكة لتذكرة قابلة للتحميل: 300 و5% ضريبة إمارة المبنى، المجموع 315.</figcaption>
+          </figure>
         </section>
 
         <section>
@@ -137,6 +149,18 @@
           <p>(ب) إعادة تحميل الصيانة: شركة الصيانة تفوتر الشركة المالكة بالكلفة، بسطر لكل مبنى، وبضريبة إمارة المبنى وحسابه التحليلي.</p>
           <p>(ج) ترحيل أي من الفاتورتين ينشئ فاتورة المورّد المقابلة كمسودة لدى الشركة المستلمة بضريبة المدخلات الصحيحة. وفاتورة العمالة بلا حساب تحليلي لأن الساعات محمّلة على المباني أصلاً. وبقي خيار Odoo العام لتوليد فواتير الشركات الشقيقة معطلاً لأنه كان سينسخ كل فاتورة في المجموعة.</p>
           <p>مثال من الاختبار: فاتورة المستأجر 300 + 15 ضريبة؛ مواد 12 + عمالة 120 ← فاتورة إعادة تحميل 132 + 6.60 ضريبة ← فاتورة المورّد لدى المالكة 132 + 6.60 ضريبة مدخلات؛ فاتورة العمالة 87.51 + 4.38 ضريبة.</p>
+          <figure class="case-media">
+            <img src="../../assets/property-maintenance/recharge-invoice.webp" width="1384" height="732" loading="lazy" decoding="async" alt="فاتورة مرحّلة من شركة الصيانة إلى الشركة المالكة: سطر إعادة تحميل صيانة بقيمة 132 درهماً مع ضريبة الشارقة 5%.">
+            <figcaption>فاتورة إعادة التحميل الشهرية من شركة الصيانة إلى الشركة المالكة: سطر لكل مبنى بالكلفة، 132 و6.60 ضريبة إمارة المبنى.</figcaption>
+          </figure>
+          <figure class="case-media">
+            <img src="../../assets/property-maintenance/landlord-bill.webp" width="1384" height="732" loading="lazy" decoding="async" alt="فاتورة مورّد مسودة لدى الشركة المالكة بنفس المرجع: 132 درهماً على حساب مصروف الصيانة مع ضريبة مدخلات 5%.">
+            <figcaption>ترحيلها أنشأ هذه الفاتورة المسودة في دفاتر الشركة المالكة: نفس 132 و6.60 ضريبة مدخلات، على حساب مصروف الصيانة والحساب التحليلي للمبنى.</figcaption>
+          </figure>
+          <figure class="case-media">
+            <img src="../../assets/property-maintenance/manpower-invoice.webp" width="1384" height="732" loading="lazy" decoding="async" alt="فاتورة عمالة مرحّلة من شركة كفيلة: سطر واحد بقيمة 87.51 درهماً مع ضريبة 5%.">
+            <figcaption>فاتورة العمالة من الشركة الكفيلة إلى شركة الصيانة: سطر لكل موظف بالكلفة، 87.51 و4.38 ضريبة، على حساب الإيراد الخاص بالشركة الكفيلة.</figcaption>
+          </figure>
         </section>
 
         <section>
