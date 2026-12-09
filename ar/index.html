@@ -642,27 +642,51 @@
 
         <article class="card span-2" id="joinery-site" data-cats="web">
           <figure class="shot">
-            <img src="../assets/site-royal-wooden.webp" width="1200" height="900" loading="lazy" decoding="async"
-                 alt="الصفحة الرئيسية لموقع مصنع النجارة الخشبية: صورة بملء الشاشة لمدخل خشبي مضاء خلف العنوان Crafted for Architecture.">
+            <img src="../assets/sites/royalwooden-ar-card.webp" width="1200" height="900" loading="lazy" decoding="async"
+                 alt="الصفحة الرئيسية لموقع مصنع النجارة، النسخة الإنجليزية، على تطبيق الموقع الإلكتروني في Odoo 19.">
           </figure>
           <div class="card-top">
-            <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.2" y="2.8" width="13.6" height="18.4" rx="1.2"/><path d="M12 2.8v18.4"/><path d="M9.4 12.6h.01M14.6 12.6h.01"/></svg></div>
-            <span class="platform">Astro</span>
+            <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.6"/><path d="M8 21h8M12 17v4"/></svg></div>
+            <span class="platform">Odoo 19 Website</span>
           </div>
           <h3><a href="projects/joinery-site.html">موقع مصنع نجارة خشبية</a></h3>
-          <p class="sum">موقع تحريري لمصنع إماراتي للأبواب والنوافذ الخشبية والأعمال الخشبية المعمارية حسب الطلب.</p>
+          <p class="sum">موقع ثنائي اللغة لمصنع نجارة في الإمارات، بُني على Odoo 19 فيصل كل طلب من نموذج التواصل كعميل محتمل في CRM.</p>
           <dl class="pbr">
-            <div><dt>المشكلة</dt><dd>يحتاج مصنع يبيع الحرفة للمعماريين إلى موقع سريع وفوتوغرافي، ونص يمكن تحريره من دون لمس التخطيط.</dd></div>
-            <div><dt>ما بنيته</dt><dd>موقع Astro ثابت: المحتوى في ملفات بيانات منمّطة، والصور محسّنة إلى WebP مع srcset متجاوبة عند البناء، وIntersectionObserver واحد للحركة، وبيانات منظمة وخريطة موقع مولَّدة.</dd></div>
-            <div><dt>النتيجة</dt><dd>الصفحة الرئيسية 53&nbsp;KB من HTML فوق 34&nbsp;KB من CSS، مع 2&nbsp;KB من JavaScript ولا إطار عمل خلفها.</dd></div>
+            <div><dt>المشكلة</dt><dd>يحتاج مصنع نجارة يبيع للمعماريين والمطورين إلى موقع بالإنجليزية والعربية يشبه حرفته لا قالباً جاهزاً، ويُدخل الاستفسارات مباشرة في نظام فريق المبيعات بدل صندوق بريد مشترك.</dd></div>
+            <div><dt>ما بنيته</dt><dd>تطبيق الموقع الإلكتروني في Odoo 19 بتصميم خاص، بالإنجليزية والعربية (من اليمين إلى اليسار). تصل استفسارات نموذج التواصل كعملاء محتملين في Odoo CRM، ولا تُحمَّل الخريطة إلا بعد موافقة الزائر، وسكربت قابل لإعادة التشغيل يعيد بناء كل صفحة من حزمة محتوى.</dd></div>
+            <div><dt>النتيجة</dt><dd>موقع مباشر ثنائي اللغة على Odoo 19 تتحول فيه الاستفسارات إلى عملاء محتملين في CRM، ويمكن إعادة بنائه كله من حزمة المحتوى من دون فقدان الصور المرفوعة.</dd></div>
           </dl>
-          <ul class="figs" aria-label="أرقام"><li><b>53 KB</b><span>HTML للصفحة الرئيسية</span></li><li><b>34 KB</b><span>CSS</span></li><li><b>2 KB</b><span>JavaScript</span></li></ul>
-          <div class="badges"><span>Astro</span><span>TypeScript</span><span>مخرجات ثابتة</span><span>تحسين الصور</span><span>SEO</span><span>إتاحة الوصول</span></div>
+          <ul class="figs" aria-label="أرقام"><li><b>14</b><span>صفحة</span></li><li><b>2</b><span>لغتان، إحداهما من اليمين</span></li><li><b>19</b><span>إصدار Odoo</span></li></ul>
+          <div class="badges"><span>موقع Odoo 19</span><span>Odoo CRM</span><span>عربي RTL</span><span>SEO</span><span>موافقة ملفات الارتباط</span><span>خطوط مستضافة ذاتياً</span></div>
           <div class="card-foot">
             <a class="ghost-link read-link" href="projects/joinery-site.html" aria-label="اقرأ دراسة الحالة: موقع مصنع نجارة خشبية">اقرأ دراسة الحالة<svg class="i i-flip" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
             <button class="copy-link" type="button" data-copy="https://znad-odoo-dev.github.io/ar/projects/joinery-site.html" aria-label="نسخ رابط موقع مصنع نجارة خشبية"><svg class="i no" aria-hidden="true" focusable="false"><use href="#i-link"/></svg><svg class="i ok" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="label">نسخ الرابط</span></button>
-            <a class="ghost-link" href="https://znad-odoo-dev.github.io/royal-wooden/" aria-label="عرض الموقع المباشر: موقع مصنع نجارة خشبية"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-ext"/></svg>عرض الموقع المباشر</a>
-            <a class="ghost-link" href="https://github.com/Znad-Odoo-DEV/royal-wooden" aria-label="الشيفرة: موقع مصنع نجارة خشبية"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-gh"/></svg>الشيفرة</a>
+            <a class="ghost-link" href="https://royalwooden.odoo.com/ar" aria-label="عرض الموقع المباشر: موقع مصنع نجارة خشبية"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-ext"/></svg>عرض الموقع المباشر</a>
+          </div>
+        </article>
+
+        <article class="card span-2" id="mep-site" data-cats="web">
+          <figure class="shot">
+            <img src="../assets/sites/royalarrow-ar-card.webp" width="1200" height="900" loading="lazy" decoding="async"
+                 alt="الصفحة الرئيسية لموقع المقاول الكهروميكانيكي، النسخة الإنجليزية، بشبكة مخططات ورسم مقطع لمبنى.">
+          </figure>
+          <div class="card-top">
+            <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.6"/><path d="M8 21h8M12 17v4"/></svg></div>
+            <span class="platform">Odoo 19 Website</span>
+          </div>
+          <h3><a href="projects/mep-site.html">موقع شركة مقاولات كهروميكانيكية</a></h3>
+          <p class="sum">موقع ثنائي اللغة لمقاول كهروميكانيكي في دبي بمظهر رسم هندسي أصلي، بُني على Odoo 19 فيصل الاستفسارات كعملاء محتملين في CRM.</p>
+          <dl class="pbr">
+            <div><dt>المشكلة</dt><dd>يحتاج مقاول كهروميكانيكي يقدم أعمال الكهرباء والتيار الخفيف والتكييف والسباكة والصرف ومكافحة الحريق كحزمة واحدة متكاملة إلى موقع بالإنجليزية والعربية يشبه العمل الهندسي، ويتكلم بمصطلحات المهنة، ويرسل الاستفسارات مباشرة إلى نظام المبيعات.</dd></div>
+            <div><dt>ما بنيته</dt><dd>تطبيق الموقع الإلكتروني في Odoo 19 بمظهر مخططات أصلي ورسم مقطع لمبنى، بالإنجليزية والعربية (من اليمين إلى اليسار). تصل الاستفسارات كعملاء محتملين في Odoo CRM، ولا تُحمَّل الخريطة إلا بعد الموافقة، وسكربت قابل لإعادة التشغيل يعيد بناء كل صفحة من حزمة محتوى.</dd></div>
+            <div><dt>النتيجة</dt><dd>موقع مباشر ثنائي اللغة على Odoo 19 بهوية رسم فني خاصة، تتحول فيه الاستفسارات إلى عملاء محتملين في CRM، ويمكن إعادة بنائه كله من حزمة المحتوى.</dd></div>
+          </dl>
+          <ul class="figs" aria-label="أرقام"><li><b>16</b><span>صفحة</span></li><li><b>5</b><span>خطوط خدمة</span></li><li><b>2</b><span>لغتان</span></li></ul>
+          <div class="badges"><span>موقع Odoo 19</span><span>Odoo CRM</span><span>عربي RTL</span><span>رسم SVG</span><span>SEO</span><span>موافقة ملفات الارتباط</span></div>
+          <div class="card-foot">
+            <a class="ghost-link read-link" href="projects/mep-site.html" aria-label="اقرأ دراسة الحالة: موقع شركة مقاولات كهروميكانيكية">اقرأ دراسة الحالة<svg class="i i-flip" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            <button class="copy-link" type="button" data-copy="https://znad-odoo-dev.github.io/ar/projects/mep-site.html" aria-label="نسخ رابط موقع شركة مقاولات كهروميكانيكية"><svg class="i no" aria-hidden="true" focusable="false"><use href="#i-link"/></svg><svg class="i ok" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="label">نسخ الرابط</span></button>
+            <a class="ghost-link" href="https://royalarrow.odoo.com/ar" aria-label="عرض الموقع المباشر: موقع شركة مقاولات كهروميكانيكية"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-ext"/></svg>عرض الموقع المباشر</a>
           </div>
         </article>
 
