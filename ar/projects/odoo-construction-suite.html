@@ -85,6 +85,10 @@
   <section class="case-body">
     <div class="wrap case-grid">
       <article class="case-main">
+        <figure class="case-media">
+        <img src="../../assets/progress-planning/stills/part-07-dashboard.webp" width="1600" height="900" fetchpriority="high" alt="لوحة المشروع: قيمة الجدول والتكلفة المقدرة والفعلية والقيمة المكتسبة وCPI وSPI والتكلفة عند الإنجاز ومنحنى S.">
+        <figcaption>لوحة المشروع: القيمة المكتسبة وCPI وSPI والتكلفة عند الإنجاز ومنحنى S.</figcaption>
+        </figure>
         <section>
           <h2>المشكلة</h2>
           <p>يعمل مقاول الإنشاءات بين الورق وجداول البيانات ورسائل المحادثة، ويحمل كلٌّ منها جزءاً من الحقيقة:</p>
@@ -111,6 +115,46 @@
             <li><strong>الحضور والرواتب (الإمارات).</strong></li>
           </ul>
           <p>الوحدات الخمس عشرة: <code>construction_project</code>, <code>construction_boq</code>, <code>construction_planning</code>, <code>construction_progress</code>, <code>construction_progress_planning</code>, <code>construction_subcontract</code>, <code>construction_subcontract_boq</code>, <code>construction_subcontract_order</code>, <code>construction_requests</code>, <code>construction_requests_subcontract</code>, <code>construction_requests_purchase</code>, <code>construction_requests_payroll</code>, <code>construction_store</code>, <code>construction_attendance</code>, <code>construction_payroll</code>. أما باحث المنتجات الذكي فمستودع مستقل: <a href="https://github.com/Znad-Odoo-DEV/construction_product_finder">construction_product_finder</a>.</p>
+        </section>
+
+        <section>
+          <h2>الحزمة في لقطات</h2>
+        <figure class="case-media">
+        <img src="../../assets/progress-planning/stills/part-01-boq.webp" width="1600" height="900" loading="lazy" decoding="async" alt="جدول كميات المشروع التجريبي: جداول بحسب الحرفة، ولكل بند وحدته وكميته وسعر بيعه وسعر ميزانيته.">
+        <figcaption>جدول كميات (BOQ) المشروع التجريبي، تحفظه وحدة المشاريع وجدول الكميات. <a href="planning.html">دراسة الحالة: التخطيط والتقدّم</a></figcaption>
+        </figure>
+        <figure class="case-media">
+        <img src="../../assets/progress-planning/stills/part-02-progress.webp" width="1600" height="900" loading="lazy" decoding="async" alt="قياس تقدم لشهر واحد: سطر لكل بند ومنطقة، مع عمود المحتسب سابقاً وكمية هذه الفترة.">
+        <figcaption>قياس التقدّم الشهري قياساً إلى جدول الكميات، من وحدة التخطيط والتقدّم. <a href="planning.html">دراسة الحالة: التخطيط والتقدّم</a></figcaption>
+        </figure>
+        <figure class="case-media">
+        <img src="../../assets/progress-planning/stills/part-03-request.webp" width="1600" height="900" loading="lazy" decoding="async" alt="طلب مواد: كمية الجدول وما طُلب قبلاً والرصيد في كل سطر.">
+        <figcaption>طلب مواد يعرض كمية الجدول وما طُلب قبلاً والرصيد، من وحدة الطلبات. <a href="requests.html">دراسة الحالة: الطلبات</a></figcaption>
+        </figure>
+        <figure class="case-media">
+        <img src="../../assets/progress-planning/stills/part-03-order.webp" width="1600" height="900" loading="lazy" decoding="async" alt="أمر الشراء الناتج عن طلب المواد: سطره يحمل بند الجدول، ويُسلَّم إلى مخزن الموقع.">
+        <figcaption>أمر الشراء الناتج عن ذلك الطلب، ما زال مرتبطاً ببند الجدول ويُسلَّم إلى مخزن الموقع. <a href="requests.html">دراسة الحالة: الطلبات</a></figcaption>
+        </figure>
+        <figure class="case-media">
+        <img src="../../assets/progress-planning/stills/part-03-issue.webp" width="1600" height="900" loading="lazy" decoding="async" alt="تقرير BOQ Cost Control: التكلفة المقدرة والمواد المصروفة والنسبة المستهلكة لكل بند.">
+        <figcaption>تقرير BOQ Cost Control الذي يقابل المواد المصروفة من مخزن الموقع بتقدير كل بند. <a href="requests.html">دراسة الحالة: الطلبات</a></figcaption>
+        </figure>
+        <figure class="case-media">
+        <img src="../../assets/progress-planning/stills/part-04-certificate.webp" width="1600" height="900" loading="lazy" decoding="async" alt="شهادة الدفع المرحلية مطبوعة من قياس معتمد: العمل المنجز والاستقطاعات وصافي المعتمد.">
+        <figcaption>شهادة الدفع المرحلية للعميل، مطبوعة من قياس معتمد مع استقطاعاتها. <a href="planning.html">دراسة الحالة: التخطيط والتقدّم</a></figcaption>
+        </figure>
+        <figure class="case-media">
+        <img src="../../assets/progress-planning/stills/part-05-subcontract.webp" width="1600" height="900" loading="lazy" decoding="async" alt="عقد الباطن: سطور من الجدول بأسعار المقاول والهامش بجانب كل سطر.">
+        <figcaption>عقد باطن مبني من جدول الكميات، بأسعار المقاول والهامش بجانب كل سطر، من وحدة مقاولي الباطن. <a href="subcontracting.html">دراسة الحالة: مقاولو الباطن</a></figcaption>
+        </figure>
+        <figure class="case-media">
+        <img src="../../assets/progress-planning/stills/part-05-certificate.webp" width="1600" height="900" loading="lazy" decoding="async" alt="شهادة الدفع باستقطاعاتها وفاتورة المورّد المنشأة منها.">
+        <figcaption>شهادة دفع مقاول الباطن باستقطاعاتها، وفاتورة المورّد المنشأة منها. <a href="subcontracting.html">دراسة الحالة: مقاولو الباطن</a></figcaption>
+        </figure>
+        <figure class="case-media">
+        <img src="../../assets/progress-planning/stills/part-06-labour.webp" width="1600" height="900" loading="lazy" decoding="async" alt="مهمة موقع مع فريق عمالها وبند الجدول ونشاط البرنامج والمنطقة، وتكلفة العمالة المحسوبة من سجلات الوقت.">
+        <figcaption>مهمة موقع تُحسب تكلفة عمالتها من سجلات الوقت (timesheets)، من وحدة التخطيط والتقدّم. <a href="planning.html">دراسة الحالة: التخطيط والتقدّم</a></figcaption>
+        </figure>
         </section>
 
         <section>
