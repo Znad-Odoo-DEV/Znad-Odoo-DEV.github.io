@@ -98,7 +98,19 @@
           <h2>What I built</h2>
           <p>A conversational product search built into Odoo 19, delivered as a native module: OWL components in the web client, the ORM and PostgreSQL for retrieval, security groups and record rules for access, a configurable terminology model seeded with 197 trade terms, and an audit log with retention. Each user can switch it on or off from their own menu.</p>
           <p>The AI architecture keeps the language model out of the database. A deterministic engine understands the request, retrieves a bounded set of candidates as the person asking, and scores them; the model only re-ranks that set through a strict JSON schema the server validates, so it can never invent a product or bypass a rule. There are no embeddings or vector store: names this short are better served by terms and sizes.</p>
+          <figure class="case-media">
+            <img src="../assets/product-finder/arabic-query.webp" width="1600" height="948" loading="lazy" decoding="async" alt="An Arabic request for a 10 mm four-core copper cable: the finder answers in Arabic and lists the best matches first, each with its match percentage, code, category, unit, quantity on hand and an Open Product button.">
+            <figcaption>An Arabic request for a 10 mm four-core copper cable: the finder answers in Arabic and lists the best matches first, each with its match percentage, code, category, unit, quantity on hand and an Open Product button.</figcaption>
+          </figure>
+          <figure class="case-media">
+            <img src="../assets/product-finder/english-followup.webp" width="1600" height="1480" loading="lazy" decoding="async" alt="An English conversation with a follow-up: “pvc elbow 4 inch” returns the best matches and similar products, then “2 inch” returns the closest existing products, with a line saying that no exact product was found.">
+            <figcaption>An English conversation with a follow-up: “pvc elbow 4 inch” returns the best matches and similar products, then “2 inch” returns the closest existing products, with a line saying that no exact product was found.</figcaption>
+          </figure>
           <p>Document reading follows the same pattern for supplier quotations. A photo or a PDF becomes its lines in one extraction call, and each line gets its three closest products; a PDF with a text layer is read without any AI call at all.</p>
+          <figure class="case-media">
+            <img src="../assets/product-finder/quotation-pdf.webp" width="1600" height="948" loading="lazy" decoding="async" alt="A supplier quotation in PDF, read line by line: each line lists its closest products with the match percentage, code and quantity on hand.">
+            <figcaption>A supplier quotation in PDF, read line by line: each line lists its closest products with the match percentage, code and quantity on hand.</figcaption>
+          </figure>
           <p>Providers are an interface, not a dependency: Anthropic and Google Gemini today, another vendor tomorrow, with token use, timeouts and failure modes handled so the assistant always answers. A Test connection button says whether the key works and, when it does not, why.</p>
         </section>
 
