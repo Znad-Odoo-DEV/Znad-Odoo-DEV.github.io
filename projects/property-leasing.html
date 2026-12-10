@@ -100,10 +100,29 @@
           <p>A lease is a recurring contract: a plan, invoices on a schedule, a renewal and a close. That is what Odoo Subscriptions does, so a lease is a subscription and the app&rsquo;s own screens and reports work on it; monthly recurring revenue counts the rent only. Odoo Rental is built around picking up and returning goods, which a flat never does.</p>
         </section>
 
+        <section id="flow">
+          <h2>The flow, from lease to reports</h2>
+          <ol>
+            <li><a href="#units">Create the lease</a>: tenant, plan, a rent line per unit, deposit and fees.</li>
+            <li><a href="#vacancy">Confirm it</a>: its units turn Leased.</li>
+            <li><a href="#cheques">Enter the cheques</a> as drafts, the register of cheques in the safe.</li>
+            <li><a href="#building">First invoice</a>: rent, deposit and fees, with the emirate&rsquo;s VAT and rent on each building.</li>
+            <li><a href="#building">Rent deferred</a> and released to income month by month.</li>
+            <li><a href="#cheques">On each due date</a>, confirm the cheque: booked and matched with the invoice; the bank statement clears it.</li>
+            <li>Next invoices follow the plan, every quarter for 4 cheques a year.</li>
+            <li><a href="#renewal">120 days before the end</a>, a renewal to-do; Renew keeps the units, Close sets them vacant.</li>
+            <li><a href="#reports">Reports</a>: recurring revenue, deferred revenue, income by building, the VAT return.</li>
+          </ol>
+        </section>
+
         <section id="units">
           <h2>One unit or several</h2>
           <p>Each rent line carries its unit, so a company renting several flats signs one lease and a single tenant signs a lease of one line. The lease shows its units and, when they share one, its building.</p>
           <p>All units of a lease must be in one emirate, because VAT follows the property. A lease that mixes emirates is refused, with the reason.</p>
+          <figure class="case-media">
+            <img src="../assets/property-leasing/lease.webp" width="1200" height="670" loading="lazy" decoding="async" alt="A lease of two units in Sharjah: each rent line carries its unit, the admin fee and the deposit are billed once, and the lease takes the Sharjah fiscal position. Screens on this page are from the staging copy, with a test tenant and the names of buildings blurred.">
+            <figcaption>A lease of two units in Sharjah: each rent line carries its unit, the admin fee and the deposit are billed once, and the lease takes the Sharjah fiscal position. Screens on this page are from the staging copy, with a test tenant and the names of buildings blurred.</figcaption>
+          </figure>
         </section>
 
         <section id="plans">
@@ -118,6 +137,18 @@
           <h2>Rent on the building</h2>
           <p>The lease takes the fiscal position of its emirate, so each invoice lands in the right box of the VAT return. Each rent line goes to the analytic account of its unit&rsquo;s building; a line without a unit, such as the admin fee of a two-unit lease, is split evenly over the lease&rsquo;s buildings.</p>
           <p>Rent is recognised month by month as deferred revenue, so a quarterly cheque does not show a quarter&rsquo;s income in one month.</p>
+          <figure class="case-media">
+            <img src="../assets/property-leasing/invoice.webp" width="1200" height="690" loading="lazy" decoding="async" alt="The first invoice: January to March rent on each unit’s building, 5% VAT on the admin fee only, the deposit without VAT. The first cheque paid it.">
+            <figcaption>The first invoice: January to March rent on each unit&rsquo;s building, 5% VAT on the admin fee only, the deposit without VAT. The first cheque paid it.</figcaption>
+          </figure>
+          <figure class="case-media">
+            <img src="../assets/property-leasing/journal-items.webp" width="1200" height="678" loading="lazy" decoding="async" alt="Its journal items: rent on the rental income account in the exempt box of the VAT return, the deposit on the tenants’ deposits liability, the admin fee’s VAT on output VAT.">
+            <figcaption>Its journal items: rent on the rental income account in the exempt box of the VAT return, the deposit on the tenants&rsquo; deposits liability, the admin fee&rsquo;s VAT on output VAT.</figcaption>
+          </figure>
+          <figure class="case-media">
+            <img src="../assets/property-leasing/deferrals.webp" width="1100" height="690" loading="lazy" decoding="async" alt="The deferral entries: on the invoice date the quarter’s rent moves to deferred revenue, then one release a month brings it back to income.">
+            <figcaption>The deferral entries: on the invoice date the quarter&rsquo;s rent moves to deferred revenue, then one release a month brings it back to income.</figcaption>
+          </figure>
         </section>
 
         <section id="charges">
@@ -128,11 +159,27 @@
         <section id="vacancy">
           <h2>Vacant or leased</h2>
           <p>Every rentable unit shows its status, its current lease, the tenant and the lease end, computed from its leases and never written in the unit&rsquo;s chatter. Filters list the vacant units by building and the leases ending within 90 days. Of 1,330 units, 1,255 are rentable; the other 75 sit in categories that are not rented out, such as common areas.</p>
+          <figure class="case-media">
+            <img src="../assets/property-leasing/units.webp" width="1172" height="558" loading="lazy" decoding="async" alt="The units grouped by occupancy: the leased ones with their tenant and lease end, the vacant ones below.">
+            <figcaption>The units grouped by occupancy: the leased ones with their tenant and lease end, the vacant ones below.</figcaption>
+          </figure>
+          <figure class="case-media">
+            <img src="../assets/property-leasing/unit.webp" width="1200" height="658" loading="lazy" decoding="async" alt="A leased unit: its status, tenant, current lease and lease end, and every lease it has been on, the renewal quotation included.">
+            <figcaption>A leased unit: its status, tenant, current lease and lease end, and every lease it has been on, the renewal quotation included.</figcaption>
+          </figure>
         </section>
 
         <section id="renewal">
           <h2>Renewal</h2>
           <p>The leasing officer gets a to-do 120 days before a lease ends, ahead of the 90 days&rsquo; notice Dubai law requires for new terms (Law 26/2007, Art. 14). Renew keeps every unit of the lease.</p>
+          <figure class="case-media">
+            <img src="../assets/property-leasing/renewal-todo.webp" width="1528" height="598" loading="lazy" decoding="async" alt="The renewal to-do on a lease, assigned to the leasing officer ahead of the end date.">
+            <figcaption>The renewal to-do on a lease, assigned to the leasing officer ahead of the end date.</figcaption>
+          </figure>
+          <figure class="case-media">
+            <img src="../assets/property-leasing/renewal.webp" width="1528" height="690" loading="lazy" decoding="async" alt="The renewal quotation keeps both units and their rent; the chatter links it to the lease it renews.">
+            <figcaption>The renewal quotation keeps both units and their rent; the chatter links it to the lease it renews.</figcaption>
+          </figure>
         </section>
 
         <section id="cheques">
@@ -142,6 +189,27 @@
             <li><b>On the due date</b>, the accountant confirms the cheque. It is booked on the post-dated cheques account and matched with the tenant&rsquo;s open invoice automatically: the lease named on the cheque with the same amount first, then the same amount, then the oldest open invoice.</li>
             <li><b>At the bank</b>, the statement line clears it.</li>
           </ul>
+          <figure class="case-media">
+            <img src="../assets/property-leasing/cheques-in-safe.webp" width="1528" height="443" loading="lazy" decoding="async" alt="Customer payments filtered on Cheques in safe (PDC): the lease’s next cheque, a draft that posts nothing until its due date.">
+            <figcaption>Customer payments filtered on Cheques in safe (PDC): the lease&rsquo;s next cheque, a draft that posts nothing until its due date.</figcaption>
+          </figure>
+          <figure class="case-media">
+            <img src="../assets/property-leasing/cheque-entry.webp" width="1200" height="498" loading="lazy" decoding="async" alt="The first cheque confirmed on its due date: post-dated cheques received debited, the tenant’s receivable credited and matched with the invoice.">
+            <figcaption>The first cheque confirmed on its due date: post-dated cheques received debited, the tenant&rsquo;s receivable credited and matched with the invoice.</figcaption>
+          </figure>
+        </section>
+
+        <section id="reports">
+          <h2>Reports</h2>
+          <p>Odoo&rsquo;s own reports read the leases as they are, with nothing to build: recurring revenue per lease in Subscriptions, the deferred revenue report, income per building in the analytic report, and the VAT return boxes from the fiscal positions.</p>
+          <figure class="case-media">
+            <img src="../assets/property-leasing/mrr.webp" width="1325" height="475" loading="lazy" decoding="async" alt="Subscriptions analysis: monthly and yearly recurring revenue per lease. The two-unit lease counts 6,000 a month, its rent only.">
+            <figcaption>Subscriptions analysis: monthly and yearly recurring revenue per lease. The two-unit lease counts 6,000 a month, its rent only.</figcaption>
+          </figure>
+          <figure class="case-media">
+            <img src="../assets/property-leasing/deferred-report.webp" width="1568" height="257" loading="lazy" decoding="async" alt="The deferred revenue report: rent deferred, recognised in the period and left for later.">
+            <figcaption>The deferred revenue report: rent deferred, recognised in the period and left for later.</figcaption>
+          </figure>
         </section>
 
         <section>
