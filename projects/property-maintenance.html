@@ -142,18 +142,8 @@
         </section>
 
         <section id="leases">
-          <h2>Leases (Subscriptions)</h2>
-          <p>A lease is a subscription in Odoo&rsquo;s own Subscriptions app, with no rental module.</p>
-          <ul>
-            <li><b>One unit or several.</b> Each rent line carries its unit, so a company renting several flats signs one lease. All units of a lease must be in one emirate, because VAT follows the property; a lease that mixes emirates is refused, with the reason.</li>
-            <li><b>Plans and products.</b> Rent plans by number of cheques (1, 2, 3, 4, 6 or 12 a year), and rent products by unit type: residential exempt; the first lease of a residential unit in a new building, within 3 years of completion, zero-rated (UAE VAT Decree-Law 8/2017, Art. 45(9)); commercial and warehouse units at 5%.</li>
-            <li><b>Rent on the building.</b> The lease takes its emirate&rsquo;s fiscal position, each rent line goes to the analytic account of its unit&rsquo;s building, and the rent is recognised month by month as deferred revenue.</li>
-            <li><b>One-time charges on the first invoice.</b> The refundable security deposit goes to a liability account without VAT, so it never shows as building income. The tenancy registration fee (Ejari / Tawtheeq), admin fee and leasing commission are billed once.</li>
-            <li><b>Vacant or leased.</b> Every rentable unit shows its status, current tenant and lease end, computed from its leases and never written in the unit&rsquo;s chatter. Filters list the vacant units by building and the leases ending within 90 days.</li>
-            <li><b>Renewal.</b> The leasing officer gets a to-do 120 days before a lease ends, ahead of the 90 days&rsquo; notice Dubai law requires for new terms (Law 26/2007, Art. 14). Renew keeps every unit of the lease.</li>
-            <li><b>Post-dated cheques.</b> Each cheque is entered when the lease is signed, as a draft payment with its number and due date: the drafts are the register of cheques in the safe and post nothing. On the due date the accountant confirms it: it is booked on the post-dated cheques account, matched with the tenant&rsquo;s open invoice automatically, and cleared by the bank statement.</li>
-            <li><b>Maintenance knows the tenant.</b> A ticket on any unit of a lease takes its tenant and contract number.</li>
-          </ul>
+          <h2>Leases</h2>
+          <p>The leases run in Odoo Subscriptions and have their own case study: <a href="property-leasing.html">Property leasing in Odoo Subscriptions</a>. A ticket on any unit of a lease takes its tenant and contract number.</p>
         </section>
 
         <section>
@@ -206,13 +196,13 @@
 
         <section>
           <h2>The result</h2>
-          <p>22 buildings, 1,330 units and 3 emirates, and the full accounting cycle tested on a staging copy before production. The lease cycle (one or several units per lease, deposit and fees, vacancy, renewal, cheques booked on their due date) was tested the same way before it went live.</p>
+          <p>22 buildings, 1,330 units and 3 emirates, and the full accounting cycle tested on a staging copy before production. The leases, tested the same way, have <a href="property-leasing.html">their own case study</a>.</p>
         </section>
       </article>
       <aside class="case-side" aria-label="Project details">
         <div class="side-box">
           <h2>Stack</h2>
-          <div class="badges"><span>Helpdesk</span><span>Field Service</span><span>Maintenance</span><span>Subscriptions</span><span>Deferred revenue</span><span>Analytic accounts</span><span>Fiscal positions</span><span>UAE VAT</span><span>Inter-company</span><span>Multi-company</span></div>
+          <div class="badges"><span>Helpdesk</span><span>Field Service</span><span>Maintenance</span><span>Subscriptions</span><span>Analytic accounts</span><span>Fiscal positions</span><span>UAE VAT</span><span>Inter-company</span><span>Multi-company</span></div>
         </div>
         <div class="side-box">
           <h2>Want something like this?</h2>
@@ -233,7 +223,7 @@
       <div class="more-grid">
         <a href="subcontracting.html"><b>Subcontracting &amp; payment certificates</b><span>What a subcontractor claims, against what was agreed and what the site measured.</span></a>
         <a href="requests.html"><b>Internal requests &amp; approvals</b><span>An approval and its consequence that cannot drift apart: granted but never paid is a state the data will not hold.</span></a>
-        <a href="planning.html"><b>Construction progress &amp; planning suite</b><span>Priced, programmed and measured: one chain of figures for a construction job, none of them stored twice.</span></a>
+        <a href="property-leasing.html"><b>Property leasing in Odoo Subscriptions</b><span>From lease to post-dated cheque: rent by building, deposits, vacancy and renewal.</span></a>
       </div>
       <div class="cta-row">
         <a class="btn btn-ghost" href="../index.html#work"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-back"/></svg>Back to the portfolio</a>

@@ -374,7 +374,7 @@
           <p class="sum">شركة عقارية تؤجّر شققاً وفللاً ومكاتب ومحلات وغرف سكن عمال في ثلاث إمارات عبر تطبيق Subscriptions في Odoo، وشركة صيانة شقيقة برخصة ورقم ضريبي مستقلين. الدورة كاملة على Odoo 19 بدون أي موديول مخصص: عقود الإيجار والشيكات المؤجلة، ومن تذكرة Helpdesk إلى مهمة Field Service، ثم المواد والعمالة على المبنى، وفوترة المستأجر، وفوترة شهرية بين شركات المجموعة.</p>
           <dl class="pbr">
             <div><dt>المشكلة</dt><dd>شركة عقارية تؤجّر شققاً وفللاً ومكاتب ومحلات وغرف سكن عمال في دبي والشارقة وعجمان. تتولى الصيانة شركة شقيقة برخصة ورقم ضريبي مستقلين، والفنيون على كفالة شركات أخرى في المجموعة. المطلوب: أن يصل كل درهم صيانة إلى المبنى الصحيح، وأن يُفوتر المستأجر بشكل صحيح، وأن تبقى دفاتر كل شركة سليمة.</dd></div>
-            <div><dt>ما بنيته</dt><dd>الدورة كاملة على Odoo 19 بدون أي موديول مخصص، بالإعدادات وسكربتات قابلة لإعادة التشغيل فقط: عقود إيجار بوحدة أو أكثر، والتأمينات، والشواغر، والتجديد، والشيكات المؤجلة، والتذاكر، والمواد، والعمالة، والفوترة بين شركات المجموعة.</dd></div>
+            <div><dt>ما بنيته</dt><dd>الدورة كاملة على Odoo 19 بدون أي موديول مخصص، بالإعدادات وسكربتات قابلة لإعادة التشغيل فقط: التذاكر، والمواد، والعمالة، وفوترة المستأجر، والفوترة بين شركات المجموعة. ولعقود الإيجار بطاقة خاصة.</dd></div>
             <div><dt>النتيجة</dt><dd><strong>22 مبنى</strong> و<strong>1,330 وحدة</strong> في <strong>3 إمارات</strong>، والدورة المحاسبية كاملة مختبرة على نسخة تجريبية قبل الإنتاج.</dd></div>
           </dl>
           <ul class="figs" aria-label="أرقام"><li><b>22</b><span>مبنى</span></li><li><b>1,330</b><span>وحدة</span></li><li><b>3</b><span>إمارات</span></li></ul>
@@ -382,6 +382,27 @@
           <div class="card-foot">
             <a class="ghost-link read-link" href="projects/property-maintenance.html" aria-label="اقرأ دراسة الحالة: صيانة العقارات لمجموعة شركات: من بلاغ المستأجر إلى الفوترة بين الشركات">اقرأ دراسة الحالة<svg class="i i-flip" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
             <button class="copy-link" type="button" data-copy="https://znad-odoo-dev.github.io/ar/projects/property-maintenance.html" aria-label="نسخ رابط صيانة العقارات لمجموعة شركات: من بلاغ المستأجر إلى الفوترة بين الشركات"><svg class="i no" aria-hidden="true" focusable="false"><use href="#i-link"/></svg><svg class="i ok" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="label">نسخ الرابط</span></button>
+            <span class="ghost-link is-static"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>إعداد خاص بالعميل</span>
+          </div>
+        </article>
+        <article class="card" id="property-leasing" data-cats="odoo">
+          <div class="card-top">
+            <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15.5" r="4"/><path d="M10.9 12.6 20 3.5"/><path d="M16.5 7l2.5 2.5"/><path d="M14.2 9.3l1.8 1.8"/></svg></div>
+            <span class="platform">Odoo 19 Enterprise</span>
+          </div>
+          <h3><a href="projects/property-leasing.html">تأجير العقارات على Odoo Subscriptions: من عقد الإيجار إلى الشيك المؤجل</a></h3>
+          <p class="sum">عقود إيجار لشقق وفلل ومكاتب ومحلات وغرف سكن عمال لشركة عقارية في دبي والشارقة وعجمان، على تطبيق Subscriptions من Odoo نفسه بلا موديول تأجير. العقد الواحد لوحدة أو أكثر، والإيجار يصل إلى المبنى الصحيح كإيراد مؤجل بضريبة إمارته، والتأمين يبقى خارج الإيراد، وكل وحدة تُظهر إن كانت شاغرة، والتجديد يُنبَّه إليه قبل 120 يوماً، والشيكات المؤجلة تُقيَّد في تاريخ استحقاقها.</p>
+          <p class="state">مُعدّ على الإنتاج · ديسمبر 2026</p>
+          <dl class="pbr">
+            <div><dt>المشكلة</dt><dd>شركة عقارية تؤجّر شققاً وفللاً ومكاتب ومحلات وغرف سكن عمال في دبي والشارقة وعجمان. يدفع المستأجرون بشيكات مؤجلة يسلّمونها عند التوقيع، وبعض الشركات تستأجر عدة وحدات بعقد واحد. المطلوب: أن يحمل العقد ضريبة إمارة العقار، وأن يصل الإيجار إلى المبنى الصحيح شهراً بشهر، وأن يبقى التأمين خارج الإيراد، وأن تظهر الوحدات الشاغرة، وأن يأتي تنبيه قبل نهاية العقد، وأن تُتابَع الشيكات في الخزنة.</dd></div>
+            <div><dt>ما بنيته</dt><dd>عقود إيجار على Odoo Subscriptions بلا أي موديول مخصص، بسكربت واحد قابل لإعادة التشغيل: الوحدة على سطر الإيجار، والإيجار على المبنى كإيراد مؤجل، والتأمين والرسوم في الفاتورة الأولى، والشواغر لحظياً، ومهمة للتجديد، وسجل للشيكات المؤجلة.</dd></div>
+            <div><dt>النتيجة</dt><dd><strong>1,255 وحدة قابلة للتأجير</strong> في 22 مبنى و3 إمارات، وكل حالة مختبرة على نسخة تجريبية قبل الإنتاج.</dd></div>
+          </dl>
+          <ul class="figs" aria-label="أرقام"><li><b>1,255</b><span>وحدة قابلة للتأجير</span></li><li><b>22</b><span>مبنى</span></li><li><b>3</b><span>إمارات</span></li></ul>
+          <div class="badges"><span>Subscriptions</span><span>الإيراد المؤجل</span><span>VAT</span><span>الشيكات المؤجلة</span><span>قواعد الأتمتة</span></div>
+          <div class="card-foot">
+            <a class="ghost-link read-link" href="projects/property-leasing.html" aria-label="اقرأ دراسة الحالة: تأجير العقارات على Odoo Subscriptions: من عقد الإيجار إلى الشيك المؤجل">اقرأ دراسة الحالة<svg class="i i-flip" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+            <button class="copy-link" type="button" data-copy="https://znad-odoo-dev.github.io/ar/projects/property-leasing.html" aria-label="نسخ رابط تأجير العقارات على Odoo Subscriptions: من عقد الإيجار إلى الشيك المؤجل"><svg class="i no" aria-hidden="true" focusable="false"><use href="#i-link"/></svg><svg class="i ok" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="label">نسخ الرابط</span></button>
             <span class="ghost-link is-static"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>إعداد خاص بالعميل</span>
           </div>
         </article>
