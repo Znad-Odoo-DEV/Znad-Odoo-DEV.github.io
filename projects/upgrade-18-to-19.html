@@ -88,6 +88,10 @@
   <section class="case-body">
     <div class="wrap case-grid">
       <article class="case-main">
+        <figure class="case-media">
+          <img src="../assets/upgrade-18-to-19/snapshot.webp" width="1295" height="1016" fetchpriority="high" decoding="async" alt="The inventory tool run before and after the upgrade: every line is a key and a value, sorted, so a plain diff shows what the upgrade moved or lost; models Odoo renamed in 19, such as hr.contract into hr.version, are counted under one name.">
+          <figcaption>The inventory tool run before and after the upgrade: every line is a key and a value, sorted, so a plain diff shows what the upgrade moved or lost; models Odoo renamed in 19, such as hr.contract into hr.version, are counted under one name.</figcaption>
+        </figure>
         <section>
           <h2>The problem</h2>
           <p>A multi-company database with payroll running on it every month had to move from Odoo 18 to 19. Custom modules and years of data sat on it, and the business could not stop for the upgrade or re-key anything afterwards.</p>
@@ -101,11 +105,23 @@
         <section>
           <h2>2. Prepare production, not staging</h2>
           <p>The upgrade platform works from production&rsquo;s own nightly backup, so the preparation has to land there. Whatever blocks the jump is switched off rather than dropped, in SQL so a broken registry cannot stop it, and switched straight back on once the backup is taken.</p>
+          <figure class="case-media">
+            <img src="../assets/upgrade-18-to-19/sql.webp" width="1097" height="563" loading="lazy" decoding="async" alt="Preparing production in SQL: once the 19 port is on the branch, an 18 server cannot load the modules, so what blocks the jump is switched off straight in the database, and every change can be read back after the upgrade.">
+            <figcaption>Preparing production in SQL: once the 19 port is on the branch, an 18 server cannot load the modules, so what blocks the jump is switched off straight in the database, and every change can be read back after the upgrade.</figcaption>
+          </figure>
         </section>
 
         <section>
           <h2>3. Port the modules</h2>
           <p>Drop what 19 removed (<code>numbercall</code> on <code>ir.cron</code>, the version prefix that made a module unloadable) and follow the contract into <code>hr.version</code>. The version-specific parts are chosen at import time, so the same branch boots on 18 and on 19 and the rollback stays real until the last minute.</p>
+          <figure class="case-media">
+            <img src="../assets/upgrade-18-to-19/compat.webp" width="1158" height="1050" loading="lazy" decoding="async" alt="One branch for both series: access fields that 19 renamed are read by whichever name the running server has, so the branch keeps booting on 18 until the database is upgraded.">
+            <figcaption>One branch for both series: access fields that 19 renamed are read by whichever name the running server has, so the branch keeps booting on 18 until the database is upgraded.</figcaption>
+          </figure>
+          <figure class="case-media">
+            <img src="../assets/upgrade-18-to-19/manifest.webp" width="1122" height="284" loading="lazy" decoding="async" alt="The module version carries no series prefix, so Odoo reads it as 18.0.x on 18 and 19.0.x on 19 instead of refusing the manifest on the old server.">
+            <figcaption>The module version carries no series prefix, so Odoo reads it as 18.0.x on 18 and 19.0.x on 19 instead of refusing the manifest on the old server.</figcaption>
+          </figure>
         </section>
 
         <section>
