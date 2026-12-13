@@ -136,7 +136,7 @@
             <li>Eight order steps: Site Measurement, Shop Drawings, Client Approval, Materials, Production, Delivery, Installation, Handover.</li>
             <li>A confirmed sale order makes its own project from a template: one task per step, each waiting for the one before, each with its owner.</li>
             <li>An Order Phase field on the project (the first step still open, or Handed Over) and an Order Board in Manufacturing that groups the orders by it.</li>
-            <li>Automations close the steps by themselves: the drawing work orders closing Shop Drawings and Client Approval, the manufacturing orders done closing Materials and Production, the delivery validated, the Field Service task done, and a to-do for the last instalment invoice at handover.</li>
+            <li>Automations close the steps by themselves: the drawing work orders closing Shop Drawings and Client Approval, the manufacturing orders done closing Materials and Production, the delivery validated, the Field Service task done. The salesperson gets a to-do to invoice the instalment due before delivery as soon as the order is made, and one for the last instalment at handover.</li>
             <li>Installation is a Field Service task in the company&rsquo;s own Field Service project, made when the order carries the Installation service.</li>
           </ul>
         </section>
@@ -190,9 +190,31 @@
           <h2>Maintenance and accounts</h2>
           <ul>
             <li><b>Maintenance:</b> the saw, CNC router, veneer press, spray booth and air compressor as equipment, with monthly (every three months for the press) preventive maintenance. For a machine&rsquo;s work centre, Odoo 19 blocks the slot, so no order is planned on a machine being serviced.</li>
-            <li><b>Accounts:</b> the company&rsquo;s whole chart was read first and every existing account reused. Only two were added, one for the cost of production and one for the cost of goods sold in manufacturing, so no account exists twice. The category tree, the work-in-progress account and the scrap location were set to match.</li>
-            <li><b>Inter-company:</b> a fiscal position for sales to the group&rsquo;s other companies, with its own income and cost accounts and the VAT of the Dubai position.</li>
+            <li><b>Accounts:</b> the company&rsquo;s whole chart was read first and every existing account reused. Only two were added at set-up, one for the cost of production and one for the cost of goods sold in manufacturing, so no account exists twice; a third, for the stock closing, came out of the full-cycle trial below. The category tree, the work-in-progress account and the scrap location were set to match.</li>
+            <li><b>Inter-company:</b> a fiscal position for sales to the group&rsquo;s other companies, with its own income and cost accounts and the VAT of the Dubai position. The products the factory sells are shared with the group&rsquo;s companies, so a sister company orders a door on a purchase order and the factory gets the sale order.</li>
           </ul>
+        </section>
+
+        <section id="trial">
+          <h2>A full-cycle trial, and the seven gaps it closed</h2>
+          <p>Before the first real order, I ran one order through the whole cycle on the staging copy and read the journal entry of every step: quotation, down payment, purchase, receipt and vendor bill, pick, the work orders with their quality checks, manufacturing order done, stock closing, delivery, the instalment due before delivery, installation with its timesheet, final invoice and a scrap. Then an order from the group&rsquo;s contracting company, in both directions.</p>
+          <p>The trial is one server action that always ends in an error carrying what it read, so the database rolls everything back. Record counts were the same before and after.</p>
+          <h3>What the entries showed</h3>
+          <ul>
+            <li>In Odoo 19 the receipt, the pick, the work orders, the finished manufacturing order and the delivery post nothing. The vendor bill debits the stock account, and the cost of goods sold is posted with the customer invoice, at the product&rsquo;s average cost.</li>
+            <li>The labour and work-centre time taken into a made product reach the ledger only at the stock closing. The trial door cost 2,040.82 at test rates (materials 1,778.90, work centres 205.00, labour 56.92), and 261.92 of it waited for the closing.</li>
+          </ul>
+          <h3>The seven gaps</h3>
+          <ul>
+            <li><b>Down payments as revenue.</b> The company had no down-payment account, so a down payment went straight to income. It now goes to deferred income and comes back to zero at the final invoice.</li>
+            <li><b>Stock closing on the write-off account.</b> The closing got its own Inventory Variation account and runs monthly, so the labour taken into products is not mixed with write-offs.</li>
+            <li><b>A full invoice before production.</b> Finished goods were invoiced on ordered quantities. They are now invoiced on delivery, and the second run refused a full invoice for a door not yet made.</li>
+            <li><b>Installation outside the order.</b> Installation revenue and the installers&rsquo; timesheets landed on the shared Field Service project. Three automations put the order lines, the installation line and its timesheets on the analytic account of the order&rsquo;s own project, so one order&rsquo;s margin reads in one place: on the trial, revenue 3,300 against costs of 2,074.15.</li>
+            <li><b>The to-do came late.</b> The to-do to invoice the instalment due before delivery was raised after the delivery. It is now raised when the manufacturing orders are done.</li>
+            <li><b>Scrap in the wrong location.</b> Odoo 19 takes the company&rsquo;s first loss location, which was the inventory adjustment one. An automation sends the factory&rsquo;s scraps to its Scrap location.</li>
+            <li><b>A sister company could not order a door.</b> The products belonged to the factory&rsquo;s company, which blocks the inter-company rules in both directions. The sold products are now shared and purchasable, with each company&rsquo;s purchase tax: a purchase order at the contractor makes the factory&rsquo;s draft sale order, and confirming it makes the manufacturing order and the project.</li>
+          </ul>
+          <p>All seven were built on the staging copy, proved by a second run of the same trial, then applied on production by script. The trial itself refuses any host but staging. It runs as an administrator, so user rights, the Shop Floor screen, opening stock and serial-tracked fire doors are checked separately.</p>
         </section>
 
         <section>
@@ -208,6 +230,7 @@
         <section>
           <h2>The result</h2>
           <p>The factory runs its order cycle in Odoo: a quotation, a project with eight steps, manufacturing orders on eight work centres, a store that issues materials by document, and purchases that always pass the approvals, whether they come from an order, from a stocked material or from Replenishment.</p>
+          <p>A full-cycle trial on staging read every journal entry from the down payment to the final invoice, and the seven gaps it found were closed before the first real order.</p>
         </section>
       </article>
       <aside class="case-side" aria-label="Project details">
