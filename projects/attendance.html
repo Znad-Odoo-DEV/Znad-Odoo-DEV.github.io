@@ -114,6 +114,23 @@
         </section>
 
         <section>
+          <h2>Kept right as the work changes</h2>
+          <p>Since the first version the module has grown to cover how the sites really work, so the day on the screen is the day that happened.</p>
+          <ul>
+            <li><strong>Punches arrive within minutes.</strong> A sync every 10 minutes, plus a quick one for the latest punches, replaces the hourly run. A time clock can also push its punches straight to Odoo, one machine at a time, and Odoo sends it the list of employees, so a new joiner is on the machine without anyone typing at it. Every punch is kept once in a log.</li>
+            <li><strong>Machine health is watched.</strong> Each machine shows its status, when it last punched, how many people and which punches it took, and a clock that is set wrong. A silent machine, a failing sync or a wrong clock is reported the same day to HR and the time keepers, not found at month end.</li>
+            <li><strong>Night shifts count on the day they start.</strong> A night worked across midnight is one line on the day it began, with the break taken out, and lateness measured against the evening start.</li>
+            <li><strong>People who work on several sites.</strong> A day punched on machines of more than one project stores the share of time on each, and the timesheets split the hours by it.</li>
+            <li><strong>A status for every worker's day.</strong> Present, short day, half day, missing check-out, on leave, machine problem, day off, public holiday or absent. A day with no punch because the machine was offline or its clock was wrong is not called absence until HR has looked.</li>
+            <li><strong>Late and early leave in minutes</strong>, from the employee's own working schedule, with a grace period, and project-specific site hours where a site opens later than the company.</li>
+            <li><strong>A follow-up every morning.</strong> The time keepers get the previous day's missing check-outs to correct before payroll reads them, and HR gets the people absent without approved leave for several working days in a row, once.</li>
+            <li><strong>Check-in from the phone.</strong> An employee checks in from the standard Odoo attendance button, also in the mobile app, and chooses the project. The position is compared with the project's site and the day is flagged inside, outside or without location. The check-in is never refused, the flag is for the time keeper to read.</li>
+            <li><strong>One place for public holidays.</strong> Attendance, payroll and the machine alerts read the same list of holidays, so a day is a holiday for all of them or for none.</li>
+            <li><strong>Automated jobs run as the system bot</strong>, so a sync or an alert never appears to have been done by a person.</li>
+          </ul>
+        </section>
+
+        <section>
           <h2>The result</h2>
           <p>Attendance, leave and payroll read the same facts, so a payslip and the punches behind it agree, and the standard Odoo attendance app holds every punched day.</p>
         </section>
