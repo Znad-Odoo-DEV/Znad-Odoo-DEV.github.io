@@ -285,6 +285,50 @@
           </ul>
           <p>All seven were built on the staging copy, proved by a second run of the same trial, then applied on production by script. The trial itself refuses any host but staging. It runs as an administrator, so user rights, the Shop Floor screen, opening stock and serial-tracked fire doors are checked separately.</p>
         </section>
+        <section id="checks">
+          <h2>Separate checks: a fire-rated door, Shop Floor and access rights</h2>
+          <p>What the trial cannot reach with admin rights I tested step by step on the staging copy: one order for a fire-rated door from quotation to delivery, and a test user for each role.</p>
+          <h3>A fire-rated door with its serial number</h3>
+          <ul>
+            <li>The quotation carries the door with its size typed on the line, the fire-rated ironmongery set and the installation. Confirming it creates the manufacturing order, the order project, the Pick Components transfer and the delivery.</li>
+            <li>In Shop Floor each work order card carries its quality check, so the check is recorded before the work is finished.</li>
+            <li>Finishing the manufacturing order asks for the door's serial number. The delivery ships the door under the same number and splits the set into its parts, each from its own stock.</li>
+            <li>The traceability report goes back from the delivery to the manufacturing order, then to every material consumed in it, with its quantity.</li>
+          </ul>
+          <figure class="case-media">
+            <img src="../assets/joinery-manufacturing/fire-door-quotation.webp" width="975" height="732" loading="lazy" decoding="async" alt="A quotation for a fire-rated door: the door with its size on the line, the fire-rated ironmongery set and the installation. Test customer; item codes blurred.">
+            <figcaption>A quotation for a fire-rated door: the door with its size on the line, the fire-rated ironmongery set and the installation. Test customer; item codes blurred.</figcaption>
+          </figure>
+          <figure class="case-media">
+            <img src="../assets/joinery-manufacturing/shop-floor-check.webp" width="700" height="360" loading="lazy" decoding="async" alt="A work order card in Shop Floor with its quality check: client drawing approval passed, the work ready to finish. Worker name blurred.">
+            <figcaption>A work order card in Shop Floor with its quality check: client drawing approval passed, the work ready to finish. Worker name blurred.</figcaption>
+          </figure>
+          <figure class="case-media">
+            <img src="../assets/joinery-manufacturing/fire-door-mo-serial.webp" width="975" height="732" loading="lazy" decoding="async" alt="The manufacturing order done: the door with its serial number and all six work orders finished. Real durations are short because this was a test. Company name blurred.">
+            <figcaption>The manufacturing order done: the door with its serial number and all six work orders finished. Real durations are short because this was a test. Company name blurred.</figcaption>
+          </figure>
+          <figure class="case-media">
+            <img src="../assets/joinery-manufacturing/delivery-kit.webp" width="960" height="732" loading="lazy" decoding="async" alt="The delivery: the door, and the set split into hinges, lock, handle, closer and stopper, each line showing the set it came from.">
+            <figcaption>The delivery: the door, and the set split into hinges, lock, handle, closer and stopper, each line showing the set it came from.</figcaption>
+          </figure>
+          <figure class="case-media">
+            <img src="../assets/joinery-manufacturing/traceability.webp" width="1528" height="450" loading="lazy" decoding="async" alt="The traceability report for the serial number: from the delivery to the manufacturing order, then every material consumed in it with its quantity.">
+            <figcaption>The traceability report for the serial number: from the delivery to the manufacturing order, then every material consumed in it with its quantity.</figcaption>
+          </figure>
+          <h3>Rights of the four roles</h3>
+          <p>I checked what each role can read, create and change, on a test user for each role:</p>
+          <ul>
+            <li><b>Factory manager:</b> works on quotations, sales orders, project tasks and maintenance requests; reads bills of materials and invoices; has no access to purchasing or quality checks.</li>
+            <li><b>Production lead:</b> works on manufacturing orders, work orders and bills of materials, quality control points and checks, equipment and maintenance requests; reads sales and purchase orders; has no access to accounting.</li>
+            <li><b>Storekeeper:</b> works on transfers, stock counts, purchase orders, vendor bills and quality checks; reads sales orders, manufacturing orders and bills of materials; has no access to work orders.</li>
+            <li><b>Carpentry foreman:</b> works on manufacturing orders, work orders, quality checks and installation in Field Service; reads bills of materials and sales and purchase orders; has no access to accounting.</li>
+            <li>None of the four can create a new product or see employee records, and all of them raise material requests through Approvals. A user who adds another group company to their active companies is refused, so each sees only the factory's records and the shared ones.</li>
+          </ul>
+          <figure class="case-media">
+            <img src="../assets/joinery-manufacturing/rights-foreman.webp" width="1100" height="732" loading="lazy" decoding="async" alt="The carpentry foreman's rights: Manufacturing, Quality and Inventory at User level, Field Service, and no Purchase or Accounting.">
+            <figcaption>The carpentry foreman's rights: Manufacturing, Quality and Inventory at User level, Field Service, and no Purchase or Accounting.</figcaption>
+          </figure>
+        </section>
 
         <section>
           <h2>How it was delivered</h2>
