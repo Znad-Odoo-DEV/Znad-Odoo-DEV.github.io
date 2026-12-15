@@ -150,6 +150,10 @@
             <li>Automations close the steps by themselves: the drawing work orders closing Shop Drawings and Client Approval, the manufacturing orders done closing Materials and Production, the delivery validated, the Field Service task done. The salesperson gets a to-do to invoice the instalment due before delivery as soon as the order is made, and one for the last instalment at handover.</li>
             <li>Installation is a Field Service task in the company&rsquo;s own Field Service project, made when the order carries the Installation service.</li>
           </ul>
+                  <figure class="case-media">
+            <img src="../assets/joinery-manufacturing/order-steps.webp" width="1528" height="545" loading="lazy" decoding="async" alt="The order project template with its eight steps: each step after the first waits for the one before (the hourglass). Names are blurred.">
+            <figcaption>The order project template with its eight steps: each step after the first waits for the one before (the hourglass). Names are blurred.</figcaption>
+          </figure>
         </section>
 
         <section id="roles">
@@ -167,6 +171,10 @@
           <p>Manufacturing in two steps, &ldquo;Pick components then manufacture&rdquo;: every manufacturing order gets a Pick Components transfer from Stock to Pre-Production, the store hands the materials over against that document, and the order consumes from Pre-Production.</p>
           <p>Stock has sub-locations for Timber, Boards, Hardware, Finishing and Finished Goods, with putaway by category. Subcontracting resupply is switched off.</p>
           <p>One trap worth knowing: Odoo picks the first production location by name, and in a multi-company database that was another company&rsquo;s. The Pre-Production rule had to point at the products&rsquo; own production location, or no transfer was made.</p>
+                  <figure class="case-media">
+            <img src="../assets/joinery-manufacturing/two-step.webp" width="1528" height="686" loading="lazy" decoding="async" alt="The factory&rsquo;s warehouse: manufacturing set to &ldquo;Pick components then manufacture (2 steps)&rdquo;, subcontractor resupply off. Company name and address blurred.">
+            <figcaption>The factory&rsquo;s warehouse: manufacturing set to &ldquo;Pick components then manufacture (2 steps)&rdquo;, subcontractor resupply off. Company name and address blurred.</figcaption>
+          </figure>
         </section>
 
         <section id="requests">
@@ -191,6 +199,10 @@
             <li>A planning sheet computes the figures: monthly production per family, the bill of materials, each material&rsquo;s lead time and 7 safety days. Min is the daily use over lead time plus safety days; Max is Min plus one purchase cycle of 30 days.</li>
             <li>The figures loaded first are estimates, marked as such, to be replaced by the sheet the factory sends back.</li>
           </ul>
+                  <figure class="case-media">
+            <img src="../assets/joinery-manufacturing/minmax.webp" width="1528" height="660" loading="lazy" decoding="async" alt="Min/max rules for the stocked materials: trigger Manual, route Buy, and a Material Request button on every row. The figures are estimates until the factory&rsquo;s sheet comes back. The company code is blurred.">
+            <figcaption>Min/max rules for the stocked materials: trigger Manual, route Buy, and a Material Request button on every row. The figures are estimates until the factory&rsquo;s sheet comes back. The company code is blurred.</figcaption>
+          </figure>
         </section>
 
         <section id="replenishment">
@@ -217,6 +229,10 @@
             <li><b>The set-up&rsquo;s placeholders merged.</b> Eight of the thirteen raw materials made at set-up were merged into the shared families with Data Cleaning: the bills of materials and reorder rules followed, the factory&rsquo;s reference stayed, and the plywood lines moved to whole sheets. The four finishes and the glue stayed apart, because the factory counts them in litres and the shared items in pails and drums.</li>
           </ul>
           <p>Imported on the staging copy, then on production the same way: no error, the bills of materials unchanged, and not one message in the chatter.</p>
+                  <figure class="case-media">
+            <img src="../assets/joinery-manufacturing/item-master.webp" width="1528" height="686" loading="lazy" decoding="async" alt="The Router Bit family after the import: its variants with their pictures, on brand, size, type and model, and the factory&rsquo;s code in the Internal Reference.">
+            <figcaption>The Router Bit family after the import: its variants with their pictures, on brand, size, type and model, and the factory&rsquo;s code in the Internal Reference.</figcaption>
+          </figure>
         </section>
 
         <section id="opening-stock">
@@ -227,6 +243,10 @@
             <li><b>An Odoo 19 trap.</b> When a consumable becomes storable, Odoo adjusts the stock of every company that has moved it. Only items with no history, or a history that nets to zero, were made storable; two shared consumables stayed as they were.</li>
             <li><b>One entry, not twelve.</b> Every apply makes its own journal entry, so the whole count was applied in one call: one entry, at zero. When the costs come, its counterpart is the opening balance, not a write-off.</li>
           </ul>
+                  <figure class="case-media">
+            <img src="../assets/joinery-manufacturing/opening-stock.webp" width="1528" height="686" loading="lazy" decoding="async" alt="The opening stock by location: expired items in Quarantine, ironmongery in its own location in its converted units. The company code is blurred.">
+            <figcaption>The opening stock by location: expired items in Quarantine, ironmongery in its own location in its converted units. The company code is blurred.</figcaption>
+          </figure>
         </section>
 
         <section id="maintenance">
@@ -238,6 +258,10 @@
             <li><b>Inter-company:</b> a fiscal position for sales to the group&rsquo;s other companies, with its own income and cost accounts and the VAT of the Dubai position. The products the factory sells are shared with the group&rsquo;s companies, so a sister company orders a door on a purchase order and the factory gets the sale order. A price list sells raw materials to the group at cost and finished goods at cost plus the agreed margin, proved by a rolled-back order.</li>
             <li><b>Labour from a sister company:</b> staff another company sends to the factory book their hours on the factory&rsquo;s site project. A monthly scheduled action sells those hours to the factory at cost: a sale order at the employer, and the factory&rsquo;s purchase order from the inter-company rules.</li>
           </ul>
+                  <figure class="case-media" style="max-width:345px">
+            <img src="../assets/joinery-manufacturing/maintenance.webp" width="345" height="435" loading="lazy" decoding="async" alt="Preventive maintenance of the machines, each request on its machine&rsquo;s work centre, the first on 4 January 2027. The company name is blurred.">
+            <figcaption>Preventive maintenance of the machines, each request on its machine&rsquo;s work centre, the first on 4 January 2027. The company name is blurred.</figcaption>
+          </figure>
         </section>
 
         <section id="trial">
