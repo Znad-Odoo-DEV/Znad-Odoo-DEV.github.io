@@ -3,6 +3,7 @@
 (function () {
   "use strict";
   var root = document.documentElement;
+  var here = document.currentScript && document.currentScript.src;
   var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
 
   /* ---------- the words the page speaks, by its language ---------- */
@@ -238,4 +239,15 @@
       });
     });
   });
+  /* ---------- the assistant (assistant.js, assistant.css): loaded once the page is ready, the page does not need it ---------- */
+  if (here && window.fetch && window.ReadableStream) {
+    var addAssistant = function () {
+      var css = document.createElement("link"); css.rel = "stylesheet"; css.href = new URL("assistant.css", here).href;
+      css.onload = function () {
+        var js = document.createElement("script"); js.src = new URL("assistant.js", here).href; document.body.appendChild(js);
+      };
+      document.head.appendChild(css);
+    };
+    if (document.readyState === "complete") { addAssistant(); } else { window.addEventListener("load", addAssistant); }
+  }
 })();
