@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كيف تُعرَّف قائمة المواد (BoM) في Odoo 19: السلسلة كاملة بمثال وأرقام | إبراهيم محمد الزناد</title>
+<meta name="description" content="دليل خطوة بخطوة على مثال مفترض: باب داخلي 900 × 2100 بلونين يُصنع حسب الطلب ويُباع مع طقم مفصلات وقفل. من الإعدادات ومراكز العمل والمكوّنات، إلى قائمة المواد وعملياتها وفحوص الجودة، ثم عرض السعر وأمر التصنيع والتسليم، وأخيراً التكلفة الفعلية مقابل المحسوبة.">
+<meta name="author" content="إبراهيم محمد الزناد">
+<meta name="theme-color" content="#0a0b0e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://znad-odoo-dev.github.io/ar/projects/bom-guide.html">
+<link rel="alternate" hreflang="en" href="https://znad-odoo-dev.github.io/projects/bom-guide.html">
+<link rel="alternate" hreflang="ar" href="https://znad-odoo-dev.github.io/ar/projects/bom-guide.html">
+<link rel="alternate" hreflang="x-default" href="https://znad-odoo-dev.github.io/projects/bom-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="إبراهيم محمد الزناد">
+<meta property="og:title" content="كيف تُعرَّف قائمة المواد (BoM) في Odoo 19: السلسلة كاملة بمثال وأرقام">
+<meta property="og:description" content="باب بلونين من الإعدادات إلى التسليم: 5 مراكز عمل و10 مكوّنات وطقم، وتكلفة محسوبة 279.80 درهم مقابل 286.80 فعلية، وكل رقم مشروح.">
+<meta property="og:url" content="https://znad-odoo-dev.github.io/ar/projects/bom-guide.html">
+<meta property="og:locale" content="ar_AE">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:image" content="https://znad-odoo-dev.github.io/assets/og/ar/bom-guide.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="كيف تُعرَّف قائمة المواد (BoM) في Odoo 19: السلسلة كاملة بمثال وأرقام">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="كيف تُعرَّف قائمة المواد (BoM) في Odoo 19: السلسلة كاملة بمثال وأرقام">
+<meta name="twitter:description" content="باب بلونين من الإعدادات إلى التسليم: 5 مراكز عمل و10 مكوّنات وطقم، وتكلفة محسوبة 279.80 درهم مقابل 286.80 فعلية، وكل رقم مشروح.">
+<meta name="twitter:image" content="https://znad-odoo-dev.github.io/assets/og/ar/bom-guide.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230a0b0e'/%3E%3Cpath d='M28 28h8v44h-8z' fill='%23f0a73a'/%3E%3Cpath d='M46 28h8v30a14 14 0 0 1-14 14v-8a6 6 0 0 0 6-6z' fill='%23f0a73a'/%3E%3C/svg%3E">
+<meta name="color-scheme" content="light dark">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"كيف تُعرَّف قائمة المواد (BoM) في Odoo 19: السلسلة كاملة بمثال وأرقام","description":"دليل خطوة بخطوة على مثال مفترض: باب داخلي 900 × 2100 بلونين يُصنع حسب الطلب ويُباع مع طقم مفصلات وقفل، من الإعدادات إلى التسليم والتكلفة الفعلية.","url":"https://znad-odoo-dev.github.io/ar/projects/bom-guide.html","image":"https://znad-odoo-dev.github.io/assets/og/ar/bom-guide.png","author":{"@type":"Person","name":"إبراهيم محمد الزناد","url":"https://znad-odoo-dev.github.io/ar/"},"keywords":"قائمة المواد, BoM, Manufacturing, مراكز العمل, العمليات, المتغيرات, Kit, فحوص الجودة, Shop Floor, تكلفة التصنيع, Odoo 19 Enterprise","inLanguage":"ar"}
+</script>
+<script>
+(function () { var d = document.documentElement; d.classList.add("js");
+  try { var q = /[?&]theme=(dark|light)/.exec(location.search); var t = q ? q[1] : localStorage.getItem("theme");
+    if (t === "dark" || t === "light") { d.setAttribute("data-theme", t); } } catch (e) {} })();
+</script>
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+.table-wrap { overflow-x: auto; margin-top: var(--sp-3); }
+.cost-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.cost-table th, .cost-table td { padding: .5rem .65rem; border-bottom: 1px solid var(--border); text-align: start; vertical-align: top; }
+.cost-table th { color: var(--text-soft); font-weight: 600; }
+.cost-table .n { text-align: end; font-family: var(--font-mono); white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
+.cost-table tfoot td { font-weight: 600; border-bottom: 0; }
+.cost-table .up { color: #e5534b; } .cost-table .down { color: #3fb27f; }
+.chain { font-weight: 600; }
+.case-main > section { max-width: none; }
+.case-main > section > h2, .case-main > section > p, .case-main > section > ul { max-width: var(--measure); }
+.cost-table th.n { font-family: inherit; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M5 12h14M13 6l6 6-6 6"/></g></symbol><symbol id="i-back" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M19 12H5M11 6l-6 6 6 6"/></g></symbol><symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"><path d="m5 12.5 4.5 4.5L19 7"/></g></symbol><symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M10.2 13.8a4 4 0 0 0 5.7 0l2.8-2.8a4 4 0 1 0-5.7-5.7L11.6 6.7"/><path d="M13.8 10.2a4 4 0 0 0-5.7 0l-2.8 2.8a4 4 0 1 0 5.7 5.7l1.4-1.4"/></g></symbol><symbol id="i-ext" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M14 4h6v6M20 4l-8.5 8.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></g></symbol><symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/></g></symbol><symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 8.1 5.4a2 2 0 0 0 2.2 0L21 7"/></g></symbol><symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="9" y="9" width="11.5" height="11.5" rx="2.2"/><path d="M5.5 15H4.8A1.3 1.3 0 0 1 3.5 13.7V4.8A1.3 1.3 0 0 1 4.8 3.5h8.9A1.3 1.3 0 0 1 15 4.8v.7"/></g></symbol><symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M21.4 12h-2.2M4.8 12H2.6M18.6 5.4l-1.6 1.6M7 17l-1.6 1.6M18.6 18.6 17 17M7 7 5.4 5.4"/></g></symbol><symbol id="i-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M20 14.2A8.4 8.4 0 0 1 9.8 4 8.4 8.4 0 1 0 20 14.2z"/></g></symbol><symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 8h16M4 16h16"/></g></symbol><symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.69-.22.69-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.93.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></symbol><symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.05-1.32A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.1.81.83-3.02-.2-.31A8.2 8.2 0 1 1 12 20.2zm4.53-6.02c-.25-.13-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.41-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.06s.89 2.39 1.01 2.56c.13.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.29z"/></symbol><symbol id="i-li" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM3 9.75h4v11.5H3zM10 9.75h3.83v1.57h.05a4.2 4.2 0 0 1 3.78-2.07c4.04 0 4.79 2.66 4.79 6.12v5.88h-4v-5.21c0-1.24-.02-2.84-1.73-2.84-1.74 0-2 1.36-2 2.75v5.3h-4z"/></symbol></svg>
+<a class="skip" href="#main">الانتقال إلى المحتوى</a>
+<div class="canvasfield" aria-hidden="true"></div>
+
+<header class="nav nav-case" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html" aria-label="إبراهيم محمد الزناد، الصفحة الرئيسية">
+      <span class="brand-mark" aria-hidden="true">IE</span>
+      <span class="brand-name">إبراهيم محمد الزناد<span>مطوّر Odoo تقني-وظيفي أول</span></span>
+    </a>
+    <div class="nav-tools">
+      <a class="nav-back" href="../index.html#bom-guide"><svg class="i i-flip" aria-hidden="true" focusable="false"><use href="#i-back"/></svg>كل الأعمال</a>
+      <a class="lang" href="../../projects/bom-guide.html" lang="en" hreflang="en">English</a>
+      <button class="icon-btn" id="theme" type="button" aria-label="تبديل سمة الألوان"><svg class="i sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="i moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<p class="sr-only" id="copy-live" aria-live="polite"></p>
+
+<main id="main">
+  <section class="case-hero" id="top">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="مسار التنقل"><a href="../index.html">الأعمال</a><span aria-hidden="true">/</span><a href="../index.html#work">المشاريع</a><span aria-hidden="true">/</span><span aria-current="page">دليل قائمة المواد</span></nav>
+      <p class="print-only">https://znad-odoo-dev.github.io/ar/projects/bom-guide.html</p>
+      <div class="case-meta">
+        <span class="platform">Odoo 19 Enterprise</span>
+      </div>
+      <h1>كيف تُعرَّف قائمة المواد (BoM) في Odoo 19: السلسلة كاملة بمثال وأرقام</h1>
+      <p class="case-sum">دليل خطوة بخطوة على مثال مفترض: باب داخلي 900 × 2100 بلونين، يُصنع حسب الطلب ويُباع مع طقم مفصلات وقفل. يبدأ من الإعدادات ومراكز العمل والمكوّنات، ويمر بقائمة المواد وعملياتها وفحوص الجودة، ثم عرض السعر وأمر التصنيع وأرض الورشة والتسليم، وينتهي بمقارنة التكلفة المحسوبة بالتكلفة الفعلية. كل صورة من نسخة تجريبية على Odoo 19 Enterprise.</p>
+      <div class="share-row">
+          <button class="copy-link" type="button" data-copy="https://znad-odoo-dev.github.io/ar/projects/bom-guide.html" aria-label="نسخ رابط دليل قائمة المواد"><svg class="i no" aria-hidden="true" focusable="false"><use href="#i-link"/></svg><svg class="i ok" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="label">نسخ الرابط</span></button>
+      </div>
+      <div class="case-figs">
+        <ul class="figs" aria-label="أرقام"><li><b>5</b><span>مراكز عمل</span></li><li><b>10</b><span>مكوّنات</span></li><li><b>279.80</b><span>درهم تكلفة الباب</span></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body">
+    <div class="wrap case-grid">
+      <article class="case-main">
+        <figure class="case-media">
+            <img src="../../assets/bom-guide/bom-overview.webp" width="1515" height="732" fetchpriority="high" decoding="async" alt="BoM Overview للباب الأبيض: المواد سطراً سطراً بتكلفة كل منها، والعمليات الخمس بمددها وتكلفتها، والمجموع 279.80 درهم. اسم الشركة مغبّش.">
+            <figcaption>BoM Overview للباب الأبيض: 174.80 درهم مواد و105.00 درهم عمليات، فالتكلفة 279.80 درهم للباب. اسم الشركة مغبّش.</figcaption>
+          </figure>
+
+        <section id="example">
+          <h2>المثال</h2>
+          <p>نريد أن نصنع باباً داخلياً مسطّحاً (Flush Door) مقاسه 900 × 2100 ملم: إطار من خشب الصنوبر، وحشوة خلية نحل (Honeycomb)، وواجهتان من ألواح MDF، ويُدهن أبيض أو رمادي حسب طلب الزبون. يُصنع كل باب بعد تأكيد الطلب، ويُباع معه طقم مفصلات وقفل ومقبض.</p>
+          <p>الأرقام في هذا الدليل مفترضة للشرح، وليست أسعار شركة حقيقية. أُدخلت على نسخة تجريبية من Odoo 19 Enterprise ومرّت بالسلسلة كاملة، من عرض السعر إلى التسليم، فكل رقم في الصور حسبه Odoo نفسه.</p>
+          <p class="chain">الإعدادات ← مراكز العمل ← المكوّنات ← المنتج ومتغيراته ← قائمة المواد ← فحوص الجودة ← عرض السعر ← أمر التصنيع ← أرض الورشة ← التكلفة الفعلية ← التسليم</p>
+        </section>
+
+        <section id="setup">
+          <h2>أولاً: ما يُجهَّز قبل قائمة المواد</h2>
+
+          <article class="feature" id="step-1">
+            <h3><span class="feature-no">1</span>الإعدادات</h3>
+            <p>من <span dir="ltr">Manufacturing › Configuration › Settings</span>: فعّل <b>Work Orders</b> لتظهر العمليات ومراكز العمل في قائمة المواد، و<b>Shop Floor</b> لشاشة الورشة، و<b>Quality</b> لفحوص الجودة على العمليات. أما <b>By-Products</b> فاختياري، لمن ينتج بقايا لها قيمة كالخشب المقصوص. والمتغيرات (Variants) تُفعَّل من إعدادات Sales.</p>
+            <figure class="case-media">
+              <img src="../../assets/bom-guide/settings.webp" width="1319" height="618" loading="lazy" decoding="async" alt="إعدادات Manufacturing: Work Orders وShop Floor وQuality وBy-Products مفعّلة.">
+              <figcaption>إعدادات Manufacturing: Work Orders وShop Floor وQuality وBy-Products.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature" id="step-2">
+            <h3><span class="feature-no">2</span>مراكز العمل وتكلفة الساعة</h3>
+            <p>مركز العمل هو المكان أو الآلة التي تُنفَّذ فيها العملية. أهم حقوله للتكلفة <b>Cost per hour</b>: ما تكلّفه ساعة عمل في هذا المركز، ويمكن أن تُضاف إليها تكلفة العامل في الساعة من بطاقة الموظف. و<b>Time Efficiency</b> تصحّح المدة المتوقعة (80% تعني أن العملية تأخذ وقتاً أطول بالربع)، و<b>Setup Time</b> و<b>Cleanup Time</b> تُضافان مرة لكل أمر عمل لا لكل قطعة، و<b>Working Hours</b> تحدد متى يُخطَّط العمل.</p>
+            <div class="table-wrap"><table class="cost-table">
+              <thead><tr><th>مركز العمل</th><th>الرمز</th><th class="n">تكلفة الساعة</th></tr></thead>
+              <tbody>
+                <tr><td>Cutting</td><td>GD-CUT</td><td class="n">60.00</td></tr>
+                <tr><td>Assembly</td><td>GD-ASM</td><td class="n">50.00</td></tr>
+                <tr><td>Pressing</td><td>GD-PRS</td><td class="n">80.00</td></tr>
+                <tr><td>Painting</td><td>GD-PNT</td><td class="n">70.00</td></tr>
+                <tr><td>Inspection &amp; Packing</td><td>GD-QCP</td><td class="n">40.00</td></tr>
+              </tbody>
+            </table></div>
+            <figure class="case-media">
+              <img src="../../assets/bom-guide/workcenter.webp" width="1395" height="732" loading="lazy" decoding="async" alt="مركز العمل Pressing: تكلفة الساعة 80.00، والكفاءة 100%، وبلا وقت تجهيز أو تنظيف، على تقويم عمل الشركة.">
+              <figcaption>مركز Pressing: تكلفة الساعة 80.00 درهم، والكفاءة 100%، وبلا وقت تجهيز أو تنظيف.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature" id="step-3">
+            <h3><span class="feature-no">3</span>المكوّنات بوحداتها وتكلفتها</h3>
+            <p>كل مكوّن منتج من نوع <b>Goods</b> مع <b>Track Inventory</b>، بوحدة القياس التي يُشترى ويُصرف بها فعلاً، وبتكلفته (<b>Cost</b>) للوحدة. هذه التكلفة هي ما تضربه قائمة المواد في الكمية.</p>
+            <div class="table-wrap"><table class="cost-table">
+              <thead><tr><th>المكوّن</th><th>الوحدة</th><th class="n">التكلفة للوحدة</th></tr></thead>
+              <tbody>
+                <tr><td>Pine Timber</td><td>m³</td><td class="n">1,500.00</td></tr>
+                <tr><td>MDF Sheet 6 mm (2440 × 1220)</td><td>Units</td><td class="n">38.00</td></tr>
+                <tr><td>Honeycomb Core</td><td>m²</td><td class="n">6.00</td></tr>
+                <tr><td>Wood Glue</td><td>kg</td><td class="n">14.00</td></tr>
+                <tr><td>Primer</td><td>L</td><td class="n">20.00</td></tr>
+                <tr><td>Paint, White</td><td>L</td><td class="n">30.00</td></tr>
+                <tr><td>Paint, Grey</td><td>L</td><td class="n">35.00</td></tr>
+                <tr><td>Butt Hinge 100 mm</td><td>Units</td><td class="n">8.00</td></tr>
+                <tr><td>Mortice Lock</td><td>Units</td><td class="n">45.00</td></tr>
+                <tr><td>Lever Handle</td><td>Units</td><td class="n">35.00</td></tr>
+              </tbody>
+            </table></div>
+            <p>في قاعدة بيانات متعددة الشركات تُحفظ التكلفة لكل شركة: إن فتحت المكوّن والشركة النشطة غير شركة المصنع فسترى تكلفته صفراً.</p>
+            <figure class="case-media">
+              <img src="../../assets/bom-guide/component.webp" width="1395" height="620" loading="lazy" decoding="async" alt="المكوّن Paint, White: من نوع Goods مع Track Inventory، ووحدته اللتر، وتكلفته 30.00 درهم للتر.">
+              <figcaption>المكوّن Paint, White: من نوع Goods مع Track Inventory، ووحدته اللتر، وتكلفته 30.00 درهم للتر.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature" id="step-4">
+            <h3><span class="feature-no">4</span>المنتج النهائي ومتغيراته ومساره</h3>
+            <p>الباب منتج من نوع Goods مع Track Inventory وSales. في تبويب <b>Attributes &amp; Variants</b> أُضيفت خاصية <b>Paint Colour</b> بقيمتين، White وGrey، فصار للباب متغيران بقائمة مواد واحدة.</p>
+            <figure class="case-media">
+              <img src="../../assets/bom-guide/variants.webp" width="1395" height="560" loading="lazy" decoding="async" alt="تبويب Attributes &amp; Variants للباب: خاصية Paint Colour بقيمتي White وGrey، وزر Variants يظهر 2.">
+              <figcaption>خاصية Paint Colour بقيمتي White وGrey: متغيران للباب.</figcaption>
+            </figure>
+            <p>وفي تبويب <b>Inventory</b> اختير مساران: <b>Manufacture</b> و<b>Replenish on Order (MTO)</b>. معاً يجعلان كل أمر بيع يُنشئ أمر تصنيع خاصاً به، بدل أن يُصنع الباب للمخزون.</p>
+            <figure class="case-media">
+              <img src="../../assets/bom-guide/routes.webp" width="1395" height="500" loading="lazy" decoding="async" alt="تبويب Inventory للباب: المساران Replenish on Order (MTO) وManufacture مختاران.">
+              <figcaption>المساران Manufacture وReplenish on Order (MTO) على الباب.</figcaption>
+            </figure>
+          </article>
+        </section>
+
+        <section id="bom">
+          <h2>ثانياً: قائمة المواد</h2>
+
+          <article class="feature" id="step-5">
+            <h3><span class="feature-no">5</span>المكوّنات وكمياتها</h3>
+            <p>من <span dir="ltr">Manufacturing › Products › Bills of Materials</span> قائمة جديدة للباب: <b>BoM Type</b> هو Manufacture this product، و<b>Quantity</b> واحد، أي أن كل كمية في السطور لباب واحد.</p>
+            <p>سطر لكل مكوّن بكميته ووحدته. عمود <b>Apply on Variants</b> يجعل السطر لمتغير بعينه: الطلاء الأبيض للباب الأبيض وحده، والرمادي للرمادي، فلا يُستهلك اللونان معاً. وعمود <b>Consumed in Operation</b> يحدد في أي عملية يُصرف المكوّن، فيظهر للعامل في شاشة تلك العملية. والعمودان اختياريان، يظهران من أيقونة الأعمدة في رأس الجدول.</p>
+            <div class="table-wrap"><table class="cost-table">
+              <thead><tr><th>المكوّن (الباب الأبيض)</th><th class="n">الكمية × التكلفة</th><th class="n">تكلفة السطر</th></tr></thead>
+              <tbody>
+                <tr><td>Pine Timber</td><td class="n">0.03 m³ × 1,500.00</td><td class="n">45.00</td></tr>
+                <tr><td>MDF Sheet 6 mm</td><td class="n">2 × 38.00</td><td class="n">76.00</td></tr>
+                <tr><td>Honeycomb Core</td><td class="n">1.8 m² × 6.00</td><td class="n">10.80</td></tr>
+                <tr><td>Wood Glue</td><td class="n">0.5 kg × 14.00</td><td class="n">7.00</td></tr>
+                <tr><td>Primer</td><td class="n">0.6 L × 20.00</td><td class="n">12.00</td></tr>
+                <tr><td>Paint, White</td><td class="n">0.8 L × 30.00</td><td class="n">24.00</td></tr>
+              </tbody>
+              <tfoot><tr><td>مواد الباب الأبيض</td><td></td><td class="n">174.80</td></tr></tfoot>
+            </table></div>
+            <p>والباب الرمادي يأخذ 0.8 لتر من Paint, Grey بـ 28.00 بدل 24.00، فمواده 178.80.</p>
+            <figure class="case-media">
+              <img src="../../assets/bom-guide/bom-components.webp" width="1395" height="722" loading="lazy" decoding="async" alt="تبويب Components في قائمة مواد الباب: سبعة سطور بكمياتها ووحداتها، والطلاء الأبيض على Paint Colour: White والرمادي على Paint Colour: Grey، وكل سطر على العملية التي يُصرف فيها. اسم الشركة مغبّش.">
+              <figcaption>مكوّنات القائمة لباب واحد: كل لون طلاء على متغيره، وكل مكوّن على العملية التي يُصرف فيها.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature" id="step-6">
+            <h3><span class="feature-no">6</span>العمليات ومددها</h3>
+            <p>في تبويب <b>Operations</b> عملية لكل مرحلة، على مركز عملها، بمدتها لباب واحد بالدقائق. وتكلفة العملية = المدة ÷ 60 × تكلفة الساعة في المركز.</p>
+            <div class="table-wrap"><table class="cost-table">
+              <thead><tr><th>العملية</th><th>مركز العمل</th><th class="n">المدة</th><th class="n">الحساب</th><th class="n">التكلفة</th></tr></thead>
+              <tbody>
+                <tr><td>Cut the frame and skins</td><td>Cutting</td><td class="n">15 min</td><td class="n">15 ÷ 60 × 60</td><td class="n">15.00</td></tr>
+                <tr><td>Assemble frame and core</td><td>Assembly</td><td class="n">30 min</td><td class="n">30 ÷ 60 × 50</td><td class="n">25.00</td></tr>
+                <tr><td>Press the skins</td><td>Pressing</td><td class="n">15 min</td><td class="n">15 ÷ 60 × 80</td><td class="n">20.00</td></tr>
+                <tr><td>Prime and paint</td><td>Painting</td><td class="n">30 min</td><td class="n">30 ÷ 60 × 70</td><td class="n">35.00</td></tr>
+                <tr><td>Inspect and pack</td><td>Inspection &amp; Packing</td><td class="n">15 min</td><td class="n">15 ÷ 60 × 40</td><td class="n">10.00</td></tr>
+              </tbody>
+              <tfoot><tr><td>العمليات</td><td></td><td class="n">105 min</td><td></td><td class="n">105.00</td></tr></tfoot>
+            </table></div>
+            <figure class="case-media">
+              <img src="../../assets/bom-guide/bom-operations.webp" width="1395" height="690" loading="lazy" decoding="async" alt="تبويب Operations في قائمة مواد الباب: خمس عمليات بمراكز عملها ومددها: 15 و30 و15 و30 و15 دقيقة.">
+              <figcaption>خمس عمليات بمراكز عملها ومددها لباب واحد: 105 دقائق.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature" id="step-7">
+            <h3><span class="feature-no">7</span>تبويب Miscellaneous</h3>
+            <ul>
+              <li><b>Manufacturing Readiness</b>: هل يُعدّ الأمر جاهزاً حين تتوفر كل المكوّنات، أم حين تتوفر مكوّنات العملية الأولى فقط، فيبدأ القص قبل وصول الطلاء.</li>
+              <li><b>Flexible Consumption</b>: ماذا يحدث إن صُرفت كمية غير المحسوبة: مسموح، أو مسموح مع تحذير، أو ممنوع.</li>
+              <li><b>Operation Dependencies</b>: لتحديد أي عملية تنتظر أيها، حين لا تكون العمليات خطاً واحداً.</li>
+              <li><b>Manuf. Lead Time</b> و<b>Days to prepare Manufacturing Order</b>: أيام التصنيع وأيام التحضير، ومنها يُحسب موعد التسليم.</li>
+              <li>وتبويب <b>By-products</b> لما ينتج عن التصنيع وله قيمة، كبقايا الخشب، إن احتجته.</li>
+            </ul>
+            <figure class="case-media">
+              <img src="../../assets/bom-guide/bom-misc.webp" width="1395" height="645" loading="lazy" decoding="async" alt="تبويب Miscellaneous: Manufacturing Readiness على When all components are available، وFlexible Consumption على Allowed with warning، وManuf. Lead Time وDays to prepare صفر.">
+              <figcaption>تبويب Miscellaneous: جاهزية التصنيع، والاستهلاك المرن، وأيام التصنيع والتحضير.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature" id="step-8">
+            <h3><span class="feature-no">8</span>راجع التكلفة قبل البيع: BoM Overview</h3>
+            <p>زر <b>BoM Overview</b> في رأس القائمة يجمع السلسلة كلها للمتغير الذي تختاره: 174.80 درهم مواد و105.00 درهم عمليات، فالباب الأبيض يكلّف <b>279.80 درهم</b>، والرمادي 283.80. هذا الرقم أساس التسعير، وإن خالف حسابك فالخطأ في كمية أو وحدة أو تكلفة.</p>
+            <p>الصورة في أعلى الصفحة هي هذه الشاشة، بالعمليات مفتوحة وتكلفة كل منها.</p>
+          </article>
+
+          <article class="feature" id="step-9">
+            <h3><span class="feature-no">9</span>الطقم (Kit)</h3>
+            <p>طقم المفصلات والقفل لا يُصنع، بل يُباع ويُسلَّم مجموعةً واحدة. قائمته من نوع <b>Kit</b>: ثلاث مفصلات وقفل ومقبض. لا يصدر له أمر تصنيع، بل يُفكّ إلى مكوّناته في أمر التسليم، فيُصرف كل مكوّن من مخزونه. وتكلفته <span dir="ltr">3 × 8.00 + 45.00 + 35.00 = 104.00</span> درهم.</p>
+            <figure class="case-media">
+              <img src="../../assets/bom-guide/kit-bom.webp" width="1395" height="715" loading="lazy" decoding="async" alt="قائمة مواد Hinge &amp; Lock Set من نوع Kit: ثلاث مفصلات Butt Hinge 100 mm وقفل Mortice Lock ومقبض Lever Handle، مع شرح Odoo أن الطقم لا يُصنع بأمر تصنيع بل يُفكّ إلى مكوّناته.">
+              <figcaption>قائمة مواد من نوع Kit: لا أمر تصنيع لها، وتُفكّ إلى مكوّناتها عند التسليم.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature" id="step-10">
+            <h3><span class="feature-no">10</span>فحوص الجودة على العمليات</h3>
+            <p>من <span dir="ltr">Quality › Configuration › Control Points</span> نقطتان على الباب بمتغيريه، كلٌّ منهما على عملية:</p>
+            <ul>
+              <li><b>Paint finish check</b> من نوع Pass - Fail على عملية الدهان: لا سيلان ولا غبار، ولون متساوٍ على الوجهين والحواف.</li>
+              <li><b>Door thickness</b> من نوع Measure على عملية الفحص والتغليف: السماكة 40 ملم، والمقبول من 39 إلى 41.</li>
+            </ul>
+            <p>يظهر الفحص للعامل في خطوة العملية نفسها، ويُحفظ نجاحه أو فشله وقيمته على أمر التصنيع، فيُعرف فحص كل باب.</p>
+            <figure class="case-media">
+              <img src="../../assets/bom-guide/quality-point.webp" width="1395" height="530" loading="lazy" decoding="async" alt="نقطة الجودة Door thickness: على متغيري الباب، وعملية Inspect and pack، ومن نوع Measure بقيمة 40.00 ملم ومدى قبول من 39.00 إلى 41.00.">
+              <figcaption>نقطة Door thickness: قياس على عملية Inspect and pack، القيمة 40 ملم ومدى القبول من 39 إلى 41.</figcaption>
+            </figure>
+          </article>
+        </section>
+
+        <section id="run">
+          <h2>ثالثاً: السلسلة على طلبية حقيقية</h2>
+
+          <article class="feature" id="step-11">
+            <h3><span class="feature-no">11</span>عرض السعر يُنشئ أمر التصنيع</h3>
+            <p>عرض سعر لزبون: بابان أبيضان وطقمان. عند التأكيد ينشئ Odoo أمر تصنيع للبابين، بفضل المسارين Manufacture وMTO، وأمر تسليم، ويظهران زرّين في أعلى الطلب.</p>
+            <figure class="case-media">
+              <img src="../../assets/bom-guide/sale-order.webp" width="1395" height="732" loading="lazy" decoding="async" alt="أمر البيع S00073 بعد التأكيد: بابان أبيضان وطقمان، وأزرار Manufacturing 1 وDelivery 1 في الأعلى.">
+              <figcaption>أمر البيع بعد التأكيد: زرّا Manufacturing وDelivery في الأعلى، والباب ينتظر التصنيع.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature" id="step-12">
+            <h3><span class="feature-no">12</span>أمر التصنيع</h3>
+            <p>أخذ أمر التصنيع كمياته من قائمة المواد مضروبة في اثنين: 0.06 م³ خشب، و4 ألواح MDF، و1.6 لتر طلاء أبيض. ولم يظهر سطر الطلاء الرمادي لأن الباب المطلوب أبيض.</p>
+            <figure class="case-media">
+              <img src="../../assets/bom-guide/mo-components.webp" width="1395" height="690" loading="lazy" decoding="async" alt="مكوّنات أمر التصنيع لبابين أبيضين: Pine Timber 0.06 وMDF 4.00 وHoneycomb 3.60 وWood Glue 1.00 وPrimer 1.20 وPaint, White 1.60، وكلها متوفرة.">
+              <figcaption>مكوّنات أمر التصنيع لبابين: الكميات مضاعفة، والطلاء الرمادي غير موجود.</figcaption>
+            </figure>
+            <p>والعمليات الخمس صارت أوامر عمل بمدد متوقعة مضاعفة، مجموعها 210 دقائق. وإن كان المستودع يصنّع بخطوتين، يُنشأ معه تحويل Pick Components ينقل المكوّنات من المخزن إلى ما قبل الإنتاج قبل البدء.</p>
+            <figure class="case-media">
+              <img src="../../assets/bom-guide/mo-work-orders.webp" width="1395" height="700" loading="lazy" decoding="async" alt="تبويب Work Orders في أمر التصنيع: خمس أوامر عمل بمددها المتوقعة 30 و60 و30 و60 و30 دقيقة، الأول جاهز والبقية تنتظر ما قبلها.">
+              <figcaption>أوامر العمل الخمس: 30 و60 و30 و60 و30 دقيقة، والمجموع 210.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature" id="step-13">
+            <h3><span class="feature-no">13</span>أرض الورشة</h3>
+            <p>في <b>Shop Floor</b> يرى عامل الدهان بطاقة عمليته: المكوّنات التي يصرفها فيها، 1.2 لتر Primer و1.6 لتر طلاء أبيض، ونقطة الفحص بزرّي النجاح والفشل. يشغّل المؤقت ويسجّل الفحص ثم ينهي العملية، فيُحفظ وقتها الفعلي على أمر العمل.</p>
+            <figure class="case-media">
+              <img src="../../assets/bom-guide/shop-floor.webp" width="1000" height="410" loading="lazy" decoding="async" alt="بطاقة عملية Prime and paint في Shop Floor: Primer 1.2 لتر وPaint, White 1.6 لتر، وفحص Paint finish check بأزرار المعلومات والفشل والنجاح. اسم العامل مغبّش.">
+              <figcaption>بطاقة عملية الدهان في Shop Floor: المكوّنات التي تُصرف فيها، وفحص Paint finish check.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature" id="step-14">
+            <h3><span class="feature-no">14</span>التكلفة الفعلية مقابل المحسوبة</h3>
+            <p>بعد إغلاق الأمر يقارن <b>MO Overview</b>، مع BoM Costs وReal Costs من قائمة Display، ما حسبته القائمة بما حدث فعلاً للبابين:</p>
+            <div class="table-wrap"><table class="cost-table">
+              <thead><tr><th>العملية</th><th class="n">المحسوب</th><th class="n">الفعلي</th><th class="n">الفرق</th></tr></thead>
+              <tbody>
+                <tr><td>Cut the frame and skins</td><td class="n">30 min = 30.00</td><td class="n">32 min = 32.00</td><td class="n up">+2.00</td></tr>
+                <tr><td>Assemble frame and core</td><td class="n">60 min = 50.00</td><td class="n">55 min = 45.83</td><td class="n down">−4.17</td></tr>
+                <tr><td>Press the skins</td><td class="n">30 min = 40.00</td><td class="n">30 min = 40.00</td><td class="n">0.00</td></tr>
+                <tr><td>Prime and paint</td><td class="n">60 min = 70.00</td><td class="n">75 min = 87.50</td><td class="n up">+17.50</td></tr>
+                <tr><td>Inspect and pack</td><td class="n">30 min = 20.00</td><td class="n">28 min = 18.67</td><td class="n down">−1.33</td></tr>
+                <tr><td>العمليات</td><td class="n">210.00</td><td class="n">224.00</td><td class="n up">+14.00</td></tr>
+                <tr><td>المواد</td><td class="n">349.60</td><td class="n">349.60</td><td class="n">0.00</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><td>البابان</td><td class="n">559.60</td><td class="n">573.60</td><td class="n up">+14.00</td></tr>
+                <tr><td>الباب الواحد</td><td class="n">279.80</td><td class="n">286.80</td><td class="n up">+7.00</td></tr>
+              </tfoot>
+            </table></div>
+            <p>الفرق كله من الوقت: الدهان أخذ ربع ساعة زيادة. وصارت تكلفة الباب في المخزون 286.80 درهم، لأن طريقة التكلفة هنا المتوسط (AVCO)، فتأخذ التكلفة الفعلية. ولو سُجّل الوقت على موظف له تكلفة في الساعة لظهرت في سطور Employee.</p>
+            <figure class="case-media">
+              <img src="../../assets/bom-guide/mo-cost.webp" width="1515" height="732" loading="lazy" decoding="async" alt="MO Overview لأمر البابين: أعمدة Unit Cost وBoM Cost وReal Cost، والمواد متطابقة، والعمليات 210.00 محسوبة مقابل 224.00 فعلية، والمجموع 559.60 مقابل 573.60، وتكلفة الباب 279.80 مقابل 286.80.">
+              <figcaption>MO Overview: تكلفة القائمة 559.60 والفعلية 573.60 للبابين، أي 279.80 مقابل 286.80 للباب. الأحمر ما زاد عن المحسوب، والأخضر ما نقص.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature" id="step-15">
+            <h3><span class="feature-no">15</span>التسليم يفكّ الطقم</h3>
+            <p>يحمل أمر التسليم البابين، والطقمين مفكوكين: 6 مفصلات وقفلين ومقبضين، وتحت كل سطر اسم الطقم الذي جاء منه. وبعد التحقق صار المسلَّم في أمر البيع 2 من كل سطر، جاهزاً للفوترة.</p>
+            <figure class="case-media">
+              <img src="../../assets/bom-guide/delivery-kit.webp" width="1395" height="720" loading="lazy" decoding="async" alt="أمر التسليم: بابان أبيضان، ثم Butt Hinge 100 mm ستة وMortice Lock اثنان وLever Handle اثنان، وتحت كل منها [GD-KIT] Hinge &amp; Lock Set. اسم الشركة مغبّش.">
+              <figcaption>أمر التسليم: البابان، والطقم مفكوكاً إلى مفصلاته وقفله ومقبضه.</figcaption>
+            </figure>
+          </article>
+        </section>
+
+        <section id="mistakes">
+          <h2>أخطاء شائعة</h2>
+          <ul>
+            <li><b>لا يُنشأ أمر تصنيع من البيع</b>: المسار Manufacture أو MTO غير مختار على المنتج.</li>
+            <li><b>تكلفة المنتج بلا عمالة</b>: تكلفة الساعة في مراكز العمل صفر.</li>
+            <li><b>يُستهلك اللونان معاً</b>: سطرا الطلاء بلا Apply on Variants.</li>
+            <li><b>كمية خاطئة بأضعاف</b>: وحدة السطر غير المقصودة، كمتر مكعب مقابل قدم مكعب.</li>
+            <li><b>تكلفة المكوّن صفر في بطاقته</b>: الشركة النشطة غير شركة المصنع، والتكلفة تُحفظ لكل شركة.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>كيف جُرّب هذا الدليل</h2>
+          <p>أُدخل كل ما في هذا الدليل على نسخة تجريبية (staging) من Odoo 19 Enterprise، ثم مرّ بالسلسلة كاملة: أمر بيع لبابين وطقمين، وأمر تصنيع بخمسة أوامر عمل وفحصَي جودة، ثم التسليم. الأرقام في الجداول هي ما حسبه Odoo في الصور، واسم الشركة واسم العامل مغبّشان.</p>
+        </section>
+      </article>
+      <aside class="case-side" aria-label="تفاصيل الدليل">
+        <div class="side-box">
+          <h2>التقنيات</h2>
+          <div class="badges"><span>Manufacturing</span><span>Inventory</span><span>Sales</span><span>Quality</span><span>Shop Floor</span><span>Product Variants</span><span>Kits</span></div>
+        </div>
+        <div class="side-box">
+          <h2>تريد شيئاً مثل هذا؟</h2>
+          <p>أخبرني بما يفعله فريقك يدوياً اليوم.</p>
+          <div class="links-col">
+            <a class="ghost-link" href="mailto:id7sp22@gmail.com"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>id7sp22@gmail.com</a>
+            <a class="ghost-link" href="https://wa.me/971525691003" rel="noopener"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>WhatsApp</a>
+            <a class="ghost-link" href="https://www.linkedin.com/in/ibrahim-elzand/"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-li"/></svg>LinkedIn</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="more">
+    <div class="wrap">
+      <h2>أعمال أخرى</h2>
+      <div class="more-grid">
+        <a href="joinery-manufacturing.html"><b>مصنع أبواب ونوافذ على Odoo</b><span>من عرض السعر إلى أرض الورشة والمستودع، والمشتريات عبر الموافقات.</span></a>
+        <a href="inventory.html"><b>إعادة بناء المخزون</b><span>مستودع لكل مخزن موقع وبطاقة أصناف نظيفة.</span></a>
+        <a href="requests.html"><b>الطلبات الداخلية والموافقات</b><span>موافقة ونتيجتها لا يمكن أن تفترقا: «مُنح ولم يُدفع قط» حالة لا تقبلها البيانات.</span></a>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-ghost" href="../index.html#work"><svg class="i i-flip" aria-hidden="true" focusable="false"><use href="#i-back"/></svg>العودة إلى الأعمال</a>
+        <a class="btn btn-primary" href="mailto:id7sp22@gmail.com">أرسل بريداً<svg class="i i-flip" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-id">
+        <a class="brand" href="../index.html" aria-label="إبراهيم محمد الزناد، الصفحة الرئيسية">
+          <span class="brand-mark" aria-hidden="true">IE</span>
+          <span class="brand-name">إبراهيم محمد الزناد<span>مطوّر Odoo تقني-وظيفي أول · ذكاء اصطناعي داخل Odoo</span></span>
+        </a>
+        <p>أبني المشتريات والمخزون والمشاريع والموارد البشرية والحسابات كوحدات Odoo أصلية تعمل في بيئة الإنتاج، وNudge، المساعد الذكي الذي يعمل داخل Odoo.</p>
+      </div>
+      <nav aria-label="دراسات الحالة">
+        <h2>دراسات الحالة</h2>
+        <ul>
+          <li><a href="nudge.html">Nudge، مساعد ذكي داخل Odoo</a></li>
+          <li><a href="payroll.html">رواتب المقاولات</a></li>
+          <li><a href="upgrade-18-to-19.html">ترقية Odoo من 18 إلى 19</a></li>
+          <li><a href="../index.html#work">كل المشاريع</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="تواصل">
+        <h2>تواصل</h2>
+        <ul>
+          <li><a href="mailto:id7sp22@gmail.com"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>id7sp22@gmail.com</a></li>
+          <li><a href="https://wa.me/971525691003" rel="noopener"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>WhatsApp +971 52 569 1003</a></li>
+          <li><a href="https://www.linkedin.com/in/ibrahim-elzand/"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-li"/></svg>LinkedIn</a></li>
+          <li><a href="https://github.com/Znad-Odoo-DEV"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-gh"/></svg>GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <p>&copy; 2026 إبراهيم محمد الزناد</p>
+      <a href="#top">العودة إلى الأعلى</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/site.js" defer></script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5e6c05b068ff4021beb360f5fb05c1c9"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

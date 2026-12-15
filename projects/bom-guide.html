@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to set up a bill of materials (BoM) in Odoo 19: the whole chain, with an example and figures | Ibrahim M Elznad</title>
+<meta name="description" content="A step-by-step guide on an assumed example: a 900 × 2100 interior door in two colours, made to order and sold with a hinge and lock set. From settings, work centres and components, to the bill of materials with its operations and quality checks, then the quotation, the manufacturing order and the delivery, and finally the actual cost against the calculated cost.">
+<meta name="author" content="Ibrahim M Elznad">
+<meta name="theme-color" content="#0a0b0e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://znad-odoo-dev.github.io/projects/bom-guide.html">
+<link rel="alternate" hreflang="en" href="https://znad-odoo-dev.github.io/projects/bom-guide.html">
+<link rel="alternate" hreflang="ar" href="https://znad-odoo-dev.github.io/ar/projects/bom-guide.html">
+<link rel="alternate" hreflang="x-default" href="https://znad-odoo-dev.github.io/projects/bom-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ibrahim M Elznad">
+<meta property="og:title" content="How to set up a bill of materials (BoM) in Odoo 19: the whole chain, with an example and figures">
+<meta property="og:description" content="A door in two colours, from settings to delivery: 5 work centres, 10 components and a kit, a calculated cost of 279.80 AED against 286.80 AED actual, and every figure explained.">
+<meta property="og:url" content="https://znad-odoo-dev.github.io/projects/bom-guide.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="ar_AE">
+<meta property="og:image" content="https://znad-odoo-dev.github.io/assets/og/bom-guide.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How to set up a bill of materials (BoM) in Odoo 19: the whole chain, with an example and figures">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to set up a bill of materials (BoM) in Odoo 19: the whole chain, with an example and figures">
+<meta name="twitter:description" content="A door in two colours, from settings to delivery: 5 work centres, 10 components and a kit, a calculated cost of 279.80 AED against 286.80 AED actual, and every figure explained.">
+<meta name="twitter:image" content="https://znad-odoo-dev.github.io/assets/og/bom-guide.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230a0b0e'/%3E%3Cpath d='M28 28h8v44h-8z' fill='%23f0a73a'/%3E%3Cpath d='M46 28h8v30a14 14 0 0 1-14 14v-8a6 6 0 0 0 6-6z' fill='%23f0a73a'/%3E%3C/svg%3E">
+<meta name="color-scheme" content="light dark">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"How to set up a bill of materials (BoM) in Odoo 19: the whole chain, with an example and figures","description":"A step-by-step guide on an assumed example: a 900 × 2100 interior door in two colours, made to order and sold with a hinge and lock set, from the settings to the delivery and the actual cost.","url":"https://znad-odoo-dev.github.io/projects/bom-guide.html","image":"https://znad-odoo-dev.github.io/assets/og/bom-guide.png","author":{"@type":"Person","name":"Ibrahim M Elznad","url":"https://znad-odoo-dev.github.io/"},"keywords":"Bill of materials, BoM, Manufacturing, Work centres, Operations, Variants, Kit, Quality checks, Shop Floor, Manufacturing cost, Odoo 19 Enterprise","inLanguage":"en"}
+</script>
+<script>
+(function () { var d = document.documentElement; d.classList.add("js");
+  try { var q = /[?&]theme=(dark|light)/.exec(location.search); var t = q ? q[1] : localStorage.getItem("theme");
+    if (t === "dark" || t === "light") { d.setAttribute("data-theme", t); } } catch (e) {} })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.table-wrap { overflow-x: auto; margin-top: var(--sp-3); }
+.cost-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.cost-table th, .cost-table td { padding: .5rem .65rem; border-bottom: 1px solid var(--border); text-align: start; vertical-align: top; }
+.cost-table th { color: var(--text-soft); font-weight: 600; }
+.cost-table .n { text-align: end; font-family: var(--font-mono); white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
+.cost-table tfoot td { font-weight: 600; border-bottom: 0; }
+.cost-table .up { color: #e5534b; } .cost-table .down { color: #3fb27f; }
+.chain { font-weight: 600; }
+.case-main > section { max-width: none; }
+.case-main > section > h2, .case-main > section > p, .case-main > section > ul { max-width: var(--measure); }
+.cost-table th.n { font-family: inherit; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M5 12h14M13 6l6 6-6 6"/></g></symbol><symbol id="i-back" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M19 12H5M11 6l-6 6 6 6"/></g></symbol><symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"><path d="m5 12.5 4.5 4.5L19 7"/></g></symbol><symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M10.2 13.8a4 4 0 0 0 5.7 0l2.8-2.8a4 4 0 1 0-5.7-5.7L11.6 6.7"/><path d="M13.8 10.2a4 4 0 0 0-5.7 0l-2.8 2.8a4 4 0 1 0 5.7 5.7l1.4-1.4"/></g></symbol><symbol id="i-ext" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M14 4h6v6M20 4l-8.5 8.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></g></symbol><symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/></g></symbol><symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 8.1 5.4a2 2 0 0 0 2.2 0L21 7"/></g></symbol><symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="9" y="9" width="11.5" height="11.5" rx="2.2"/><path d="M5.5 15H4.8A1.3 1.3 0 0 1 3.5 13.7V4.8A1.3 1.3 0 0 1 4.8 3.5h8.9A1.3 1.3 0 0 1 15 4.8v.7"/></g></symbol><symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M21.4 12h-2.2M4.8 12H2.6M18.6 5.4l-1.6 1.6M7 17l-1.6 1.6M18.6 18.6 17 17M7 7 5.4 5.4"/></g></symbol><symbol id="i-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M20 14.2A8.4 8.4 0 0 1 9.8 4 8.4 8.4 0 1 0 20 14.2z"/></g></symbol><symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 8h16M4 16h16"/></g></symbol><symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.69-.22.69-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.93.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></symbol><symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.05-1.32A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.1.81.83-3.02-.2-.31A8.2 8.2 0 1 1 12 20.2zm4.53-6.02c-.25-.13-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.41-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.06s.89 2.39 1.01 2.56c.13.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.29z"/></symbol><symbol id="i-li" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM3 9.75h4v11.5H3zM10 9.75h3.83v1.57h.05a4.2 4.2 0 0 1 3.78-2.07c4.04 0 4.79 2.66 4.79 6.12v5.88h-4v-5.21c0-1.24-.02-2.84-1.73-2.84-1.74 0-2 1.36-2 2.75v5.3h-4z"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<div class="canvasfield" aria-hidden="true"></div>
+
+<header class="nav nav-case" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html" aria-label="Ibrahim M Elznad, portfolio home">
+      <span class="brand-mark" aria-hidden="true">IE</span>
+      <span class="brand-name">Ibrahim M Elznad<span>Senior Odoo Techno-Functional Developer</span></span>
+    </a>
+    <div class="nav-tools">
+      <a class="nav-back" href="../index.html#bom-guide"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-back"/></svg>All work</a>
+      <a class="lang" href="../ar/projects/bom-guide.html" lang="ar" hreflang="ar">العربية</a>
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch colour theme"><svg class="i sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><svg class="i moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<p class="sr-only" id="copy-live" aria-live="polite"></p>
+
+<main id="main">
+  <section class="case-hero" id="top">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Portfolio</a><span aria-hidden="true">/</span><a href="../index.html#work">Work</a><span aria-hidden="true">/</span><span aria-current="page">BoM guide</span></nav>
+      <p class="print-only">https://znad-odoo-dev.github.io/projects/bom-guide.html</p>
+      <div class="case-meta">
+        <span class="platform">Odoo 19 Enterprise</span>
+      </div>
+      <h1>How to set up a bill of materials (BoM) in Odoo 19: the whole chain, with an example and figures</h1>
+      <p class="case-sum">A step-by-step guide on an assumed example: a 900 × 2100 interior door in two colours, made to order and sold with a hinge and lock set. It starts with the settings, work centres and components, goes through the bill of materials, its operations and quality checks, then the quotation, the manufacturing order, the shop floor and the delivery, and ends by comparing the calculated cost with the actual cost. Every image is from a staging copy on Odoo 19 Enterprise.</p>
+      <div class="share-row">
+          <button class="copy-link" type="button" data-copy="https://znad-odoo-dev.github.io/projects/bom-guide.html" aria-label="Copy the link to the BoM guide"><svg class="i no" aria-hidden="true" focusable="false"><use href="#i-link"/></svg><svg class="i ok" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="label">Copy link</span></button>
+      </div>
+      <div class="case-figs">
+        <ul class="figs" aria-label="Figures"><li><b>5</b><span>work centres</span></li><li><b>10</b><span>components</span></li><li><b>279.80</b><span>AED door cost</span></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-body">
+    <div class="wrap case-grid">
+      <article class="case-main">
+        <figure class="case-media">
+            <img src="../assets/bom-guide/bom-overview.webp" width="1515" height="732" fetchpriority="high" decoding="async" alt="BoM Overview of the white door: the materials line by line with the cost of each, the five operations with their durations and cost, and the total of 279.80 AED. The company name is blurred.">
+            <figcaption>BoM Overview of the white door: 174.80 AED of materials and 105.00 AED of operations, so the cost is 279.80 AED per door. The company name is blurred.</figcaption>
+          </figure>
+
+        <section id="example">
+          <h2>The example</h2>
+          <p>We want to make a flush interior door, 900 × 2100 mm: a pine frame, a honeycomb core and two MDF skins, painted white or grey as the customer asks. Each door is made after the order is confirmed, and it is sold with a hinge, lock and handle set.</p>
+          <p>The figures in this guide are assumed, to explain the steps. They are not a real company&rsquo;s prices. They were entered on a staging copy of Odoo 19 Enterprise and run through the whole chain, from the quotation to the delivery, so every figure in the images was calculated by Odoo itself.</p>
+          <p class="chain">Settings → Work centres → Components → Product and variants → Bill of materials → Quality checks → Quotation → Manufacturing order → Shop floor → Actual cost → Delivery</p>
+        </section>
+
+        <section id="setup">
+          <h2>First: what to prepare before the bill of materials</h2>
+
+          <article class="feature" id="step-1">
+            <h3><span class="feature-no">1</span>Settings</h3>
+            <p>In Manufacturing › Configuration › Settings: turn on <b>Work Orders</b> so that operations and work centres appear in the bill of materials, <b>Shop Floor</b> for the workshop screen, and <b>Quality</b> for quality checks on operations. <b>By-Products</b> is optional, for anyone who produces leftovers with a value, such as cut timber. Variants are turned on in the Sales settings.</p>
+            <figure class="case-media">
+              <img src="../assets/bom-guide/settings.webp" width="1319" height="618" loading="lazy" decoding="async" alt="Manufacturing settings: Work Orders, Shop Floor, Quality and By-Products turned on.">
+              <figcaption>Manufacturing settings: Work Orders, Shop Floor, Quality and By-Products.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature" id="step-2">
+            <h3><span class="feature-no">2</span>Work centres and the cost per hour</h3>
+            <p>A work centre is the place or machine where an operation is done. Its most important field for cost is <b>Cost per hour</b>: what an hour of work in this centre costs, to which the worker&rsquo;s hourly cost from the employee card can be added. <b>Time Efficiency</b> corrects the expected duration (80% means the operation takes a quarter longer), <b>Setup Time</b> and <b>Cleanup Time</b> are added once per work order, not per piece, and <b>Working Hours</b> sets when work is planned.</p>
+            <div class="table-wrap"><table class="cost-table">
+              <thead><tr><th>Work centre</th><th>Code</th><th class="n">Cost per hour</th></tr></thead>
+              <tbody>
+                <tr><td>Cutting</td><td>GD-CUT</td><td class="n">60.00</td></tr>
+                <tr><td>Assembly</td><td>GD-ASM</td><td class="n">50.00</td></tr>
+                <tr><td>Pressing</td><td>GD-PRS</td><td class="n">80.00</td></tr>
+                <tr><td>Painting</td><td>GD-PNT</td><td class="n">70.00</td></tr>
+                <tr><td>Inspection &amp; Packing</td><td>GD-QCP</td><td class="n">40.00</td></tr>
+              </tbody>
+            </table></div>
+            <figure class="case-media">
+              <img src="../assets/bom-guide/workcenter.webp" width="1395" height="732" loading="lazy" decoding="async" alt="The Pressing work centre: cost per hour 80.00, efficiency 100%, no setup or cleanup time, on the company working calendar.">
+              <figcaption>The Pressing centre: cost per hour 80.00 AED, efficiency 100%, no setup or cleanup time.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature" id="step-3">
+            <h3><span class="feature-no">3</span>Components, with their units and cost</h3>
+            <p>Each component is a product of type <b>Goods</b> with <b>Track Inventory</b>, in the unit of measure it is actually bought and issued in, and with its <b>Cost</b> per unit. The bill of materials multiplies this cost by the quantity.</p>
+            <div class="table-wrap"><table class="cost-table">
+              <thead><tr><th>Component</th><th>Unit</th><th class="n">Cost per unit</th></tr></thead>
+              <tbody>
+                <tr><td>Pine Timber</td><td>m³</td><td class="n">1,500.00</td></tr>
+                <tr><td>MDF Sheet 6 mm (2440 × 1220)</td><td>Units</td><td class="n">38.00</td></tr>
+                <tr><td>Honeycomb Core</td><td>m²</td><td class="n">6.00</td></tr>
+                <tr><td>Wood Glue</td><td>kg</td><td class="n">14.00</td></tr>
+                <tr><td>Primer</td><td>L</td><td class="n">20.00</td></tr>
+                <tr><td>Paint, White</td><td>L</td><td class="n">30.00</td></tr>
+                <tr><td>Paint, Grey</td><td>L</td><td class="n">35.00</td></tr>
+                <tr><td>Butt Hinge 100 mm</td><td>Units</td><td class="n">8.00</td></tr>
+                <tr><td>Mortice Lock</td><td>Units</td><td class="n">45.00</td></tr>
+                <tr><td>Lever Handle</td><td>Units</td><td class="n">35.00</td></tr>
+              </tbody>
+            </table></div>
+            <p>In a multi-company database the cost is stored per company: if you open the component while the active company is not the manufacturer&rsquo;s, its cost shows as zero.</p>
+            <figure class="case-media">
+              <img src="../assets/bom-guide/component.webp" width="1395" height="620" loading="lazy" decoding="async" alt="The Paint, White component: type Goods with Track Inventory, unit litre, cost 30.00 AED per litre.">
+              <figcaption>The Paint, White component: type Goods with Track Inventory, unit litre, cost 30.00 AED per litre.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature" id="step-4">
+            <h3><span class="feature-no">4</span>The finished product, its variants and its routes</h3>
+            <p>The door is a product of type Goods with Track Inventory and Sales. In the <b>Attributes &amp; Variants</b> tab the attribute <b>Paint Colour</b> was added with two values, White and Grey, so the door has two variants with one bill of materials.</p>
+            <figure class="case-media">
+              <img src="../assets/bom-guide/variants.webp" width="1395" height="560" loading="lazy" decoding="async" alt="The Attributes &amp; Variants tab of the door: the Paint Colour attribute with the values White and Grey, and the Variants button showing 2.">
+              <figcaption>The Paint Colour attribute with the values White and Grey: two variants of the door.</figcaption>
+            </figure>
+            <p>In the <b>Inventory</b> tab two routes were chosen: <b>Manufacture</b> and <b>Replenish on Order (MTO)</b>. Together they make every sales order create a manufacturing order of its own, instead of the door being made for stock.</p>
+            <figure class="case-media">
+              <img src="../assets/bom-guide/routes.webp" width="1395" height="500" loading="lazy" decoding="async" alt="The Inventory tab of the door: the routes Replenish on Order (MTO) and Manufacture are selected.">
+              <figcaption>The Manufacture and Replenish on Order (MTO) routes on the door.</figcaption>
+            </figure>
+          </article>
+        </section>
+
+        <section id="bom">
+          <h2>Second: the bill of materials</h2>
+
+          <article class="feature" id="step-5">
+            <h3><span class="feature-no">5</span>Components and their quantities</h3>
+            <p>In Manufacturing › Products › Bills of Materials, create a new bill for the door: <b>BoM Type</b> is Manufacture this product, and <b>Quantity</b> is one, which means every quantity in the lines is for one door.</p>
+            <p>There is one line per component, with its quantity and unit. The <b>Apply on Variants</b> column ties a line to one variant: white paint for the white door only, grey for the grey one, so the two colours are never consumed together. The <b>Consumed in Operation</b> column sets in which operation the component is issued, so the worker sees it on the screen of that operation. Both columns are optional and are shown from the columns icon in the table header.</p>
+            <div class="table-wrap"><table class="cost-table">
+              <thead><tr><th>Component (white door)</th><th class="n">Quantity × cost</th><th class="n">Line cost</th></tr></thead>
+              <tbody>
+                <tr><td>Pine Timber</td><td class="n">0.03 m³ × 1,500.00</td><td class="n">45.00</td></tr>
+                <tr><td>MDF Sheet 6 mm</td><td class="n">2 × 38.00</td><td class="n">76.00</td></tr>
+                <tr><td>Honeycomb Core</td><td class="n">1.8 m² × 6.00</td><td class="n">10.80</td></tr>
+                <tr><td>Wood Glue</td><td class="n">0.5 kg × 14.00</td><td class="n">7.00</td></tr>
+                <tr><td>Primer</td><td class="n">0.6 L × 20.00</td><td class="n">12.00</td></tr>
+                <tr><td>Paint, White</td><td class="n">0.8 L × 30.00</td><td class="n">24.00</td></tr>
+              </tbody>
+              <tfoot><tr><td>Materials of the white door</td><td></td><td class="n">174.80</td></tr></tfoot>
+            </table></div>
+            <p>The grey door takes 0.8 L of Paint, Grey at 28.00 instead of 24.00, so its materials come to 178.80.</p>
+            <figure class="case-media">
+              <img src="../assets/bom-guide/bom-components.webp" width="1395" height="722" loading="lazy" decoding="async" alt="The Components tab of the door&rsquo;s bill of materials: seven lines with their quantities and units, the white paint on Paint Colour: White and the grey on Paint Colour: Grey, and each line on the operation where it is issued. The company name is blurred.">
+              <figcaption>The components of the bill for one door: each paint colour on its own variant, and each component on the operation where it is issued.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature" id="step-6">
+            <h3><span class="feature-no">6</span>Operations and their durations</h3>
+            <p>In the <b>Operations</b> tab there is one operation per stage, on its work centre, with its duration for one door in minutes. The cost of an operation = duration ÷ 60 × the cost per hour of the centre.</p>
+            <div class="table-wrap"><table class="cost-table">
+              <thead><tr><th>Operation</th><th>Work centre</th><th class="n">Duration</th><th class="n">Calculation</th><th class="n">Cost</th></tr></thead>
+              <tbody>
+                <tr><td>Cut the frame and skins</td><td>Cutting</td><td class="n">15 min</td><td class="n">15 ÷ 60 × 60</td><td class="n">15.00</td></tr>
+                <tr><td>Assemble frame and core</td><td>Assembly</td><td class="n">30 min</td><td class="n">30 ÷ 60 × 50</td><td class="n">25.00</td></tr>
+                <tr><td>Press the skins</td><td>Pressing</td><td class="n">15 min</td><td class="n">15 ÷ 60 × 80</td><td class="n">20.00</td></tr>
+                <tr><td>Prime and paint</td><td>Painting</td><td class="n">30 min</td><td class="n">30 ÷ 60 × 70</td><td class="n">35.00</td></tr>
+                <tr><td>Inspect and pack</td><td>Inspection &amp; Packing</td><td class="n">15 min</td><td class="n">15 ÷ 60 × 40</td><td class="n">10.00</td></tr>
+              </tbody>
+              <tfoot><tr><td>Operations</td><td></td><td class="n">105 min</td><td></td><td class="n">105.00</td></tr></tfoot>
+            </table></div>
+            <figure class="case-media">
+              <img src="../assets/bom-guide/bom-operations.webp" width="1395" height="690" loading="lazy" decoding="async" alt="The Operations tab of the door&rsquo;s bill of materials: five operations with their work centres and durations: 15, 30, 15, 30 and 15 minutes.">
+              <figcaption>Five operations with their work centres and durations for one door: 105 minutes.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature" id="step-7">
+            <h3><span class="feature-no">7</span>The Miscellaneous tab</h3>
+            <ul>
+              <li><b>Manufacturing Readiness</b>: whether the order counts as ready when all components are available, or when only the components of the first operation are, so cutting can start before the paint arrives.</li>
+              <li><b>Flexible Consumption</b>: what happens if a different quantity is issued than the one calculated: allowed, allowed with a warning, or blocked.</li>
+              <li><b>Operation Dependencies</b>: to set which operation waits for which, when the operations are not one straight line.</li>
+              <li><b>Manuf. Lead Time</b> and <b>Days to prepare Manufacturing Order</b>: the days of manufacturing and the days of preparation, from which the delivery date is calculated.</li>
+              <li>And the <b>By-products</b> tab, for what manufacturing leaves that has a value, such as timber offcuts, if you need it.</li>
+            </ul>
+            <figure class="case-media">
+              <img src="../assets/bom-guide/bom-misc.webp" width="1395" height="645" loading="lazy" decoding="async" alt="The Miscellaneous tab: Manufacturing Readiness on When all components are available, Flexible Consumption on Allowed with warning, and Manuf. Lead Time and Days to prepare at zero.">
+              <figcaption>The Miscellaneous tab: manufacturing readiness, flexible consumption, and the days of manufacturing and preparation.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature" id="step-8">
+            <h3><span class="feature-no">8</span>Check the cost before selling: BoM Overview</h3>
+            <p>The <b>BoM Overview</b> button at the top of the bill gathers the whole chain for the variant you choose: 174.80 AED of materials and 105.00 AED of operations, so the white door costs <b>279.80 AED</b> and the grey one 283.80. This figure is the basis of pricing. If it differs from your own calculation, the mistake is in a quantity, a unit or a cost.</p>
+            <p>The image at the top of the page is this screen, with the operations open and the cost of each.</p>
+          </article>
+
+          <article class="feature" id="step-9">
+            <h3><span class="feature-no">9</span>The kit (Kit)</h3>
+            <p>The hinge and lock set is not made. It is sold and delivered as one set. Its bill is of type <b>Kit</b>: three hinges, a lock and a handle. No manufacturing order is created for it. It is split into its components in the delivery order, and each component is issued from its own stock. Its cost is 3 × 8.00 + 45.00 + 35.00 = 104.00 AED.</p>
+            <figure class="case-media">
+              <img src="../assets/bom-guide/kit-bom.webp" width="1395" height="715" loading="lazy" decoding="async" alt="The bill of materials of Hinge &amp; Lock Set, of type Kit: three Butt Hinge 100 mm, a Mortice Lock and a Lever Handle, with Odoo&rsquo;s note that a kit is not made by a manufacturing order but split into its components.">
+              <figcaption>A bill of type Kit: no manufacturing order for it, and it is split into its components at delivery.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature" id="step-10">
+            <h3><span class="feature-no">10</span>Quality checks on operations</h3>
+            <p>In Quality › Configuration › Control Points there are two points on the door, covering both variants, each on an operation:</p>
+            <ul>
+              <li><b>Paint finish check</b> of type Pass - Fail on the painting operation: no runs and no dust, and an even colour on both faces and the edges.</li>
+              <li><b>Door thickness</b> of type Measure on the inspect and pack operation: the thickness is 40 mm, and 39 to 41 is accepted.</li>
+            </ul>
+            <p>The check shows to the worker in the step of the operation itself, and its pass or fail and its value are kept on the manufacturing order, so the check of every door is known.</p>
+            <figure class="case-media">
+              <img src="../assets/bom-guide/quality-point.webp" width="1395" height="530" loading="lazy" decoding="async" alt="The Door thickness quality point: on both variants of the door, on the Inspect and pack operation, of type Measure with a value of 40.00 mm and an acceptance range from 39.00 to 41.00.">
+              <figcaption>The Door thickness point: a measurement on the Inspect and pack operation, the value 40 mm and the acceptance range 39 to 41.</figcaption>
+            </figure>
+          </article>
+        </section>
+
+        <section id="run">
+          <h2>Third: the chain on a real order</h2>
+
+          <article class="feature" id="step-11">
+            <h3><span class="feature-no">11</span>The quotation creates the manufacturing order</h3>
+            <p>A quotation for a customer: two white doors and two sets. When it is confirmed, Odoo creates a manufacturing order for the two doors, thanks to the Manufacture and MTO routes, and a delivery order, and they show as two buttons at the top of the order.</p>
+            <figure class="case-media">
+              <img src="../assets/bom-guide/sale-order.webp" width="1395" height="732" loading="lazy" decoding="async" alt="Sales order S00073 after confirmation: two white doors and two sets, and the buttons Manufacturing 1 and Delivery 1 at the top.">
+              <figcaption>The sales order after confirmation: the Manufacturing and Delivery buttons at the top, and the door waiting to be made.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature" id="step-12">
+            <h3><span class="feature-no">12</span>The manufacturing order</h3>
+            <p>The manufacturing order took its quantities from the bill of materials, multiplied by two: 0.06 m³ of timber, 4 MDF sheets and 1.6 L of white paint. The grey paint line does not appear, because the door ordered is white.</p>
+            <figure class="case-media">
+              <img src="../assets/bom-guide/mo-components.webp" width="1395" height="690" loading="lazy" decoding="async" alt="The components of the manufacturing order for two white doors: Pine Timber 0.06, MDF 4.00, Honeycomb 3.60, Wood Glue 1.00, Primer 1.20 and Paint, White 1.60, all available.">
+              <figcaption>The components of the manufacturing order for two doors: the quantities are doubled, and the grey paint is not there.</figcaption>
+            </figure>
+            <p>The five operations became work orders with doubled expected durations, 210 minutes in all. If the warehouse manufactures in two steps, a Pick Components transfer is created with it, moving the components from the store to pre-production before the start.</p>
+            <figure class="case-media">
+              <img src="../assets/bom-guide/mo-work-orders.webp" width="1395" height="700" loading="lazy" decoding="async" alt="The Work Orders tab of the manufacturing order: five work orders with expected durations of 30, 60, 30, 60 and 30 minutes, the first ready and the rest waiting for the one before.">
+              <figcaption>The five work orders: 30, 60, 30, 60 and 30 minutes, 210 in all.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature" id="step-13">
+            <h3><span class="feature-no">13</span>The shop floor</h3>
+            <p>In <b>Shop Floor</b> the painter sees the card of the operation: the components issued in it, 1.2 L of Primer and 1.6 L of white paint, and the check point with its Pass and Fail buttons. The painter starts the timer, records the check and finishes the operation, and its actual time is saved on the work order.</p>
+            <figure class="case-media">
+              <img src="../assets/bom-guide/shop-floor.webp" width="1000" height="410" loading="lazy" decoding="async" alt="The card of the Prime and paint operation in Shop Floor: Primer 1.2 L and Paint, White 1.6 L, and the Paint finish check with the information, Fail and Pass buttons. The worker&rsquo;s name is blurred.">
+              <figcaption>The card of the painting operation in Shop Floor: the components issued in it, and the Paint finish check.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature" id="step-14">
+            <h3><span class="feature-no">14</span>Actual cost against calculated cost</h3>
+            <p>After the order is closed, <b>MO Overview</b>, with BoM Costs and Real Costs from the Display menu, compares what the bill calculated with what really happened to the two doors:</p>
+            <div class="table-wrap"><table class="cost-table">
+              <thead><tr><th>Operation</th><th class="n">Calculated</th><th class="n">Actual</th><th class="n">Difference</th></tr></thead>
+              <tbody>
+                <tr><td>Cut the frame and skins</td><td class="n">30 min = 30.00</td><td class="n">32 min = 32.00</td><td class="n up">+2.00</td></tr>
+                <tr><td>Assemble frame and core</td><td class="n">60 min = 50.00</td><td class="n">55 min = 45.83</td><td class="n down">−4.17</td></tr>
+                <tr><td>Press the skins</td><td class="n">30 min = 40.00</td><td class="n">30 min = 40.00</td><td class="n">0.00</td></tr>
+                <tr><td>Prime and paint</td><td class="n">60 min = 70.00</td><td class="n">75 min = 87.50</td><td class="n up">+17.50</td></tr>
+                <tr><td>Inspect and pack</td><td class="n">30 min = 20.00</td><td class="n">28 min = 18.67</td><td class="n down">−1.33</td></tr>
+                <tr><td>Operations</td><td class="n">210.00</td><td class="n">224.00</td><td class="n up">+14.00</td></tr>
+                <tr><td>Materials</td><td class="n">349.60</td><td class="n">349.60</td><td class="n">0.00</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><td>Two doors</td><td class="n">559.60</td><td class="n">573.60</td><td class="n up">+14.00</td></tr>
+                <tr><td>One door</td><td class="n">279.80</td><td class="n">286.80</td><td class="n up">+7.00</td></tr>
+              </tfoot>
+            </table></div>
+            <p>The whole difference comes from time: painting took a quarter of an hour more. The cost of the door in stock became 286.80 AED, because the costing method here is average cost (AVCO), so it takes the actual cost. If the time had been recorded on an employee with an hourly cost, it would show in the Employee lines.</p>
+            <figure class="case-media">
+              <img src="../assets/bom-guide/mo-cost.webp" width="1515" height="732" loading="lazy" decoding="async" alt="MO Overview of the order for two doors: the columns Unit Cost, BoM Cost and Real Cost, the materials equal, the operations 210.00 calculated against 224.00 actual, the total 559.60 against 573.60, and the door cost 279.80 against 286.80.">
+              <figcaption>MO Overview: the cost by the bill is 559.60 and the actual cost 573.60 for the two doors, which is 279.80 against 286.80 per door. Red is what went over the calculated figure, green what came under.</figcaption>
+            </figure>
+          </article>
+
+          <article class="feature" id="step-15">
+            <h3><span class="feature-no">15</span>The delivery splits the kit</h3>
+            <p>The delivery order carries the two doors and the two sets split up: 6 hinges, 2 locks and 2 handles, with the name of the set they came from under each line. After validation, the delivered quantity on the sales order is 2 on every line, ready to invoice.</p>
+            <figure class="case-media">
+              <img src="../assets/bom-guide/delivery-kit.webp" width="1395" height="720" loading="lazy" decoding="async" alt="The delivery order: two white doors, then six Butt Hinge 100 mm, two Mortice Lock and two Lever Handle, each with [GD-KIT] Hinge &amp; Lock Set under it. The company name is blurred.">
+              <figcaption>The delivery order: the two doors, and the set split into its hinges, locks and handles.</figcaption>
+            </figure>
+          </article>
+        </section>
+
+        <section id="mistakes">
+          <h2>Common mistakes</h2>
+          <ul>
+            <li><b>No manufacturing order is created from the sale</b>: the Manufacture or MTO route is not selected on the product.</li>
+            <li><b>Product cost with no labour</b>: the cost per hour of the work centres is zero.</li>
+            <li><b>Both colours are consumed together</b>: the two paint lines have no Apply on Variants.</li>
+            <li><b>A quantity wrong by multiples</b>: an unintended unit on the line, such as cubic metres against cubic feet.</li>
+            <li><b>A component cost of zero on its card</b>: the active company is not the manufacturer&rsquo;s, and the cost is stored per company.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>How this guide was tested</h2>
+          <p>Everything in this guide was entered on a staging copy of Odoo 19 Enterprise, then run through the whole chain: a sales order for two doors and two sets, a manufacturing order with five work orders and two quality checks, then the delivery. The figures in the tables are what Odoo calculated in the images. The company name and the worker&rsquo;s name are blurred.</p>
+        </section>
+      </article>
+      <aside class="case-side" aria-label="Guide details">
+        <div class="side-box">
+          <h2>Stack</h2>
+          <div class="badges"><span>Manufacturing</span><span>Inventory</span><span>Sales</span><span>Quality</span><span>Shop Floor</span><span>Product Variants</span><span>Kits</span></div>
+        </div>
+        <div class="side-box">
+          <h2>Want something like this?</h2>
+          <p>Tell me what your team does by hand today.</p>
+          <div class="links-col">
+            <a class="ghost-link" href="mailto:id7sp22@gmail.com"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>id7sp22@gmail.com</a>
+            <a class="ghost-link" href="https://wa.me/971525691003" rel="noopener"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>WhatsApp</a>
+            <a class="ghost-link" href="https://www.linkedin.com/in/ibrahim-elzand/"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-li"/></svg>LinkedIn</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="more">
+    <div class="wrap">
+      <h2>More work</h2>
+      <div class="more-grid">
+        <a href="joinery-manufacturing.html"><b>A doors and windows factory in Odoo</b><span>From the quotation to the shop floor and the store, with purchases through approvals.</span></a>
+        <a href="inventory.html"><b>Inventory overhaul</b><span>One warehouse per site store and a clean item master.</span></a>
+        <a href="requests.html"><b>Internal requests &amp; approvals</b><span>An approval and its consequence that cannot drift apart: granted but never paid is a state the data will not hold.</span></a>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-ghost" href="../index.html#work"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-back"/></svg>Back to the portfolio</a>
+        <a class="btn btn-primary" href="mailto:id7sp22@gmail.com">Send an email<svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-id">
+        <a class="brand" href="../index.html" aria-label="Ibrahim M Elznad, portfolio home">
+          <span class="brand-mark" aria-hidden="true">IE</span>
+          <span class="brand-name">Ibrahim M Elznad<span>Senior Odoo Techno-Functional Developer · AI for Odoo</span></span>
+        </a>
+        <p>I design and deliver end-to-end Odoo solutions that streamline business operations, connect teams and systems, and scale with organizational needs—from process analysis and ERP customization to integrations, automation, and AI-powered experiences. I also build Nudge, an AI companion that works inside Odoo.</p>
+      </div>
+      <nav aria-label="Case studies">
+        <h2>Case studies</h2>
+        <ul>
+          <li><a href="nudge.html">Nudge, an AI companion inside Odoo</a></li>
+          <li><a href="payroll.html">Construction payroll</a></li>
+          <li><a href="upgrade-18-to-19.html">Odoo 18 to 19 upgrade</a></li>
+          <li><a href="../index.html#work">All projects</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Contact">
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:id7sp22@gmail.com"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>id7sp22@gmail.com</a></li>
+          <li><a href="https://wa.me/971525691003" rel="noopener"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>WhatsApp +971 52 569 1003</a></li>
+          <li><a href="https://www.linkedin.com/in/ibrahim-elzand/"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-li"/></svg>LinkedIn</a></li>
+          <li><a href="https://github.com/Znad-Odoo-DEV"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-gh"/></svg>GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <p>&copy; 2026 Ibrahim M Elznad</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js" defer></script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5e6c05b068ff4021beb360f5fb05c1c9"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
