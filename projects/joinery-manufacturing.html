@@ -200,7 +200,7 @@
 
         <section id="opening-stock">
           <h2>Opening stock without cost</h2>
-          <p>The sheet&rsquo;s counts went in as one inventory adjustment of 626 lines, each in its putaway location, with expired items sent to Quarantine. The sheet has no cost, so the stock entered at zero value and waits for the factory&rsquo;s costs.</p>
+          <p>The sheet&rsquo;s counts went in as one inventory adjustment of 626 lines, each in its category&rsquo;s location, or Stock when the category has none, with expired items sent to Quarantine. The sheet has no cost, so the stock entered at zero value and waits for the factory&rsquo;s costs.</p>
           <ul>
             <li><b>Units converted, never guessed.</b> Litres and gallons became pails or drums by each variant&rsquo;s volume, pairs became pieces, and strips became metres by their length. Eleven rows whose unit was not clear were left out and listed for the factory.</li>
             <li><b>An Odoo 19 trap.</b> When a consumable becomes storable, Odoo adjusts the stock of every company that has moved it. Only items with no history, or a history that nets to zero, were made storable; two shared consumables stayed as they were.</li>
