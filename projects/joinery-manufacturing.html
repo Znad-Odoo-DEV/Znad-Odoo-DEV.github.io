@@ -328,6 +328,19 @@
             <img src="../assets/joinery-manufacturing/rights-foreman.webp" width="1100" height="732" loading="lazy" decoding="async" alt="The carpentry foreman's rights: Manufacturing, Quality and Inventory at User level, Field Service, and no Purchase or Accounting.">
             <figcaption>The carpentry foreman's rights: Manufacturing, Quality and Inventory at User level, Field Service, and no Purchase or Accounting.</figcaption>
           </figure>
+          <h3>Two gaps closed after the checks</h3>
+          <ul>
+            <li><b>The Maintenance app was hidden from the production lead.</b> Its menu was limited to system administrators, although the menus under it were open to them. Putting the Equipment Manager right on the menu was not the answer: Odoo gives it to every HR officer, so office staff in the other companies would have seen the app too. I created a group with no rights at all, which only shows the menu, gave it to the production lead alone, then checked user by user that nobody else got the app.</li>
+            <li><b>Work centre time was booked under another company.</b> The work centres were on the group's shared working schedule, which has no company, so the time a work order books on its work centre took the user's active company instead of the factory. I gave the factory its own working schedule with the same days and hours; the company's public holidays still apply to it, and no employee's schedule changed. A rolled-back trial proved the time is now booked under the factory.</li>
+          </ul>
+          <figure class="case-media">
+            <img src="../assets/joinery-manufacturing/maintenance-app-group.webp" width="1390" height="610" loading="lazy" decoding="async" alt="The new group: no rights, only the Maintenance menu under Menus, and one user. Company name blurred.">
+            <figcaption>The new group: no rights, only the Maintenance menu under Menus, and one user. Company name blurred.</figcaption>
+          </figure>
+          <figure class="case-media">
+            <img src="../assets/joinery-manufacturing/wc-calendar.webp" width="1528" height="350" loading="lazy" decoding="async" alt="Working schedules on the staging copy: the factory's new schedule belongs to its company alone and carries its work centres, while the shared one stays with the group's employees. Company name blurred.">
+            <figcaption>Working schedules on the staging copy: the factory's new schedule belongs to its company alone and carries its work centres, while the shared one stays with the group's employees. Company name blurred.</figcaption>
+          </figure>
         </section>
 
         <section>
@@ -343,7 +356,7 @@
         <section>
           <h2>The result</h2>
           <p>The factory runs its order cycle in Odoo: a quotation, a project with eight steps, manufacturing orders on eight work centres, a store that issues materials by document, and purchases that always pass the approvals, whether they come from an order, from a stocked material or from Replenishment.</p>
-          <p>A full-cycle trial on staging read every journal entry from the down payment to the final invoice, and the seven gaps it found were closed before the first real order.</p>
+          <p>A full-cycle trial on staging read every journal entry from the down payment to the final invoice, and the seven gaps it found were closed before the first real order, then two more that the separate checks found.</p>
           <p>The factory&rsquo;s whole stock sheet sits in the shared item master without a duplicate, its counts are on hand at zero value until the costs come, and its machines and racking wait as draft assets for their cost and date.</p>
         </section>
       </article>
