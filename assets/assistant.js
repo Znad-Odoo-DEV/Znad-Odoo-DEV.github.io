@@ -41,7 +41,7 @@
     cut: "The answer stopped before its end. Ask me to go on.", stopped: "You stopped the answer.",
     retry: "Try again", mail: "Email", you: "You"
   };
-  var MAIL = "mailto:id7sp22@gmail.com", WA = "https://wa.me/971525691003";
+  var MAIL = "mailto:ibrahim.elznad@gmail.com", WA = "https://wa.me/971525691003";
 
   /* ---------- small helpers ---------- */
   var el = function (tag, cls, text) {
