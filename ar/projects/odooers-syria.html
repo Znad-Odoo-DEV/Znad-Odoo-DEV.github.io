@@ -89,55 +89,194 @@
     <div class="wrap case-grid">
       <article class="case-main">
         <figure class="case-media">
-          <img src="../../assets/sites/odooers-ar-home.webp" width="1440" height="1080" decoding="async" fetchpriority="high" alt="الصفحة الرئيسية بالعربية: «منصة الـ Odooers السوريين» ومشهد ثلاثي الأبعاد بألوان العلم السوري.">
+          <img src="../../assets/sites/odooers-ar-home.webp" width="1440" height="1000" decoding="async" fetchpriority="high" alt="الصفحة الرئيسية بالعربية: «منصة الـ Odooers السوريين» ومشهد ثلاثي الأبعاد بألوان العلم السوري.">
           <figcaption>الصفحة الرئيسية المباشرة (العربية).</figcaption>
         </figure>
 
         <section>
-          <h2>المشكلة</h2>
-          <p>خبرة Odoo لدى السوريين موزعة بين مجموعات ورسائل خاصة، ومعظم ما يُكتب عن Odoo بالإنجليزية وحدها، ولا مكان واحد يتعلّم فيه المجتمع من بعضه بلغته.</p>
+          <h2>لماذا بنيتها</h2>
+          <p>بعد تحرير سوريا بدأ Odoo ينتشر فيها: شركات أكثر صارت تنظر إليه، وسوريون أكثر صاروا يعملون عليه. لكن سوء الأوضاع في سوريا وحال التعليم فيها لا يتركان طرقاً كثيرة لتعلّمه، وكثير من السوريين الذين يتقنون Odoo يعيشون ويعملون اليوم خارجها.</p>
+          <p>لذلك بنيت Odooers Syria: منصة واحدة تجمع خبرات السوريين في الداخل والخارج، بالعربية والإنجليزية، ليتعلّموا من بعضهم ويجد بعضهم بعضاً ويعملوا معاً. المشروع مجتمعي ومستقل، وغير تابع لشركة Odoo S.A.</p>
+          <p>وفيما يلي الموقع قسماً قسماً. شاشات منطقة الأعضاء تعرض بيانات تجريبية بأسماء عائلتي، لا بيانات أعضاء حقيقيين.</p>
         </section>
 
         <section>
-          <h2>ما بنيته</h2>
-          <p>Odooers Syria مساحة مجتمعية للسوريين الذين يعملون على Odoo، داخل سوريا وخارجها: مستشارون ومطورون ومحاسبون ومستخدمون. الموقع ثابت على Cloudflare Pages، بالعربية من اليمين إلى اليسار وبالإنجليزية بزر واحد، وفي واجهته مشهد ثلاثي الأبعاد بألوان العلم السوري مبني بـ Three.js ومحرّك بـ GSAP.</p>
-          <p>تُبنى صفحة البوستات من ملف واحد يحمل موعد نشر كل بوست، ويُعيد GitHub Actions بناء الموقع كل صباح، فيظهر البوست على الموقع في اليوم الذي ينزل فيه على LinkedIn، لا قبله. كل بوست بالعربية وتحته الإنجليزية، مع تصفية حسب السلسلة وحسب المجال، وكل بوست تقني يذكر إصدارات Odoo التي ينطبق عليها، من 15 إلى 20.</p>
-          <p>منطقة الأعضاء على Supabase: تسجيل الدخول واستعادة كلمة السر، وملفات Freelancers وإعلانات وظائف، وبلاغات عن المحتوى المخالف مع صفحة إدارة لمراجعتها. ولكل جداول قاعدة البيانات الستة عشر صلاحيات على مستوى الصف (RLS).</p>
-          <p>تجمع صفحة الكورسات 32 كورساً رسمياً من Odoo في 7 مجالات، وتنقل كل كورس إلى موقع Odoo نفسه. وتحت كل كورس اختبار قصير من المجتمع: ثلاث محاولات في اليوم، ولا تظهر الإجابات إلا بعد النجاح، ويظهر الكورس المنجز في ملف العضو.</p>
-          <p>المشروع مجتمعي ومستقل، وغير تابع لشركة Odoo S.A.</p>
-        </section>
-
-        <section>
-          <h2>الموقع بالصور</h2>
-          <figure class="case-media">
-            <img src="../../assets/sites/odooers-ar-versions.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="قسم الإصدارات، «ست نسخ، منحكي عنها كلها»: خط زمني لإصدارات Odoo من v15 إلى v20.">
-            <figcaption>قسم الإصدارات، «ست نسخ، منحكي عنها كلها»: خط زمني لإصدارات Odoo من v15 إلى v20.</figcaption>
-          </figure>
-          <figure class="case-media">
-            <img src="../../assets/sites/odooers-ar-series.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="السلاسل الأربع: Odoo من الصفر، وDev Corner، ومن 15 لـ 20، ونصيحة الأسبوع.">
-            <figcaption>السلاسل الأربع: Odoo من الصفر، وDev Corner، ومن 15 لـ 20، ونصيحة الأسبوع.</figcaption>
-          </figure>
-          <figure class="case-media">
-            <img src="../../assets/sites/odooers-ar-courses.webp" width="1440" height="1100" loading="lazy" decoding="async" alt="صفحة كورسات Odoo الرسمية: 32 كورساً في 7 مجالات، مع تصفية حسب المجال واختبار قصير تحت كل كورس.">
-            <figcaption>صفحة كورسات Odoo الرسمية: 32 كورساً في 7 مجالات، مع تصفية حسب المجال واختبار قصير تحت كل كورس.</figcaption>
-          </figure>
-          <figure class="case-media">
-            <img src="../../assets/sites/odooers-ar-login.webp" width="1440" height="900" loading="lazy" decoding="async" alt="الدخول إلى منطقة الأعضاء، على Supabase.">
-            <figcaption>الدخول إلى منطقة الأعضاء، على Supabase.</figcaption>
-          </figure>
-          <figure class="case-media">
-            <img src="../../assets/sites/odooers-en-home.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="النسخة الإنجليزية من الصفحة الرئيسية، من اليسار إلى اليمين، بالمشهد نفسه.">
-            <figcaption>النسخة الإنجليزية من الصفحة الرئيسية، من اليسار إلى اليمين، بالمشهد نفسه.</figcaption>
-          </figure>
+          <h2>الصفحة الرئيسية</h2>
+          <ul>
+            <li>بالعربية من اليمين إلى اليسار، وبالإنجليزية بزر واحد.</li>
+            <li>مشهد ثلاثي الأبعاد بألوان العلم السوري، مبني بـ Three.js ومحرّك بـ GSAP.</li>
+            <li>مصمَّمة للهاتف كما هي لشاشة الحاسوب.</li>
+          </ul>
           <figure class="case-media" style="max-width:21rem">
-            <img src="../../assets/sites/odooers-ar-phone.webp" width="780" height="1688" loading="lazy" decoding="async" alt="الصفحة الرئيسية بعرض الهاتف (390 بكسل).">
+            <img src="../../assets/sites/odooers-ar-phone.webp" width="390" height="844" loading="lazy" decoding="async" alt="الصفحة الرئيسية بعرض الهاتف (390 بكسل).">
             <figcaption>الصفحة الرئيسية بعرض الهاتف (390 بكسل).</figcaption>
           </figure>
         </section>
 
         <section>
+          <h2>مسارات التعلّم</h2>
+          <ul>
+            <li>أربعة مسارات: Functional وTechnical وImplementation وDevOps &amp; Upgrade.</li>
+            <li>مواضيع مرتّبة حسب المستوى، مع بحث وتصفية، وتطبيقات كل مسار مرسومة في مشهد ثلاثي الأبعاد.</li>
+          </ul>
+          <figure class="case-media">
+            <img src="../../assets/sites/odooers-ar-tracks.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="مسار Functional: تطبيقات جانب الأعمال، وتحتها مواضيع المسار.">
+            <figcaption>مسار Functional.</figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2>أساسيات ERP</h2>
+          <ul>
+            <li>اثنا عشر درساً قصيراً في ثلاثة أجزاء لمن يبدأ من الصفر: ما هو الـ ERP، وما هو الـ CRM، وكيف تمرّ دورات الشركة في نظام واحد.</li>
+            <li>اختبار قصير بعد كل درس. الدروس مفتوحة للجميع، للرجوع إليها.</li>
+          </ul>
+          <figure class="case-media">
+            <img src="../../assets/sites/odooers-ar-basics.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="أساسيات ERP: دروس قصيرة، ولكل درس وقت قراءته.">
+            <figcaption>أساسيات ERP.</figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2>مشروع Odoo مرحلة مرحلة</h2>
+          <ul>
+            <li>المراحل الخمس لأي مشروع Odoo، من أول ورشة عمل إلى أول إقفال شهري.</li>
+            <li>لكل مرحلة: ماذا تعمل فيها، وماذا تسلّم في نهايتها، وما الذي يخرب عادةً، وكم تستغرق.</li>
+            <li>قالب Excel جاهز لكل مرحلة، للتحميل والعمل عليه.</li>
+          </ul>
+          <figure class="case-media">
+            <img src="../../assets/sites/odooers-ar-playbook.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="مشروع Odoo مرحلة مرحلة: المراحل الخمس، ولكل مرحلة مدتها.">
+            <figcaption>دليل المشروع.</figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2>كورسات Odoo الرسمية</h2>
+          <ul>
+            <li>32 كورساً رسمياً من Odoo في 7 مجالات، يُفتح كل منها على موقع Odoo نفسه.</li>
+            <li>تحت كل كورس اختبار قصير من المجتمع: ثلاث محاولات في اليوم، ولا تظهر الإجابات إلا بعد النجاح.</li>
+            <li>الاختبار الذي ينجح فيه العضو يظهر في ملفه.</li>
+          </ul>
+          <figure class="case-media">
+            <img src="../../assets/sites/odooers-ar-courses.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="كورسات Odoo الرسمية مجمّعة حسب المجال.">
+            <figcaption>كورسات Odoo الرسمية (بيانات تجريبية).</figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2>محاكٍ للتدريب العملي</h2>
+          <ul>
+            <li>Odoo في المتصفح دون أي تثبيت: تختار Odoo 18 أو 19 أو 20، Community أو Enterprise، ثم التطبيقات، ثم شركة في سوريا بالليرة السورية.</li>
+            <li>16 مهمة من العمل اليومي في المبيعات والمشتريات والمخزون والمحاسبة، ومعها مساعد يعطي خطوات جاهزة عند التعثّر (إجابات جاهزة، وليس ذكاءً اصطناعياً).</li>
+            <li>وضع معاينة يُظهر ما سيغيّره الزر، بما في ذلك القيد المحاسبي، قبل الضغط عليه.</li>
+          </ul>
+          <figure class="case-media">
+            <img src="../../assets/sites/odooers-ar-simapps.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="تجهيز المحاكي: اختيار التطبيقات التي ستُثبَّت.">
+            <figcaption>تجهيز نسخة التدريب: التطبيقات.</figcaption>
+          </figure>
+          <figure class="case-media">
+            <img src="../../assets/sites/odooers-ar-sim.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="عرض سعر جديد في المحاكي، وقائمة المهام مفتوحة بجانبه.">
+            <figcaption>عرض سعر جديد، والمهام بجانبه.</figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2>البوستات والسلاسل</h2>
+          <ul>
+            <li>أربع سلاسل: Odoo من الصفر، وDev Corner، ومن 15 لـ 20، ونصيحة الأسبوع.</li>
+            <li>كل بوست بالعربية وتحته الإنجليزية، ويظهر على الموقع صباح اليوم الذي ينزل فيه على LinkedIn، لا قبله: يُعيد GitHub Actions بناء الموقع كل صباح.</li>
+            <li>كل بوست تقني يذكر إصدارات Odoo التي ينطبق عليها، من 15 إلى 20.</li>
+          </ul>
+          <figure class="case-media">
+            <img src="../../assets/sites/odooers-ar-series.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="السلاسل الأربع: Odoo من الصفر، وDev Corner، ومن 15 لـ 20، ونصيحة الأسبوع.">
+            <figcaption>السلاسل الأربع.</figcaption>
+          </figure>
+          <figure class="case-media">
+            <img src="../../assets/sites/odooers-ar-versions.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="«ست نسخ، منحكي عنها كلها»: خط زمني لإصدارات Odoo من v15 إلى v20.">
+            <figcaption>الإصدارات من v15 إلى v20.</figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2>شركات Odoo في سوريا</h2>
+          <ul>
+            <li>دليل عام بالشركات التي تطبّق Odoo في سوريا، مع تصفية حسب الخدمة وحسب المدينة.</li>
+            <li>يضيف العضو شركته من حسابه، ولا تظهر إلا بعد موافقة الإدارة.</li>
+          </ul>
+          <figure class="case-media">
+            <img src="../../assets/sites/odooers-ar-companies.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="دليل الشركات، وفيه بطاقة شركة.">
+            <figcaption>دليل الشركات (بيانات تجريبية).</figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2>الـ Freelancers والوظائف</h2>
+          <ul>
+            <li>ملفات الـ Odooers السوريين الذين يعملون بشكل حر: مساراتهم، وإصدارات Odoo التي يعملون عليها، وسنوات خبرتهم.</li>
+            <li>لوحة وظائف للمشاريع والوظائف، وطريقة للتواصل المباشر.</li>
+          </ul>
+          <figure class="case-media">
+            <img src="../../assets/sites/odooers-ar-freelancers.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="صفحة الـ Freelancers، وفيها بطاقات الملفات.">
+            <figcaption>الـ Freelancers (بيانات تجريبية).</figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2>بطاقة العضوية والمستويات والشهادات</h2>
+          <ul>
+            <li>بطاقة عضوية تُرسم على جهاز العضو، للتحميل بدقة 4K أو للمشاركة على LinkedIn.</li>
+            <li>أربعة مستويات من اختبارات المجتمع، وشهادة لكل مستوى برقم خاص بها.</li>
+            <li>صفحة عامة يتحقق فيها أي شخص من أن الشهادة حقيقية.</li>
+          </ul>
+          <figure class="case-media">
+            <img src="../../assets/sites/odooers-ar-card.webp" width="1248" height="783" loading="lazy" decoding="async" alt="بطاقة العضوية في حساب العضو.">
+            <figcaption>بطاقة العضوية (بيانات تجريبية).</figcaption>
+          </figure>
+          <figure class="case-media">
+            <img src="../../assets/sites/odooers-ar-verify.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="التحقق من شهادة: شهادة صحيحة، مع الاسم والمستوى والتاريخ.">
+            <figcaption>التحقق من شهادة (بيانات تجريبية).</figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2>الرسائل</h2>
+          <ul>
+            <li>محادثات بين الأعضاء، تبدأ من ملف شخصي أو من إعلان وظيفة.</li>
+            <li>تُحفظ الرسائل مشفّرة في قاعدة البيانات، ولا توجد واجهة إدارة تعرضها.</li>
+          </ul>
+          <figure class="case-media">
+            <img src="../../assets/sites/odooers-ar-messages.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="صفحة الرسائل: قائمة المحادثات ومحادثة مفتوحة.">
+            <figcaption>الرسائل (بيانات تجريبية).</figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2>فريق الشركة</h2>
+          <ul>
+            <li>يدعو صاحب الشركة فريقه برابط، وينتمي كل عضو إلى فريق واحد.</li>
+            <li>يستطيع صاحب الشركة أن يسلّمها لعضو آخر، أو أن يُخرج أحداً من الفريق.</li>
+          </ul>
+          <figure class="case-media">
+            <img src="../../assets/sites/odooers-ar-team.webp" width="1178" height="524" loading="lazy" decoding="async" alt="فريق الشركة: أربعة أعضاء، وصاحب الشركة مميَّز.">
+            <figcaption>فريق الشركة (بيانات تجريبية).</figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2>الدخول والأمان</h2>
+          <ul>
+            <li>الدخول بحساب Google أو GitHub أو LinkedIn أو بالبريد، ودخول بخطوتين للإدارة.</li>
+            <li>Cloudflare Turnstile لصدّ الروبوتات، وصلاحيات على مستوى الصف (RLS) لكل جداول قاعدة البيانات الستة عشر.</li>
+          </ul>
+          <figure class="case-media">
+            <img src="../../assets/sites/odooers-ar-login.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="الدخول إلى منطقة الأعضاء.">
+            <figcaption>الدخول إلى منطقة الأعضاء.</figcaption>
+          </figure>
+        </section>
+
+        <section>
           <h2>النتيجة</h2>
-          <p>منصة مباشرة يديرها المجتمع: كل بوست فيها بالعربية والإنجليزية معاً ويظهر في يومه، وبيانات الأعضاء محمية بصلاحيات على مستوى الصف في قاعدة البيانات، وأكثر من 2,000 اختبار آلي للموقع وقاعدة البيانات.</p>
+          <p>منصة مباشرة يديرها المجتمع، يتعلّم فيها السوريون الذين يعملون على Odoo ويتدرّبون ويجدون عملاً ويجد بعضهم بعضاً: كل بوست فيها بالعربية والإنجليزية معاً ويظهر في يومه، وبيانات الأعضاء محمية بصلاحيات على مستوى الصف في قاعدة البيانات، وأكثر من 2,000 اختبار آلي للموقع وقاعدة البيانات.</p>
         </section>
       </article>
       <aside class="case-side" aria-label="تفاصيل المشروع">
