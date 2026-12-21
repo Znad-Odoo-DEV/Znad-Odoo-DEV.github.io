@@ -90,55 +90,194 @@
     <div class="wrap case-grid">
       <article class="case-main">
         <figure class="case-media">
-          <img src="../assets/sites/odooers-en-home.webp" width="1440" height="1080" decoding="async" fetchpriority="high" alt="The English home page: The home of Syrian Odooers, with a 3D scene in the colours of the Syrian flag.">
-          <figcaption>The live homepage (English).</figcaption>
+          <img src="../assets/sites/odooers-en-home.webp" width="1440" height="1000" decoding="async" fetchpriority="high" alt="The English home page: The home of Syrian Odooers, with a 3D scene in the colours of the Syrian flag.">
+          <figcaption>The live home page (English).</figcaption>
         </figure>
 
         <section>
-          <h2>The problem</h2>
-          <p>Syrian Odoo know-how is scattered across groups and private messages, and most of what is written about Odoo is in English only. There was no single place where the community could learn from each other in its own language.</p>
+          <h2>Why I built it</h2>
+          <p>After Syria’s liberation, Odoo began to spread in the country: more companies started to look at it, and more Syrians started to work with it. But the hard conditions in Syria, and the state of education there, leave few ways to learn it. Many Syrians who know Odoo well now live and work abroad.</p>
+          <p>So I built Odooers Syria: one platform that brings together the experience of Syrians inside Syria and outside it, in Arabic and in English, so they can learn from each other, find each other and work together. It is an independent community project, not affiliated with Odoo S.A.</p>
+          <p>The site is below, part by part. Screens from the members area show sample data with my own family’s names, never real members.</p>
         </section>
 
         <section>
-          <h2>What I built</h2>
-          <p>Odooers Syria is a community space for Syrians who work with Odoo, in Syria and abroad: consultants, developers, accountants and users. The site is static on Cloudflare Pages, in Arabic from right to left and in English at one click, with a 3D scene in the colours of the Syrian flag built in Three.js and moved by GSAP.</p>
-          <p>The posts page is built from one file that holds each post’s publishing time, and GitHub Actions rebuilds the site every morning, so a post goes up on the site the day it goes out on LinkedIn, never before. Every post is in Arabic with the English under it, with filters by series and by industry, and every technical post names the Odoo versions it applies to, from 15 to 20.</p>
-          <p>The members area runs on Supabase: sign-in and password reset, freelancer profiles and job ads, and reports of content that breaks the rules, with an admin page to review them. All 16 database tables have row-level security (RLS).</p>
-          <p>The courses page gathers 32 of Odoo’s official courses in 7 areas and sends each course to Odoo’s own site. Under each course there is a short quiz from the community: three tries a day, the answers show only after a pass, and a completed course shows on the member’s profile.</p>
-          <p>It is an independent community project, not affiliated with Odoo S.A.</p>
-        </section>
-
-        <section>
-          <h2>The site in screenshots</h2>
-          <figure class="case-media">
-            <img src="../assets/sites/odooers-en-versions.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="The versions section, Six versions. We cover them all: a timeline of Odoo versions from v15 to v20.">
-            <figcaption>The versions section, Six versions. We cover them all: a timeline of Odoo versions from v15 to v20.</figcaption>
-          </figure>
-          <figure class="case-media">
-            <img src="../assets/sites/odooers-en-series.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="The four series: Odoo from scratch, Dev Corner, From 15 to 20, and Tip of the week.">
-            <figcaption>The four series: Odoo from scratch, Dev Corner, From 15 to 20, and Tip of the week.</figcaption>
-          </figure>
-          <figure class="case-media">
-            <img src="../assets/sites/odooers-en-courses.webp" width="1440" height="1100" loading="lazy" decoding="async" alt="Odoo’s official courses: 32 courses in 7 areas, with filters by area and a short quiz under each course.">
-            <figcaption>Odoo’s official courses: 32 courses in 7 areas, with filters by area and a short quiz under each course.</figcaption>
-          </figure>
-          <figure class="case-media">
-            <img src="../assets/sites/odooers-en-login.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Signing in to the members area, on Supabase.">
-            <figcaption>Signing in to the members area, on Supabase.</figcaption>
-          </figure>
-          <figure class="case-media">
-            <img src="../assets/sites/odooers-ar-home.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="The Arabic version of the home page, right to left, with the same scene.">
-            <figcaption>The Arabic version of the home page, right to left, with the same scene.</figcaption>
-          </figure>
+          <h2>The home page</h2>
+          <ul>
+            <li>Arabic from right to left, and English at one click.</li>
+            <li>A 3D scene in the colours of the Syrian flag, built in Three.js and moved by GSAP.</li>
+            <li>Built for the phone as much as for the desktop.</li>
+          </ul>
           <figure class="case-media" style="max-width:21rem">
-            <img src="../assets/sites/odooers-en-phone.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The home page at phone width (390 px).">
+            <img src="../assets/sites/odooers-en-phone.webp" width="390" height="844" loading="lazy" decoding="async" alt="The home page at phone width (390 px).">
             <figcaption>The home page at phone width (390 px).</figcaption>
           </figure>
         </section>
 
         <section>
+          <h2>Learning tracks</h2>
+          <ul>
+            <li>Four tracks: Functional, Technical, Implementation, and DevOps &amp; Upgrade.</li>
+            <li>Topics by level, with search and filters, and the apps of each track drawn as a 3D scene.</li>
+          </ul>
+          <figure class="case-media">
+            <img src="../assets/sites/odooers-en-tracks.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="The Functional track: the apps from the business side, with its topics below.">
+            <figcaption>The Functional track.</figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2>ERP basics</h2>
+          <ul>
+            <li>Twelve short lessons in three parts, for those who start from zero: what an ERP is, what a CRM is, and how a company’s cycles run through one system.</li>
+            <li>A short quiz after each lesson. The lessons are open to everyone, for reference.</li>
+          </ul>
+          <figure class="case-media">
+            <img src="../assets/sites/odooers-en-basics.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="ERP basics: short lessons, each with its time to read.">
+            <figcaption>ERP basics.</figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2>An Odoo project, phase by phase</h2>
+          <ul>
+            <li>The five phases of an Odoo project, from the first workshop to the first month-end closing.</li>
+            <li>For each phase: what you do, what you hand over at its end, what usually goes wrong, and how long it takes.</li>
+            <li>A ready Excel template for each phase, to download and work in.</li>
+          </ul>
+          <figure class="case-media">
+            <img src="../assets/sites/odooers-en-playbook.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="An Odoo project, phase by phase: the five phases, each with its time.">
+            <figcaption>The project playbook.</figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2>Odoo’s official courses</h2>
+          <ul>
+            <li>32 of Odoo’s official courses in 7 areas, each one opening on Odoo’s own site.</li>
+            <li>A short quiz from the community under each course: three tries a day, and the answers show only after a pass.</li>
+            <li>A passed quiz shows on the member’s profile.</li>
+          </ul>
+          <figure class="case-media">
+            <img src="../assets/sites/odooers-en-courses.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="Odoo’s official courses, grouped by area.">
+            <figcaption>Odoo’s official courses (sample data).</figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2>A practice simulator</h2>
+          <ul>
+            <li>Odoo in the browser, with nothing to install: choose Odoo 18, 19 or 20, Community or Enterprise, then the apps, then a company in Syria in Syrian pounds.</li>
+            <li>16 tasks from daily work in sales, purchase, inventory and accounting, with an assistant that gives ready steps when you get stuck (ready answers, not AI).</li>
+            <li>A Preview Mode that shows what a button will change, journal entry included, before you press it.</li>
+          </ul>
+          <figure class="case-media">
+            <img src="../assets/sites/odooers-en-simapps.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="Setting up the simulator: picking the apps to install.">
+            <figcaption>Setting up a practice database: the apps.</figcaption>
+          </figure>
+          <figure class="case-media">
+            <img src="../assets/sites/odooers-en-sim.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="A new quotation in the simulator, with the list of tasks open beside it.">
+            <figcaption>A new quotation, with the tasks beside it.</figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2>Posts and series</h2>
+          <ul>
+            <li>Four series: Odoo from zero, Dev Corner, From 15 to 20, and Tip of the week.</li>
+            <li>Each post is in Arabic with the English under it, and goes up on the site the morning it goes out on LinkedIn, never before: GitHub Actions rebuilds the site every morning.</li>
+            <li>Every technical post names the Odoo versions it applies to, from 15 to 20.</li>
+          </ul>
+          <figure class="case-media">
+            <img src="../assets/sites/odooers-en-series.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="The four series: Odoo from zero, Dev Corner, From 15 to 20, and Tip of the week.">
+            <figcaption>The four series.</figcaption>
+          </figure>
+          <figure class="case-media">
+            <img src="../assets/sites/odooers-en-versions.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="Six versions. We cover them all: a timeline of Odoo versions from v15 to v20.">
+            <figcaption>The versions, from v15 to v20.</figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2>Odoo companies in Syria</h2>
+          <ul>
+            <li>A public directory of the companies that implement Odoo in Syria, with filters by service and by city.</li>
+            <li>A member adds their company from their account, and it shows only after an admin approves it.</li>
+          </ul>
+          <figure class="case-media">
+            <img src="../assets/sites/odooers-en-companies.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="The companies directory, with one company card.">
+            <figcaption>The companies directory (sample data).</figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2>Freelancers and jobs</h2>
+          <ul>
+            <li>Profiles of the Syrian Odooers who freelance: their tracks, the Odoo versions they work on and their years of experience.</li>
+            <li>A job board for projects and posts, and a way to contact people directly.</li>
+          </ul>
+          <figure class="case-media">
+            <img src="../assets/sites/odooers-en-freelancers.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="The freelancers page, with profile cards.">
+            <figcaption>The freelancers (sample data).</figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2>Membership card, levels and certificates</h2>
+          <ul>
+            <li>A membership card drawn on the member’s device, to download in 4K or share on LinkedIn.</li>
+            <li>Four levels from the community quizzes, and a certificate for each level with its own number.</li>
+            <li>A public page where anyone can check that a certificate is real.</li>
+          </ul>
+          <figure class="case-media">
+            <img src="../assets/sites/odooers-en-card.webp" width="1248" height="783" loading="lazy" decoding="async" alt="The membership card in the member’s account.">
+            <figcaption>The membership card (sample data).</figcaption>
+          </figure>
+          <figure class="case-media">
+            <img src="../assets/sites/odooers-en-verify.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="Checking a certificate: Real certificate, with the name, level and date.">
+            <figcaption>Checking a certificate (sample data).</figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2>Messages</h2>
+          <ul>
+            <li>Chats between members, started from a profile or from a job ad.</li>
+            <li>Messages are kept encrypted in the database, and there is no admin view of them.</li>
+          </ul>
+          <figure class="case-media">
+            <img src="../assets/sites/odooers-en-messages.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="The messages page: a list of chats and one open conversation.">
+            <figcaption>Messages (sample data).</figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2>A company’s team</h2>
+          <ul>
+            <li>The owner of a company invites the team with a link, and each member belongs to one team.</li>
+            <li>The owner can hand the company over to another member, or remove someone from the team.</li>
+          </ul>
+          <figure class="case-media">
+            <img src="../assets/sites/odooers-en-team.webp" width="1178" height="524" loading="lazy" decoding="async" alt="The company team: four members, with the owner marked.">
+            <figcaption>A company’s team (sample data).</figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2>Sign-in and security</h2>
+          <ul>
+            <li>Sign-in with Google, GitHub, LinkedIn or email, and two-step sign-in for admins.</li>
+            <li>Cloudflare Turnstile against bots, and row-level security (RLS) on all 16 database tables.</li>
+          </ul>
+          <figure class="case-media">
+            <img src="../assets/sites/odooers-en-login.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="Signing in to the members area.">
+            <figcaption>Signing in to the members area.</figcaption>
+          </figure>
+        </section>
+
+        <section>
           <h2>The result</h2>
-          <p>A live, community-run platform: every post carries Arabic and English together and goes up on its day, members’ data is guarded by row-level security in the database, and more than 2,000 automated tests cover the site and the database.</p>
+          <p>A live, community-run platform where Syrians who work with Odoo learn, practise, find work and find each other: every post carries Arabic and English together and goes up on its day, members’ data is guarded by row-level security in the database, and more than 2,000 automated tests cover the site and the database.</p>
         </section>
       </article>
       <aside class="case-side" aria-label="Project details">
