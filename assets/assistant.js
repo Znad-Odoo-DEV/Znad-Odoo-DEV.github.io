@@ -174,7 +174,7 @@
     var hi = log.appendChild(el("div", "zn-hello"));
     face(hi.appendChild(el("span", "zn-bust")), "znad-bust.webp", 160); hi.appendChild(el("p", "", T.hello));
     var row = hi.appendChild(el("div", "zn-chips"));
-    (page.indexOf("/projects/") === 0 ? [T.here].concat(T.chips.slice(0, 3)) : T.chips).forEach(function (q) {
+    (page.indexOf("/projects/") === 0 ? [T.here].concat(T.chips.slice(0, 3)) : window.ZnadTopic ? [window.ZnadTopic].concat(T.chips.slice(0, 3)) : T.chips).forEach(function (q) {
       var c = row.appendChild(el("button", "zn-chip", q)); c.type = "button";
       c.addEventListener("click", function () { ask(q); });
     });
@@ -253,6 +253,7 @@
     chat.open = open; save();
     panel.hidden = !open; fab.setAttribute("aria-expanded", open ? "true" : "false");
     document.documentElement.classList.toggle("zn-open", open);
+    if (open && window.ZnadTopic && !chat.turns.length) { draw(); }  /* offers the field on screen */
     if (open) { toEnd(); if (focus) { (small.matches && !chat.turns.length ? closeBtn : input).focus({ preventScroll: true }); } }
     else if (focus) { fab.focus({ preventScroll: true }); }
   };

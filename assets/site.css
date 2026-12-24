@@ -1109,3 +1109,6 @@ html[dir="rtl"] .cert h3 { text-align: right; }
 
 /* the open menu hides the page behind it */
 .sheet { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* one page fades into the next */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
