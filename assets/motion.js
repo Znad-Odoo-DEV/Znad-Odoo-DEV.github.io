@@ -33,7 +33,6 @@
   /* ---------- small things only the movement needs ---------- */
   var add = function (box, cls, html) { if (box) { var d = document.createElement("div"); d.className = cls; d.setAttribute("aria-hidden", "true"); d.innerHTML = html; box.appendChild(d); } };
   add($("#nudge .frame"), "ptr", '<svg viewBox="0 0 24 24"><path d="M3 2l17 8.5-7.4 2.2L9 20z" fill="#f2d9a0" stroke="#06323a" stroke-width="1.6" stroke-linejoin="round"/></svg>');
-  add($("#upgrade .frame"), "ver", "<span>18</span><span>19</span>");
   root.classList.add("mo");
 
   /* ---------- figures count up to the value written in the page ---------- */

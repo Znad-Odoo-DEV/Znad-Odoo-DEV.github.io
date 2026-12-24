@@ -1,0 +1,49 @@
+/* Home pages: a colour for each field, and the place of its cubes (shapes.js).
+   light-dark() follows the page's theme; the two dark panels take the light tone in both. */
+@property --hue { syntax: "<color>"; inherits: true; initial-value: transparent; }
+:root { --hue: var(--bg); transition: --hue .9s ease; }
+:root[data-field="ai"] { --hue: #8f6fd0; }
+:root[data-field="hr"] { --hue: #2f9cbd; }
+:root[data-field="stock"] { --hue: #e58a4f; }
+:root[data-field="web"] { --hue: #e3b04b; }
+:root[data-field="trade"] { --hue: #4f9f68; }
+:root[data-field="property"] { --hue: #c2588b; }
+:root[data-field="suite"] { --hue: #e08a4c; }
+:root[data-field="upgrade"] { --hue: #5a8fe0; }
+body, .jump, .nav.scrolled { background-color: color-mix(in srgb, var(--bg) 86%, var(--hue)); }
+
+#ai { --accent: light-dark(#6240a8, #cbb6f5); }
+#hr { --accent: light-dark(#0c607e, #8fd8ee); }
+#stock { --accent: light-dark(#9a4210, #ffb88f); }
+#web { --accent: #f2d9a0; }
+#trade { --accent: light-dark(#23633a, #a3dfb2); }
+#property { --accent: light-dark(#8f2b5b, #f5aecc); }
+#suite { --accent: #ffcf94; }
+#upgrade { --accent: light-dark(#1e4f9c, #aecbff); }
+.field-head h2 { color: var(--accent); }
+.field .part .go { color: var(--accent); }
+.frame { box-shadow: 0 22px 44px -26px color-mix(in srgb, var(--accent) 70%, #021a20), var(--shadow-1); }
+
+/* each stop on the bar carries its field's colour */
+.jump a::before { content: ""; flex: none; width: .62em; height: .62em; margin-inline-end: .5em; border-radius: .18em; background: var(--dot); }
+.jump a[href="#ai"] { --dot: #8f6fd0; } .jump a[href="#hr"] { --dot: #2f9cbd; } .jump a[href="#stock"] { --dot: #e58a4f; } .jump a[href="#web"] { --dot: #e3b04b; }
+.jump a[href="#trade"] { --dot: #4f9f68; } .jump a[href="#property"] { --dot: #c2588b; } .jump a[href="#suite"] { --dot: #e08a4c; } .jump a[href="#upgrade"] { --dot: #5a8fe0; }
+
+/* the cubes */
+.field-head { position: relative; padding-inline-end: 24rem; min-height: 9.5rem; display: flex; flex-direction: column; justify-content: center; }
+.cubes { position: absolute; inset-inline-end: 0; top: 50%; width: 22rem; height: 12rem; translate: 0 -50%; }
+.field-head .cubes { cursor: pointer; }
+.run.pin .field-head { min-height: 5.5rem; }
+.run.pin .field-head .cubes { height: 7.5rem; }
+.contact .wrap { position: relative; }
+.contact .cubes { width: min(26rem, 29%); height: 18rem; }
+.hero { position: relative; isolation: isolate; overflow: hidden; }
+.hero > * { position: relative; }
+.hero > .cubes-hero { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; translate: none; pointer-events: none; opacity: .92; }
+
+@media (max-width: 860px) {
+  .field-head { padding-inline-end: 8.5rem; min-height: 6.5rem; }
+  .cubes { width: 8rem; height: 6.5rem; }
+  .contact .cubes { position: relative; display: block; top: auto; translate: none; width: 100%; height: 11rem; margin-top: 2rem; }
+}
+@media print { .cubes { display: none; } }
