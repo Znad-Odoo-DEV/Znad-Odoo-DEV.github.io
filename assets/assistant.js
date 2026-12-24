@@ -62,6 +62,10 @@
   var img = function (name, size) {
     var i = el("img"); i.src = new URL("assets/assistant/" + name, root).href; i.width = size; i.height = size; i.alt = ""; i.decoding = "async"; return i;
   };
+  /* the moving portrait (znad.js), or the still picture when it is not there */
+  var Z = window.Znad;
+  var face = function (box, still, size) { if (Z) { Z.mount(box); } else { box.appendChild(img(still, size)); } return box; };
+  var mood = function (s, ms) { if (Z) { Z.set(s, ms); } };
   /* the page as the server knows it: /projects/payroll.html, whatever the language or the folder */
   var page = (function () {
     var p = location.pathname.slice(new URL(root).pathname.length - 1).replace(/^\/ar\//, "/").replace(/index\.html$/, "");
@@ -72,7 +76,7 @@
   var HOSTS = /^https:\/\/(github\.com\/Znad-Odoo-DEV(\/|$)|(www\.)?linkedin\.com\/in\/ibrahim-elzand|wa\.me\/971525691003|znad-odoo-dev\.github\.io(\/|$)|saudconstruction\.com(\/|$)|malakalreem\.com(\/|$)|royal(wooden|arrow)\.odoo\.com(\/|$))/;
   var safeHref = function (u) {
     u = u.replace(/^https:\/\/znad-odoo-dev\.github\.io(?=\/(projects\/|$))/, "");
-    if (/^\/(projects\/[\w-]+\.html)?(#[\w-]+)?$/.test(u)) { return { href: new URL((ar ? "ar" : ".") + u, root).href, own: true }; }
+    if (/^\/((projects\/)?[\w-]+\.html)?(#[\w-]+)?$/.test(u)) { return { href: new URL((ar ? "ar" : ".") + u, root).href, own: true }; }
     if (u.toLowerCase() === MAIL || HOSTS.test(u)) { return { href: u, own: u === MAIL }; }
     return null;
   };
@@ -124,12 +128,12 @@
   var fab = el("button", "zn-fab"); fab.type = "button";
   fab.setAttribute("aria-label", T.open); fab.setAttribute("aria-expanded", "false"); fab.setAttribute("aria-controls", "zn-panel");
   fab.appendChild(el("span", "zn-fab-label", T.fab));
-  var plate = fab.appendChild(el("span", "zn-plate")); plate.appendChild(img("znad-face.webp", 96));
+  var plate = fab.appendChild(el("span", "zn-plate")); face(plate, "znad-face.webp", 96);
 
   var panel = el("section", "zn-panel"); panel.id = "zn-panel"; panel.hidden = true;
   panel.setAttribute("role", "dialog"); panel.setAttribute("aria-labelledby", "zn-name");
   var head = panel.appendChild(el("header", "zn-head"));
-  head.appendChild(el("span", "zn-plate zn-small")).appendChild(img("znad-face.webp", 96));
+  face(head.appendChild(el("span", "zn-plate zn-small")), "znad-face.webp", 96);
   var who = head.appendChild(el("div", "zn-who"));
   var nm = who.appendChild(el("strong", "", T.name)); nm.id = "zn-name"; who.appendChild(el("span", "", T.role));
   var freshBtn = head.appendChild(iconBtn("zn-icon", ICON.fresh, T.fresh));
@@ -168,7 +172,7 @@
     freshBtn.hidden = !chat.turns.length;
     if (chat.turns.length) { chat.turns.forEach(function (t) { bubble(t.role, t.text); }); toEnd(); return; }
     var hi = log.appendChild(el("div", "zn-hello"));
-    hi.appendChild(img("znad-bust.webp", 160)); hi.appendChild(el("p", "", T.hello));
+    face(hi.appendChild(el("span", "zn-bust")), "znad-bust.webp", 160); hi.appendChild(el("p", "", T.hello));
     var row = hi.appendChild(el("div", "zn-chips"));
     (page.indexOf("/projects/") === 0 ? [T.here].concat(T.chips.slice(0, 3)) : T.chips).forEach(function (q) {
       var c = row.appendChild(el("button", "zn-chip", q)); c.type = "button";
@@ -197,11 +201,12 @@
     b.box.classList.add("zn-wait");
     var dots = b.body.appendChild(el("span", "zn-dots")); dots.setAttribute("role", "img"); dots.setAttribute("aria-label", T.thinking);
     for (var i = 0; i < 3; i++) { dots.appendChild(el("i")); }
-    toEnd();
+    if (Z) { face(b.body); }
+    mood("think"); toEnd();
     var draft = 0;
     var paint = function () {
       draft = 0; if (!text.trim()) { return; }
-      var stick = nearEnd(); b.box.classList.remove("zn-wait"); setDir(b.box, text); render(b.body, text); if (stick) { toEnd(); }
+      var stick = nearEnd(); if (b.box.classList.contains("zn-wait")) { b.box.classList.remove("zn-wait"); mood("talk"); } setDir(b.box, text); render(b.body, text); if (stick) { toEnd(); }
     };
     var on = function (event, data) {
       if (event === "text") { text += data; if (!draft) { draft = requestAnimationFrame(paint); } }
@@ -233,6 +238,7 @@
       if (draft) { cancelAnimationFrame(draft); } paint();
       if (text.trim()) { chat.turns.push({ role: "assistant", text: text.trim() }); } else { b.box.remove(); }
       save();
+      mood(text.trim() && end === "ok" ? "happy" : ctrl.signal.aborted ? "idle" : "sorry", 2200);
       if (ctrl.signal.aborted) { notice(T.stopped, false, !text.trim()); }
       else if (end === "cut") { notice(T.cut); }
       else if (end === "minute") { notice(T.minute, false, true); }
@@ -254,11 +260,11 @@
   fab.addEventListener("click", function () { setOpen(panel.hidden, true); });
   closeBtn.addEventListener("click", function () { setOpen(false, true); });
   freshBtn.addEventListener("click", function () {
-    if (running) { var r = running; running = null; r.abort(); busy(false); }
+    if (running) { var r = running; running = null; r.abort(); busy(false); mood("idle"); }
     chat.turns = []; save(); draw(); input.focus();
   });
   panel.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); setOpen(false, true); } });
-  input.addEventListener("input", grow);
+  input.addEventListener("input", function () { grow(); if (!running) { mood("listen", 1400); } });
   input.addEventListener("keydown", function (e) {
     if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(input.value); }
   });
@@ -270,6 +276,17 @@
       panel.style.setProperty("--zn-h", vv.height + "px"); panel.style.setProperty("--zn-top", vv.offsetTop + "px");
     };
     vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); fit();
+  }
+
+  /* the question box on the home page: its picture comes alive, and its questions open the chat */
+  var hero = document.querySelector(".ask-face");
+  if (hero && Z) { hero.textContent = ""; Z.mount(hero); }
+  var hold = document.getElementById("ask-znad");
+  if (hold) {
+    hold.addEventListener("input", function () { if (!running) { mood("listen", 1400); } });
+    var put = function (q) { setOpen(true, true); ask(q || ""); };
+    hold.addEventListener("znad-ask", function (e) { put(e.detail); });
+    if (hold.hasAttribute("data-asked")) { put(hold.getAttribute("data-asked")); hold.removeAttribute("data-asked"); }
   }
 
   /* a question left without an answer (the page changed while it was coming) can be asked again */

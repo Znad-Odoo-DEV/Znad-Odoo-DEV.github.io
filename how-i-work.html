@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How I work | Ibrahim M Elznad</title>
+<meta name="description" content="How Ibrahim M Elznad works on Odoo: the approach, a live upgrade step by step, standard configuration, how a change reaches a live database, and the tools.">
+<meta name="author" content="Ibrahim M Elznad">
+<meta name="theme-color" content="#042329" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#e9f0ef" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://znad-odoo-dev.github.io/how-i-work.html">
+<link rel="alternate" hreflang="en" href="https://znad-odoo-dev.github.io/how-i-work.html">
+<link rel="alternate" hreflang="ar" href="https://znad-odoo-dev.github.io/ar/how-i-work.html">
+<link rel="alternate" hreflang="x-default" href="https://znad-odoo-dev.github.io/how-i-work.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ibrahim M Elznad">
+<meta property="og:title" content="How I work | Ibrahim M Elznad">
+<meta property="og:description" content="How Ibrahim M Elznad works on Odoo: the approach, a live upgrade step by step, standard configuration, how a change reaches a live database, and the tools.">
+<meta property="og:url" content="https://znad-odoo-dev.github.io/how-i-work.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="ar_AE">
+<meta property="og:image" content="https://znad-odoo-dev.github.io/assets/profile-odoo.jpg">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="570">
+<meta property="og:image:alt" content="Ibrahim M Elznad in front of the Odoo lettering in an Odoo office">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How I work | Ibrahim M Elznad">
+<meta name="twitter:description" content="How Ibrahim M Elznad works on Odoo: the approach, a live upgrade step by step, standard configuration, how a change reaches a live database, and the tools.">
+<meta name="twitter:image" content="https://znad-odoo-dev.github.io/assets/profile-odoo.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2306323a'/%3E%3Cpath d='M28 28h8v44h-8z' fill='%23f2d9a0'/%3E%3Cpath d='M46 28h8v30a14 14 0 0 1-14 14v-8a6 6 0 0 0 6-6z' fill='%23f2d9a0'/%3E%3C/svg%3E">
+<meta name="color-scheme" content="light dark">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"How I work | Ibrahim M Elznad","description":"How Ibrahim M Elznad works on Odoo: the approach, a live upgrade step by step, standard configuration, how a change reaches a live database, and the tools.","url":"https://znad-odoo-dev.github.io/how-i-work.html","inLanguage":"en","author":{"@type":"Person","name":"Ibrahim M Elznad","url":"https://znad-odoo-dev.github.io/"}}
+</script>
+<script>
+(function () { var d = document.documentElement; d.classList.add("js");
+  try { var q = /[?&]theme=(dark|light)/.exec(location.search); var t = q ? q[1] : localStorage.getItem("theme");
+    if (t === "dark" || t === "light") { d.setAttribute("data-theme", t); } } catch (e) {} })();
+</script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M5 12h14M13 6l6 6-6 6"/></g></symbol><symbol id="i-back" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M19 12H5M11 6l-6 6 6 6"/></g></symbol><symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"><path d="m5 12.5 4.5 4.5L19 7"/></g></symbol><symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M10.2 13.8a4 4 0 0 0 5.7 0l2.8-2.8a4 4 0 1 0-5.7-5.7L11.6 6.7"/><path d="M13.8 10.2a4 4 0 0 0-5.7 0l-2.8 2.8a4 4 0 1 0 5.7 5.7l1.4-1.4"/></g></symbol><symbol id="i-ext" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M14 4h6v6M20 4l-8.5 8.5"/><path d="M18 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6h4"/></g></symbol><symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/></g></symbol><symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 8.1 5.4a2 2 0 0 0 2.2 0L21 7"/></g></symbol><symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="9" y="9" width="11.5" height="11.5" rx="2.2"/><path d="M5.5 15H4.8A1.3 1.3 0 0 1 3.5 13.7V4.8A1.3 1.3 0 0 1 4.8 3.5h8.9A1.3 1.3 0 0 1 15 4.8v.7"/></g></symbol><symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M21.4 12h-2.2M4.8 12H2.6M18.6 5.4l-1.6 1.6M7 17l-1.6 1.6M18.6 18.6 17 17M7 7 5.4 5.4"/></g></symbol><symbol id="i-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M20 14.2A8.4 8.4 0 0 1 9.8 4 8.4 8.4 0 1 0 20 14.2z"/></g></symbol><symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 8h16M4 16h16"/></g></symbol><symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.69-.22.69-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.93.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></symbol><symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.05-1.32A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.1.81.83-3.02-.2-.31A8.2 8.2 0 1 1 12 20.2zm4.53-6.02c-.25-.13-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.41-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.06s.89 2.39 1.01 2.56c.13.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.29z"/></symbol><symbol id="i-li" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM3 9.75h4v11.5H3zM10 9.75h3.83v1.57h.05a4.2 4.2 0 0 1 3.78-2.07c4.04 0 4.79 2.66 4.79 6.12v5.88h-4v-5.21c0-1.24-.02-2.84-1.73-2.84-1.74 0-2 1.36-2 2.75v5.3h-4z"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="./" aria-label="Ibrahim M Elznad — home">
+      <span class="brand-mark" aria-hidden="true">IE</span>
+      <span class="brand-name">Ibrahim M Elznad<span>Senior Odoo Techno-Functional Developer</span></span>
+    </a>
+
+    <nav class="links" id="links" aria-label="Sections">
+      <a href="./#work">Work</a>
+      <a href="./#about">About</a>
+      <a href="how-i-work.html" aria-current="page">How I work</a>
+      <a href="./#certs">Certificates</a>
+      <a href="./#contact">Contact</a>
+    </nav>
+
+    <div class="nav-tools">
+      <a class="lang lang-home" href="ar/how-i-work.html" lang="ar" hreflang="ar">العربية</a>
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch colour theme">
+        <svg class="i sun" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg>
+        <svg class="i moon" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>
+      </button>
+      <button class="icon-btn" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet">
+        <svg class="i" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="sheet" id="sheet" aria-label="Sections" aria-hidden="true">
+  <a href="./#work">Work</a>
+  <a href="./#about">About</a>
+  <a href="how-i-work.html">How I work</a>
+  <a href="./#certs">Certificates</a>
+  <a href="./#contact">Contact</a>
+  <a class="lang sheet-lang" href="ar/how-i-work.html" lang="ar" hreflang="ar">العربية</a>
+  <a class="btn btn-primary sheet-cta" href="mailto:ibrahim.elznad@gmail.com">Email me</a>
+</nav>
+
+<p class="sr-only" id="copy-live" aria-live="polite"></p>
+
+<main id="main" class="how">
+  <section class="case-hero deep" id="top">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a><span aria-hidden="true">/</span><span aria-current="page">How I work</span></nav>
+      <h1>How I work</h1>
+      <p class="case-sum">The approach, a live upgrade step by step, what I configure on standard Odoo, how a change reaches a live database, and the tools behind it.</p>
+      <p class="credit">I am not an accountant or a site engineer. I work out the accounting rules with experienced accountants and the bills of quantities with engineers, then turn them into a working system.</p>
+      <dl class="stats">
+        <div class="stat"><dt>Experience</dt><dd>3 years</dd></div>
+        <div class="stat"><dt>Odoo</dt><dd>17, 18, 19 and 20</dd></div>
+        <div class="stat"><dt>Code</dt><dd>Python, OWL, SQL</dd></div>
+        <div class="stat"><dt>AI</dt><dd>Claude, Gemini, Ollama</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="approach">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Approach</span>
+        <h2>How the work gets done</h2>
+      </div>
+
+      <div class="approach">
+        <article class="step">
+          <div class="step-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4.6"/></svg>
+          </div>
+          <p>
+            <strong>Techno-functional means both halves of the job.</strong> I gather the
+            requirements and push back on them, design the data model and the flows —
+            then write the Python, XML, OWL and SQL that make them real. No handover
+            gap between what was promised and what got built.
+          </p>
+        </article>
+
+        <article class="step">
+          <div class="step-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5.5A1.5 1.5 0 0 1 5.5 4H11l2 2h5.5A1.5 1.5 0 0 1 20 7.5V9"/><path d="M3.4 11h17.2l-1.5 8.2a1.6 1.6 0 0 1-1.6 1.3H6.5a1.6 1.6 0 0 1-1.6-1.3z"/></svg>
+          </div>
+          <p>
+            Most of my work starts with a process already running on spreadsheets or a
+            quick configuration that has outgrown itself. I replace it with native
+            modules: proper models, computed fields that recompute, security groups and
+            multi-company record rules, and migration scripts so nothing is lost on the
+            way over — while the business keeps running every day.
+          </p>
+        </article>
+
+        <article class="step">
+          <div class="step-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5A8.5 8.5 0 1 1 12 3"/><path d="m8.5 11.8 2.6 2.6 8-8.2"/></svg>
+          </div>
+          <p>
+            <strong>Correctness is the requirement, not a feature.</strong> Figures
+            reconcile across every view, report and export; every change leaves an
+            audit trail; access is governed by role and by company; and month-end
+            closes without a spreadsheet on the side. A business system is judged in
+            its second month, not in the demo.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="upgrade">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Platform upgrade</span>
+        <h2>Odoo 18 to 19, on a live production database</h2>
+        <p>
+          A live multi-company database running purchasing, inventory, projects,
+          time off and payroll, moved a major version without a day of downtime
+          and without moving the data by hand. Most of the work is what happens before and after the jump.
+        </p>
+        <div class="cta-row">
+          <a class="ghost-link read-link" href="projects/upgrade-18-to-19.html" aria-label="Read the case study: Odoo 18 to 19, on a live production database">Read the case study<svg class="i" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+          <button class="copy-link" type="button" data-copy="https://znad-odoo-dev.github.io/projects/upgrade-18-to-19.html" aria-label="Copy the link to Odoo 18 to 19, on a live production database"><svg class="i no" aria-hidden="true" focusable="false"><use href="#i-link"/></svg><svg class="i ok" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="label">Copy link</span></button>
+        </div>
+      </div>
+
+      <ol class="phases">
+        <li class="phase">
+          <span class="phase-no" aria-hidden="true">01</span>
+          <h3>Inventory first</h3>
+          <p>
+            Crawl every menu and window action to find the ones that open
+            nothing, list the models no group can actually read, and record what
+            each custom model still holds — so nothing is deleted on a hunch.
+          </p>
+        </li>
+
+        <li class="phase">
+          <span class="phase-no" aria-hidden="true">02</span>
+          <h3>Prepare production, not staging</h3>
+          <p>
+            The upgrade platform works from production's own nightly backup, so
+            the preparation has to land there. Whatever blocks the jump is
+            switched off rather than dropped, in SQL so a broken registry cannot
+            stop it, and switched straight back on once the backup is taken.
+          </p>
+        </li>
+
+        <li class="phase">
+          <span class="phase-no" aria-hidden="true">03</span>
+          <h3>Port the modules</h3>
+          <p>
+            Drop what 19 removed — <code>numbercall</code> on <code>ir.cron</code>,
+            the version prefix that made a module unloadable — and follow the
+            contract into <code>hr.version</code>. The version-specific parts are
+            chosen at import time, so the same branch boots on 18 and on 19 and
+            the rollback stays real until the last minute.
+          </p>
+        </li>
+
+        <li class="phase">
+          <span class="phase-no" aria-hidden="true">04</span>
+          <h3>Prove it, then open the doors</h3>
+          <p>
+            The same inventory runs again on the upgraded database and is
+            compared line by line with the one taken before: menus, actions,
+            record counts and the figures that pay people. Nobody logs in until
+            the two agree.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="config">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Configuration</span>
+        <h2>Standard Odoo, wired to how the business actually runs</h2>
+        <p>
+          Not every problem needs a custom module. These are the thirteen areas
+          configured on standard Odoo — read first, then set up so the figures
+          come out right on their own.
+        </p>
+      </div>
+
+      <div class="grid-work">
+
+        <article class="card">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.8 8 4.6v9.2l-8 4.6-8-4.6V7.4z"/><path d="m4 7.4 8 4.6 8-4.6M12 12v9.2"/></svg>
+            </div>
+            <span class="platform">Inventory</span>
+          </div>
+          <h3>Inventory</h3>
+          <p>
+            One warehouse per site store, the existing site location re-parented as that warehouse’s Stock so its history stays where it was.
+          </p>
+          <p>
+            Stock valuation accounts and an inventory valuation journal are in place, with the entries left in draft for the accountant to review before anything posts.
+          </p>
+          <div class="badges"><span>stock.warehouse</span><span>Locations</span><span>Valuation</span><span>Multi-company</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 2.8h7.4l4.8 4.8v13.6H6.4z"/><path d="M13.4 2.8v5h5"/><path d="M9.2 12.6h6.4M9.2 16h4"/></svg>
+            </div>
+            <span class="platform">Purchasing</span>
+          </div>
+          <h3>Purchasing</h3>
+          <p>
+            Contractor agreements are carried into native Purchase Agreements, and a site payment certificate records what a subcontractor claims against the agreement.
+          </p>
+          <p>
+            Material and subcontract requests become purchase orders on the right project, so the order and the claim end up against the same job.
+          </p>
+          <div class="badges"><span>purchase.requisition</span><span>Purchase orders</span><span>Payment certificates</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 6.6V12l3.6 2.2"/></svg>
+            </div>
+            <span class="platform">Projects</span>
+          </div>
+          <h3>Projects &amp; Timesheets</h3>
+          <p>
+            A project with an analytic account per site. Biometric punches become timesheet hours on the right project at amount 0, because the contract’s analytic carries the money, never both.
+          </p>
+          <p>
+            Progress is measured against the priced bill of quantities and the programme, not against a percentage somebody types in.
+          </p>
+          <div class="badges"><span>Projects</span><span>Timesheets</span><span>Analytic accounts</span><span>Bill of quantities</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="5" width="17.6" height="16" rx="2.2"/><path d="M3.2 9.6h17.6M8.2 3v4M15.8 3v4"/><path d="M8.6 14.4h6.8"/></svg>
+            </div>
+            <span class="platform">Time Off</span>
+          </div>
+          <h3>Time Off</h3>
+          <p>
+            Old leaves migrated into native Time Off. Annual and Emergency leave need two approvals: the first notifies HR, the second notifies accounts with the leave salary and air ticket HR filled in.
+          </p>
+          <p>
+            A day worked inside an approved leave is paid as a worked day.
+          </p>
+          <div class="badges"><span>Leave types</span><span>Two approvals</span><span>Leave salary</span><span>Air ticket</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 4.4 6.6v5.2c0 4.4 3.1 8.2 7.6 9.4 4.5-1.2 7.6-5 7.6-9.4V6.6z"/><path d="m9.2 12 2 2 3.6-4"/></svg>
+            </div>
+            <span class="platform">Approvals</span>
+          </div>
+          <h3>Approvals</h3>
+          <p>
+            One requests app for material, leave, advance, resignation and payment-certificate requests, each with its own approval path.
+          </p>
+          <p>
+            An approved request produces what it implies: the advance deductions, the leave, the purchase.
+          </p>
+          <div class="badges"><span>Requests</span><span>Approval paths</span><span>Advance deductions</span><span>Purchase</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10a7.5 7.5 0 0 1 15 0"/><path d="M8 10.5a4 4 0 0 1 8 0v2.2c0 1.6.4 3.1 1.2 4.4"/><path d="M12 10.5v3.2c0 2.6.8 5.1 2.3 7.2"/><path d="M6.6 20.6A9.4 9.4 0 0 1 4.6 15"/></svg>
+            </div>
+            <span class="platform">Attendance</span>
+          </div>
+          <h3>Attendance</h3>
+          <p>
+            The standard attendance app as the one record: employees check in from the Odoo mobile app and choose their project, and the position is compared with the project’s site and flagged inside, outside or without location, never refused.
+          </p>
+          <p>
+            Night shifts are one working schedule shared by all companies, so a night counts on the day it starts; check-in and location tracking are switched on per company.
+          </p>
+          <div class="badges"><span>hr.attendance</span><span>Mobile check-in</span><span>Location tracking</span><span>Working schedules</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="5.8" width="18.8" height="12.4" rx="2.2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.6v4.8M18 9.6v4.8"/></svg>
+            </div>
+            <span class="platform">HR &amp; Payroll</span>
+          </div>
+          <h3>HR &amp; Payroll</h3>
+          <p>
+            Payroll structures per company, with the rules kept in git and a checker that reports every place the rules on screen and the repository disagree. The attendance engine is reproduced as a salary rule, with working calendars and public holidays loaded per company.
+          </p>
+          <p>
+            Contracts carry the money and the site analytic; on 19 they follow the model into <code>hr.version</code>.
+          </p>
+          <div class="badges"><span>Salary structures</span><span>Salary rules</span><span>Working calendars</span><span>hr.version</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 6.2a4 4 0 0 0 4.9 4.9l-9.4 9.4a2.1 2.1 0 0 1-3-3z"/><path d="m14.6 6.2 2.6-2.6 3.2 3.2-2.6 2.6"/></svg>
+            </div>
+            <span class="platform">Maintenance</span>
+          </div>
+          <h3>Maintenance &amp; Field Service</h3>
+          <p>
+            A tenant’s Helpdesk ticket becomes a Field Service task on the right building and unit. The hours and the materials issued from the store land on that building’s analytic account, and a chargeable ticket makes a draft invoice with the VAT of the building’s location.
+          </p>
+          <p>
+            Preventive Maintenance plans for lifts, fire systems and pumps run beside it, ticket response times follow service levels, and the maintenance company recharges the owning company every month at cost.
+          </p>
+          <div class="badges"><span>Helpdesk</span><span>Field Service</span><span>Preventive maintenance</span><span>SLAs</span><span>Inter-company</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 2.8h7.4l4.8 4.8v13.6H6.4z"/><path d="M13.4 2.8v5h5"/><path d="M9.2 12.6h6.4M9.2 16h4"/><circle cx="9.4" cy="9.2" r="1"/></svg>
+            </div>
+            <span class="platform">Subscriptions</span>
+          </div>
+          <h3>Leases on Subscriptions</h3>
+          <p>
+            A lease is a subscription order on one unit or several, with rent plans by number of cheques. Each rent line carries its unit, and the lease takes the VAT treatment and the analytic account of its building, so the rent lands on the building and in the right VAT return box.
+          </p>
+          <p>
+            Post-dated cheques are entered at signing as draft payments, confirmed on their due date and matched to the open invoice automatically. A renewal to-do is created ahead of the lease end, and each unit shows Vacant or Leased with its tenant.
+          </p>
+          <div class="badges"><span>Subscriptions</span><span>Rent plans</span><span>Post-dated cheques</span><span>VAT</span><span>Analytic accounts</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.8 5.7 3.8 9.2s-1.2 6.6-3.8 9.2c-2.6-2.6-3.8-5.7-3.8-9.2S9.4 5.4 12 2.8z"/></svg>
+            </div>
+            <span class="platform">Website</span>
+          </div>
+          <h3>Websites</h3>
+          <p>
+            One website per group company on a single database, built with Odoo’s Website app. Each has its own pages in English and Arabic, and its own menu, footer and look.
+          </p>
+          <p>
+            Cookie consent is on and the map stays blank until it is accepted. The legal pages describe the cookies Odoo really sets, and the pages carry their SEO titles and descriptions.
+          </p>
+          <div class="badges"><span>Website</span><span>Multi-website</span><span>English and Arabic</span><span>Cookie consent</span><span>SEO</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>
+            </div>
+            <span class="platform">Manufacturing</span>
+          </div>
+          <h3>Manufacturing</h3>
+          <p>
+            A joinery factory run on Odoo Manufacturing: a bill of materials for each product, work centres for each stage, and a manufacturing order for each confirmed sale. Two-step manufacturing makes the store issue the material by document.
+          </p>
+          <p>
+            A material request names the manufacturing order it is for, a project per order carries the steps from the drawing office to installation, and min/max rules mark the stocked materials.
+          </p>
+          <div class="badges"><span>Manufacturing</span><span>Bills of materials</span><span>Work centres</span><span>Quality</span><span>Maintenance</span><span>Replenishment</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5h14.5"/><path d="m15 4 3.5 3.5L15 11"/><path d="M20 16.5H5.5"/><path d="m9 13-3.5 3.5L9 20"/></svg>
+            </div>
+            <span class="platform">Inter-company</span>
+          </div>
+          <h3>Inter-Company Transactions</h3>
+          <p>
+            Materials bought by one group company and used by another move as a sale at cost, through Odoo’s own inter-company rules. The buyer’s purchase order creates a draft sales order in the sister company, which confirms it and delivers from its store.
+          </p>
+          <p>
+            The buyer’s receipt follows the delivery, and each side bills from its own order, so nothing is billed twice. VAT follows the location of each company, and a cost-based pricelist prices the sale.
+          </p>
+          <div class="badges"><span>Inter-Company</span><span>Purchase</span><span>Sales</span><span>Inventory</span><span>VAT</span><span>Pricelists</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3.5" width="15" height="17" rx="1.6"/><path d="M8 7.5h8M8 11.5h2M12 11.5h2M16 11.5h0M8 15.5h2M12 15.5h2"/></svg>
+            </div>
+            <span class="platform">Accounting</span>
+          </div>
+          <h3>Accounting</h3>
+          <p>
+            Project labour comes from timesheets, priced at each employee’s hourly cost, while the salary entry sits on the employee’s own analytic account, so the same labour is never counted twice.
+          </p>
+          <p>
+            Stock is on perpetual valuation in each company, with consumption charged to the project’s analytic account, and salary entries are booked per company in their own journal. Accounts are reused, never duplicated.
+          </p>
+          <div class="badges"><span>Accounting</span><span>Analytic accounts</span><span>Timesheets</span><span>Stock valuation</span><span>Journals</span><span>Multi-company</span></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="method">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Method</span>
+        <h2>How a change reaches a live database</h2>
+        <p>
+          These systems buy, store and pay. A wrong figure is not a bug report, it is
+          somebody's order, stock balance or salary, so what follows is not process
+          for its own sake. It is what makes a change to a running database safe to
+          make.
+        </p>
+      </div>
+
+      <div class="grid-work">
+
+        <article class="card">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 4.4 6.6v5.2c0 4.4 3.1 8.2 7.6 9.4 4.5-1.2 7.6-5 7.6-9.4V6.6z"/><path d="m9.2 12 2 2 3.6-4"/></svg>
+            </div>
+            <span class="platform">Before production</span>
+          </div>
+          <h3>Run it on a real database first</h3>
+          <p>
+            Every module change is installed and exercised on a local Odoo 19 with
+            PostgreSQL before it is pushed, because the branch builds production
+            directly. Claims about how the framework behaves are verified by running
+            them, not by recollection.
+          </p>
+          <p>
+            That pass catches what a reading does not: a model absent from the registry
+            because the manifest never declared it, a flag that flipped the wrong way
+            when its value was cleared, a constraint that only fires on a non-working
+            day. Each would have arrived in production as a failed build or a silently
+            wrong number.
+          </p>
+          <div class="badges"><span>Local Odoo 19</span><span>PostgreSQL</span><span>Upgrade on a copy</span><span>AST checks</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.4h13v17.2H5.5z"/><path d="M8.6 8h6.8M8.6 11.6h6.8M8.6 15.2h4"/></svg>
+            </div>
+            <span class="platform">Tooling</span>
+          </div>
+          <h3>Report first, write only when asked</h3>
+          <p>
+            A hundred-odd shell tools sit beside the modules, and every one reports by
+            default. Writing is armed by an environment variable on the single run that
+            needs it, so the copy in the repository is never the loaded one and no tool
+            can change anything merely by being executed.
+          </p>
+          <p>
+            Anything that moves money or stock prices what it would move before it moves it, and
+            names the people it would move it for. The figure worth arguing over is the
+            one in the dry run, not the one in the audit afterwards.
+          </p>
+          <div class="badges"><span>Dry run by default</span><span>Priced before applied</span><span>Named, not counted</span><span>Idempotent</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="5" width="17.6" height="16" rx="2.2"/><path d="M3.2 9.6h17.6M8.2 3v4M15.8 3v4"/><path d="M8.6 14.4h6.8"/></svg>
+            </div>
+            <span class="platform">Blast radius</span>
+          </div>
+          <h3>A fix that cannot reach a paid month</h3>
+          <p>
+            When a rule changes, the days it governs are bounded in the code rather
+            than in anybody's intention. A repair carries the date it takes effect
+            from, and rows before it keep what they were given — because approving
+            something backdated next month must not rewrite attendance that has already
+            been paid.
+          </p>
+          <p>
+            The same care runs upward. A payslip that has been issued stops listening
+            to the employee master; one that has been paid stops listening to
+            everything. Recalculating a closed month is not a recalculation, it is a
+            change to a settled account. A posted journal entry or a done stock
+            move is the same: reversed, never recomputed.
+          </p>
+          <div class="badges"><span>Effective-from dates</span><span>State-bounded writes</span><span>Frozen snapshots</span><span>Reversible</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="card-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m16.2 16.2 4.3 4.3"/><path d="M11 7.6v4M11 14.2v.1"/></svg>
+            </div>
+            <span class="platform">Diagnosis</span>
+          </div>
+          <h3>Measure the thing, not its shadow</h3>
+          <p>
+            A count is easy to read and easy to misread. Filtering on a column that a
+            background job fills measures how far that job has got, not what the rule
+            would do — and the two are indistinguishable, because both answers are
+            numbers.
+          </p>
+          <p>
+            So a probe resolves what it is testing the way the code resolves it, and
+            says which of the possible causes actually holds. Losing an exemption is
+            not the same as becoming absent. A missing link is not a missing person.
+          </p>
+          <div class="badges"><span>Evidence-gated</span><span>Cause named</span><span>Read-only probes</span><span>Reconciliation</span></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="stack">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Stack</span>
+        <h2>Tools of the trade</h2>
+      </div>
+
+      <div class="grid-stack">
+
+        <article class="pill-card">
+          <div class="pill-head">
+            <span class="card-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.8 8 4.6v9.2l-8 4.6-8-4.6V7.4z"/><path d="m4 7.4 8 4.6 8-4.6M12 12v9.2"/></svg>
+            </span>
+            <h3>Odoo</h3>
+          </div>
+          <ul>
+            <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Odoo 17, 18, 19 and 20</li>
+            <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Models, computed &amp; stored fields</li>
+            <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Security groups, record rules</li>
+            <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Migration scripts &amp; data backfills</li>
+          </ul>
+        </article>
+
+        <article class="pill-card">
+          <div class="pill-head">
+            <span class="card-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="4.2" width="17.6" height="6" rx="2"/><rect x="3.2" y="13.8" width="17.6" height="6" rx="2"/><path d="M7 7.2h.01M7 16.8h.01"/></svg>
+            </span>
+            <h3>Backend</h3>
+          </div>
+          <ul>
+            <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Python</li>
+            <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>PostgreSQL</li>
+            <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>REST integrations</li>
+            <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Scheduled actions &amp; queues</li>
+                      <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>LLM integration behind a provider interface, structured output, validated server-side</li>
+</ul>
+        </article>
+
+        <article class="pill-card">
+          <div class="pill-head">
+            <span class="card-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.2 8.5 4.4-8.5 4.4-8.5-4.4z"/><path d="m3.5 12.2 8.5 4.4 8.5-4.4"/><path d="m3.5 16.6 8.5 4.4 8.5-4.4"/></svg>
+            </span>
+            <h3>Frontend</h3>
+          </div>
+          <ul>
+            <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>OWL components</li>
+            <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>QWeb &amp; XML views</li>
+            <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>JavaScript, SCSS</li>
+            <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Chart.js dashboards</li>
+          </ul>
+        </article>
+
+        <article class="pill-card">
+          <div class="pill-head">
+            <span class="card-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5c1.6-4.4 4.4-8.6 9-11.4 2-1.2 4.2-1.8 6-1.6.2 1.8-.4 4-1.6 6-2.8 4.6-7 7.4-11.4 9z"/><path d="M9.5 14.5 6 18M14.6 9.4h.01"/></svg>
+            </span>
+            <h3>Delivery</h3>
+          </div>
+          <ul>
+            <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Git, GitHub</li>
+            <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Odoo.sh deployments</li>
+            <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>PDF reporting</li>
+            <li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>WordPress / PHP</li>
+          </ul>
+        </article>
+
+      </div>
+
+      <section class="coverage" aria-labelledby="coverage-title">
+        <div class="coverage-head">
+          <h3 id="coverage-title">Functional coverage</h3>
+          <span>Apps I implement end to end</span>
+        </div>
+        <ul class="domains">
+          <li>Inventory</li>
+          <li>Purchase</li>
+          <li>Projects</li>
+          <li>Timesheets</li>
+          <li>Time Off</li>
+          <li>Approvals</li>
+          <li>Accounting</li>
+          <li>HR &amp; Payroll</li>
+          <li>Website</li>
+          <li>Attendance</li>
+          <li>Recruitment</li>
+          <li>Sales</li>
+          <li>CRM</li>
+          <li>Manufacturing</li>
+          <li>Field Service</li>
+          <li>Maintenance</li>
+          <li>Fleet</li>
+          <li>Helpdesk</li>
+        </ul>
+        <p class="credit">The accounting side is worked out with experienced accountants.</p>
+      </section>
+    </div>
+  </section>
+
+  <section class="section" id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="skills-title">Skill areas</h2></div>
+      <dl class="skills" aria-label="Skill areas">
+        <div><dt>Functional</dt><dd>requirements analysis, gap analysis, process design, system configuration</dd></div>
+        <div><dt>Technical</dt><dd>ORM, inheritance, computed fields, constraints, wizards, scheduled actions</dd></div>
+        <div><dt>Security</dt><dd>ACLs, record rules, multi-company isolation, user permissions</dd></div>
+        <div><dt>Database</dt><dd>PostgreSQL, SQL, query optimisation, indexes, EXPLAIN ANALYZE</dd></div>
+        <div><dt>Performance</dt><dd>batch processing, read_group, fewer queries, large data handling</dd></div>
+        <div><dt>Integrations</dt><dd>REST APIs, authentication, retries, idempotency, logging</dd></div>
+        <div><dt>Quality</dt><dd>unit tests, integration tests, regression tests, UAT</dd></div>
+        <div><dt>Delivery</dt><dd>Git, code review, CI, Odoo.sh, staging, deployment, rollback</dd></div>
+        <div><dt>Leadership</dt><dd>decision documentation, code review, risk estimation, user training and knowledge transfer</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-id">
+        <a class="brand" href="#top" aria-label="Ibrahim M Elznad, portfolio home">
+          <span class="brand-mark" aria-hidden="true">IE</span>
+          <span class="brand-name">Ibrahim M Elznad<span>Senior Odoo Techno-Functional Developer · AI for Odoo</span></span>
+        </a>
+        <p>I design and deliver end-to-end Odoo solutions that streamline business operations, connect teams and systems, and scale with organizational needs—from process analysis and ERP customization to integrations, automation, and AI-powered experiences. I also build Nudge, an AI companion that works inside Odoo.</p>
+      </div>
+      <nav aria-label="Case studies">
+        <h2>Case studies</h2>
+        <ul>
+          <li><a href="projects/nudge.html">Nudge, an AI companion inside Odoo</a></li>
+          <li><a href="projects/payroll.html">Construction payroll</a></li>
+          <li><a href="projects/upgrade-18-to-19.html">Odoo 18 to 19 upgrade</a></li>
+          <li><a href="./#work">All projects</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Contact">
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:ibrahim.elznad@gmail.com"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>ibrahim.elznad@gmail.com</a></li>
+          <li><a href="https://wa.me/971525691003" rel="noopener"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>WhatsApp +971 52 569 1003</a></li>
+          <li><a href="https://www.linkedin.com/in/ibrahim-elzand/"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-li"/></svg>LinkedIn</a></li>
+          <li><a href="https://github.com/Znad-Odoo-DEV"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-gh"/></svg>GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <p>&copy; 2026 Ibrahim M Elznad</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5e6c05b068ff4021beb360f5fb05c1c9"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

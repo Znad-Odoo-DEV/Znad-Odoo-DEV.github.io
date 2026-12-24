@@ -83,6 +83,42 @@ html[dir="rtl"] .zn-head { padding: var(--sp-3) var(--sp-4) var(--sp-3) var(--sp
 .zn-send { background: var(--accent-fill); color: var(--on-accent); }
 .zn-note { padding: var(--sp-2) var(--sp-4) var(--sp-3); color: var(--text-mute); font-size: var(--fs-2xs); line-height: 1.45; text-align: center; text-wrap: balance; }
 
+/* the moving portrait: --x and --y are where he looks, data-s is what he is doing (see znad.js) */
+.zr{position:relative; display:block; --x:0; --y:0; perspective:700px}
+.zr img,.zr svg{position:absolute; inset:0; width:100%; height:100%; max-width:none; border-radius:0}
+.zr>img{transform:translate(calc(var(--x)*.4%),0)}
+.zr-head{position:absolute; inset:0; transform-origin:51% 53%; transform:translate(calc(var(--x)*.55%),calc(var(--y)*.35%)) rotateY(calc(var(--x)*9deg)) rotateX(calc(var(--y)*-5deg)) rotate(calc(var(--x)*1.6deg + var(--tilt,0deg))); transition:--tilt .4s}
+.zr-iris{transform:translate(calc(var(--x)*8px),calc(var(--y)*5px))}
+.zr-lid{transition:transform .07s linear}.zr-blink .zr-lid{transform:translateY(40px)}
+.zr-bl,.zr-br{transition:transform .3s ease-out; transform-box:view-box}.zr-bl{transform-origin:410px 268px}.zr-br{transform-origin:536px 262px}
+.zr-mouth{transform-origin:480px 412px; transform:scaleY(0); opacity:0}
+@property --tilt{syntax:"<angle>"; inherits:true; initial-value:0deg}
+.zr[data-s=think]{--tilt:-4deg}.zr[data-s=think] .zr-br{transform:translateY(-16px) rotate(-3deg)}.zr[data-s=think] .zr-bl{transform:translateY(5px) rotate(4deg)}
+.zr[data-s=think] .zr-head{animation:ponder 2.6s ease-in-out infinite}@keyframes ponder{50%{translate:0 1.2%; rotate:1.5deg}}
+.zr[data-s=listen]{--tilt:2deg}.zr[data-s=listen] .zr-bl,.zr[data-s=listen] .zr-br,.zr[data-s=happy] .zr-bl,.zr[data-s=happy] .zr-br{transform:translateY(-9px)}
+.zr[data-s=sorry]{--tilt:3deg}.zr[data-s=sorry] .zr-br{transform:rotate(9deg)}.zr[data-s=sorry] .zr-bl{transform:rotate(-9deg)}
+.zr[data-s=happy] .zr-head{animation:nod .5s ease-in-out 2}@keyframes nod{50%{translate:0 2%}}
+.zr[data-s=talk] .zr-mouth{opacity:1; animation:say .34s ease-in-out infinite alternate}@keyframes say{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+.zr-th{position:absolute; inset:0; opacity:0; transition:opacity .25s; pointer-events:none}.zr[data-s=think] .zr-th{opacity:1}
+.zr-th i,.zr-th b{position:absolute; background:var(--cream-50); border-radius:99px; box-shadow:0 3px 10px rgba(6,50,58,.3)}
+.zr-th i{width:4%; height:4%; left:70%; top:21%}.zr-th i+i{width:6.5%; height:6.5%; left:75%; top:12%}
+.zr-th b{display:flex; justify-content:center; align-items:center; gap:8%; width:32%; height:17%; left:79%; top:-6%}
+.zr-th em{width:14%; aspect-ratio:1; border-radius:50%; background:var(--rust-700); animation:hop 1s ease-in-out infinite}.zr-th em:nth-child(2){animation-delay:.15s}.zr-th em:nth-child(3){animation-delay:.3s}
+@keyframes hop{40%{transform:translateY(-60%)}80%{transform:none}}
+.zn-plate { overflow: hidden; }
+.zn-plate .zr { position: absolute; width: 196%; height: 196%; left: -51%; top: -7%; }
+.zn-plate .zr-th { display: none; }
+.zn-plate .zr img { inset: 0; height: 100%; object-fit: fill; }
+.zn-small { width: 4.25rem; height: 4.25rem; }
+.zn-bust .zr { width: 170px; height: 170px; margin-inline: auto; }
+.zn-hello .zr img, .zn-plate .zr img { width: 100%; height: 100%; border-radius: 0; background: none; object-position: 50% 50%; }
+.zn-wait .zr { width: 140px; height: 140px; margin-top: 14px; }
+.zn-wait .zr ~ *, .zn-wait .zn-dots:has(~ .zr) { display: none; }
+.zn-wait .zr-th i, .zn-wait .zr-th b { background: var(--gold-300); }
+/* the question box on the home page already offers the chat */
+.zn-fab { transition: opacity .2s; }
+.ask-on .zn-fab { opacity: 0; visibility: hidden; }
+
 @media (max-width: 640px) {
   .zn-fab-label { display: none; }
   .zn-panel { inset: var(--zn-top, 0) 0 auto; width: 100%; height: var(--zn-h, 100dvh); border: 0; border-radius: 0; }

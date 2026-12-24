@@ -1,4 +1,4 @@
-/* Shared behaviour for index.html, projects/*.html and the Arabic pages under ar/. Everything here is an
+/* Shared behaviour for index.html, how-i-work.html, projects/*.html and the Arabic pages under ar/. Everything here is an
    enhancement: the pages read in full without it. */
 (function () {
   "use strict";
@@ -7,23 +7,12 @@
   var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
 
   /* ---------- the words the page speaks, by its language ---------- */
-  var arCount = function (n) {
-    if (n === 0) { return "لا مشاريع"; }
-    if (n === 1) { return "مشروع واحد"; }
-    if (n === 2) { return "مشروعان"; }
-    if (n <= 10) { return n + " مشاريع"; }
-    return n + " مشروعاً";
-  };
   var T = root.lang === "ar" ? {
     menuOpen: "فتح القائمة", menuClose: "إغلاق القائمة",
-    showingAll: function (n) { return "تُعرض جميع المشاريع (" + n + ")."; },
-    showing: function (n, label) { return "تُعرض " + arCount(n) + " ضمن «" + label + "»."; },
     copied: "تم النسخ", linkCopied: "تم نسخ الرابط",
     pressCopy: "اضغط Ctrl+C لنسخ النص المحدد", toCopy: "الرابط للنسخ"
   } : {
     menuOpen: "Open menu", menuClose: "Close menu",
-    showingAll: function (n) { return "Showing all " + n + " projects."; },
-    showing: function (n, label) { return "Showing " + n + (n === 1 ? " project" : " projects") + " in " + label + "."; },
     copied: "Copied", linkCopied: "Link copied",
     pressCopy: "Press Ctrl+C to copy the selected text", toCopy: "Link to copy"
   };
@@ -87,41 +76,78 @@
     sections.forEach(function (s) { if (s) { spy.observe(s); } });
   }
 
-  /* ---------- project filters ---------- */
-  var filterBar = document.querySelector(".filters");
-  var grid = document.querySelector(".grid-work[data-filterable]");
-  if (filterBar && grid) {
-    var cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
-    var status = document.getElementById("filter-status");
-    var apply = function (cat, label, note) {
-      var shown = [];
-      cards.forEach(function (card) {
-        var cats = (card.getAttribute("data-cats") || "").split(" ");
-        var on = cat === "all" || cats.indexOf(cat) !== -1;
-        card.hidden = !on;
-        card.classList.remove("span-2");
-        if (on) { shown.push(card); }
+  /* ---------- home: the bar of fields follows the page ---------- */
+  var jump = document.querySelector(".jump .wrap");
+  if (jump && "IntersectionObserver" in window) {
+    var stops = jump.querySelectorAll("a");
+    var follow = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) { return; }
+        each(stops, function (a) {
+          if (a.hash !== "#" + entry.target.id) { a.removeAttribute("aria-current"); return; }
+          a.setAttribute("aria-current", "true");
+          var r = a.getBoundingClientRect(), b = jump.getBoundingClientRect();
+          if (r.left < b.left || r.right > b.right) { jump.scrollBy({ left: r.left - b.left - (b.width - r.width) / 2 }); }
+        });
       });
-      /* an odd count leaves a hole in two columns: the last one takes the row */
-      var narrow = shown.filter(function (c) { return !c.classList.contains("wide"); });
-      if (narrow.length % 2 === 1) { narrow[narrow.length - 1].classList.add("span-2"); }
-      if (status) {
-        status.textContent = cat === "all"
-          ? T.showingAll(shown.length)
-          : T.showing(shown.length, label) + (note ? " " + note : "");
-      }
-    };
-    filterBar.addEventListener("click", function (e) {
-      var btn = e.target.closest("button[data-filter]");
-      if (!btn) { return; }
-      each(filterBar.querySelectorAll("button[data-filter]"), function (b) {
-        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-      });
-      apply(btn.getAttribute("data-filter"), btn.textContent.trim(), btn.getAttribute("data-note"));
-    });
-    apply("all", "All");
+    }, { rootMargin: "-35% 0px -60% 0px" });
+    each(document.querySelectorAll(".field"), function (f) { follow.observe(f); });
   }
 
+  /* ---------- home: one project in parts, as tabs ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".parts [role='tab']"));
+  if (tabs.length) {
+    var panes = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
+    var show = function (n) {
+      tabs.forEach(function (t, k) { t.setAttribute("aria-selected", k === n ? "true" : "false"); t.tabIndex = k === n ? 0 : -1; panes[k].hidden = k !== n; });
+    };
+    tabs.forEach(function (t, n) {
+      t.addEventListener("click", function () { show(n); });
+      t.addEventListener("keydown", function (e) {
+        var fwd = root.dir === "rtl" ? "ArrowLeft" : "ArrowRight", back = root.dir === "rtl" ? "ArrowRight" : "ArrowLeft";
+        var to = e.key === fwd ? n + 1 : e.key === back ? n - 1 : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : null;
+        if (to === null) { return; }
+        e.preventDefault(); to = (to + tabs.length) % tabs.length; show(to); tabs[to].focus();
+      });
+    });
+    var byHash = function () {
+      var n = panes.findIndex(function (p) { return "#" + p.id === location.hash; });
+      show(n < 0 ? Math.max(0, tabs.findIndex(function (t) { return t.tabIndex === 0; })) : n);
+      if (n >= 0) { panes[n].scrollIntoView(); }
+    };
+    byHash(); window.addEventListener("hashchange", byHash);
+  }
+
+  /* ---------- home: the question box hands over to the assistant ---------- */
+  var askBox = document.getElementById("ask-znad");
+  if (askBox) {
+    var hand = function (q) {
+      if (window.ZnadReady) { askBox.dispatchEvent(new CustomEvent("znad-ask", { detail: q })); }
+      else { askBox.setAttribute("data-asked", q); }        /* the assistant is still loading: it picks this up */
+    };
+    askBox.addEventListener("submit", function (e) {
+      e.preventDefault(); var i = askBox.querySelector("input"); hand(i.value.trim()); i.value = "";
+    });
+    each(askBox.querySelectorAll(".ask-chips button"), function (b) { b.addEventListener("click", function () { hand(b.textContent); }); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (e) { root.classList.toggle("ask-on", e[0].isIntersecting); }).observe(askBox);
+    }
+  }
+
+  /* ---------- a slight tilt under the pointer ---------- */
+  if (window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+    var tilt = function (area, el, x, y) {
+      if (!area || !el) { return; }
+      area.addEventListener("pointermove", function (e) {
+        var r = area.getBoundingClientRect();
+        el.style.setProperty(x, ((e.clientX - r.left) / r.width * 2 - 1).toFixed(2));
+        el.style.setProperty(y, ((e.clientY - r.top) / r.height * 2 - 1).toFixed(2));
+      });
+      area.addEventListener("pointerleave", function () { el.style.setProperty(x, 0); el.style.setProperty(y, 0); });
+    };
+    tilt(document.querySelector(".hero"), document.querySelector(".portrait"), "--px", "--py");
+    each(document.querySelectorAll(".job"), function (j) { tilt(j, j.querySelector(".frame"), "--tx", "--ty"); });
+  }
 
   /* ---------- guide: search by title and section filter ---------- */
   var gSearch = document.getElementById("guide-search");
@@ -239,12 +265,16 @@
       });
     });
   });
-  /* ---------- the assistant (assistant.js, assistant.css): loaded once the page is ready, the page does not need it ---------- */
+  /* ---------- the assistant (znad.js, assistant.js, assistant.css): loaded once the page is ready, the page does not need it ---------- */
   if (here && window.fetch && window.ReadableStream) {
     var addAssistant = function () {
       var css = document.createElement("link"); css.rel = "stylesheet"; css.href = new URL("assistant.css", here).href;
       css.onload = function () {
-        var js = document.createElement("script"); js.src = new URL("assistant.js", here).href; document.body.appendChild(js);
+        var add = function (file, next) {
+          var js = document.createElement("script"); js.src = new URL(file, here).href;
+          js.onload = js.onerror = next; document.body.appendChild(js);
+        };
+        add("znad.js", function () { add("assistant.js", function () { window.ZnadReady = true; }); });
       };
       document.head.appendChild(css);
     };
